@@ -219,7 +219,7 @@
     /* Drag-and-drop reorder cards */
     .ex-card {
       background: var(--surface-glass); backdrop-filter: blur(18px); border: 1px solid var(--border-glass);
-      border-radius: var(--radius); padding: 15px; margin-bottom: 11px; box-shadow: var(--shadow-soft);
+      border-radius: 19px; padding: 12px 13px; margin-bottom: 9px; box-shadow: var(--shadow-soft);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .ex-card.dragging { opacity: 0.65; transform: scale(1.02); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); z-index: 20; }
@@ -249,8 +249,8 @@
     .ex-actions { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
     .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--rest-bg); color: var(--text-secondary); }
 
-    .sets-stack { display: flex; flex-direction: column; gap: 7px; margin: 11px 0; }
-    .set-row-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 14px; background: var(--surface-glass-soft); border: 1px solid var(--border-subtle); }
+    .sets-stack { display: flex; flex-direction: column; gap: 5px; margin: 8px 0; }
+    .set-row-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5.5px 9px; border-radius: 14px; background: var(--surface-glass-soft); border: 1px solid var(--border-subtle); }
     .set-row-box.done { background: rgba(52, 211, 153, 0.18); border-color: var(--success); }
     .set-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
     .set-target { opacity: 0.65; font-size: 11px; font-weight: 600; }
@@ -380,26 +380,24 @@
     .ex-card.is-next .btn-xs, .ex-card.is-next .rep-step-btn { background: rgba(255, 255, 255, 0.10); border-color: rgba(45, 212, 191, 0.28); color: var(--text); }
     .ex-card.is-next .drag-handle { color: var(--pine); }
 
-    /* Smooth Drag Elevation + "Pluft" Drop Pop */
+    /* Finfin-inspired FLIP + Spring Settlement Drag-to-Reorder */
     .ex-card.dragging {
-      opacity: 0.92 !important;
-      transform: scale(1.035) translateY(-4px) !important;
-      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.62), 0 0 0 2px var(--pine) !important;
-      z-index: 50;
-      transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+      position: relative;
+      z-index: 40;
+      opacity: 0.97 !important;
+      background: linear-gradient(155deg, rgba(22, 62, 70, 0.96), rgba(13, 38, 46, 0.98)) !important;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 0 2px var(--pine) !important;
+      transition: box-shadow 180ms ease !important;
+      pointer-events: none;
     }
-    .ex-card.drag-over {
-      border-color: var(--pine);
-      transform: translateY(6px);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    .ex-card.flip-anim {
+      transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    @keyframes dropPluft {
-      0% { transform: scale(1.04); }
-      45% { transform: scale(0.975); }
-      75% { transform: scale(1.015); }
-      100% { transform: scale(1); }
+    .ex-card.row-settling {
+      position: relative;
+      z-index: 40;
+      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease !important;
     }
-    .ex-card.drop-pop { animation: dropPluft 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Subtle Update Button/Pill in Settings */
     .update-status { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center; }
@@ -584,7 +582,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.4.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '5.5.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -814,44 +812,80 @@
 
     function bindDragReorder() {
       const container = document.getElementById('exerciseList');
+      if (!container) return;
       const cards = [...container.querySelectorAll('.ex-card')];
       cards.forEach(card => {
         const handle = card.querySelector('.drag-handle');
         if (!handle) return;
         handle.addEventListener('pointerdown', e => {
           e.preventDefault();
-          dragIndex = Number(card.dataset.dragIdx);
-          card.classList.add('dragging');
-          handle.setPointerCapture(e.pointerId);
+          const startY = e.clientY;
+          const allCards = [...container.querySelectorAll('.ex-card')];
+          const fromIdx = Number(card.dataset.dragIdx);
+          let curIdx = fromIdx;
+          let movedAny = false;
+          let rects = allCards.map(c => c.getBoundingClientRect());
+          const stepH = (rects[0] ? rects[0].height : 120) + 9;
 
-          const onMove = ev => {
-            const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.ex-card');
-            cards.forEach(c => c.classList.remove('drag-over'));
-            if (target && target !== card) target.classList.add('drag-over');
+          card.classList.add('dragging');
+          card.style.transform = 'translate3d(0, 0, 0) scale(1.025)';
+          try { handle.setPointerCapture(e.pointerId); } catch {}
+
+          const applyLiveShift = (targetIdx) => {
+            allCards.forEach((c, i) => {
+              if (c === card) return;
+              let shift = 0;
+              if (fromIdx < targetIdx && i > fromIdx && i <= targetIdx) shift = -stepH;
+              else if (fromIdx > targetIdx && i >= targetIdx && i < fromIdx) shift = stepH;
+              c.classList.add('flip-anim');
+              c.style.transform = shift ? `translate3d(0, ${shift}px, 0)` : '';
+            });
           };
 
-          const onUp = ev => {
+          const onMove = ev => {
+            const dy = ev.clientY - startY;
+            card.style.transform = `translate3d(0, ${dy}px, 0) scale(1.025)`;
+            let targetIdx = fromIdx;
+            for (let i = 0; i < rects.length; i++) {
+              const mid = rects[i].top + rects[i].height * 0.5;
+              if (ev.clientY > mid) targetIdx = i;
+            }
+            targetIdx = Math.max(0, Math.min(allCards.length - 1, targetIdx));
+            if (targetIdx !== curIdx) {
+              curIdx = targetIdx;
+              movedAny = true;
+              applyLiveShift(curIdx);
+            }
+          };
+
+          const finishDrag = () => {
             handle.removeEventListener('pointermove', onMove);
-            handle.removeEventListener('pointerup', onUp);
-            const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.ex-card');
-            cards.forEach(c => c.classList.remove('dragging', 'drag-over'));
-            if (target && dragIndex !== null) {
-              const dropIndex = Number(target.dataset.dragIdx);
-              if (dropIndex !== dragIndex) {
+            handle.removeEventListener('pointerup', finishDrag);
+            handle.removeEventListener('pointercancel', finishDrag);
+
+            const targetRect = rects[curIdx] || card.getBoundingClientRect();
+            const curRect = card.getBoundingClientRect();
+            const settleDy = targetRect.top - curRect.top;
+
+            card.classList.remove('dragging');
+            card.classList.add('row-settling');
+            card.style.transform = `translate3d(0, ${settleDy}px, 0) scale(1)`;
+
+            setTimeout(() => {
+              allCards.forEach(c => { c.classList.remove('flip-anim', 'row-settling'); c.style.transform = ''; });
+              if (movedAny && curIdx !== fromIdx) {
                 const items = getActiveExercises();
-                const [moved] = items.splice(dragIndex, 1);
-                items.splice(dropIndex, 0, moved);
+                const [moved] = items.splice(fromIdx, 1);
+                items.splice(curIdx, 0, moved);
                 if (navigator.vibrate) navigator.vibrate(18);
                 applySessionOrder(items);
-                const newCard = document.querySelector(`.ex-card[data-drag-idx="${dropIndex}"]`);
-                if (newCard) { newCard.classList.add('drop-pop'); setTimeout(() => newCard.classList.remove('drop-pop'), 380); }
               }
-            }
-            dragIndex = null;
+            }, 220);
           };
 
           handle.addEventListener('pointermove', onMove);
-          handle.addEventListener('pointerup', onUp);
+          handle.addEventListener('pointerup', finishDrag);
+          handle.addEventListener('pointercancel', finishDrag);
         });
       });
     }
