@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.0" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.0" />
-  <link rel="manifest" href="manifest.json?v=6.0" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.1" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.1" />
+  <link rel="manifest" href="manifest.json?v=6.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -302,10 +302,11 @@
     .cal-day.today { border-color: var(--pine); color: var(--text); font-weight: 800; }
     .cal-day.rest-ok { background: var(--rest-bg); color: var(--rest-text); border-color: var(--rest-ok-border); }
     .cal-day.missed-day { background: var(--danger-soft); color: var(--danger); border-color: var(--miss-border); }
-    .cal-day.has-entry { color: #0f292b; font-weight: 800; border-color: transparent; }
+    .cal-day.has-entry { color: #072226; font-weight: 800; border-color: transparent; text-shadow: 0 1px 0 rgba(255,255,255,0.22); }
     .cal-day.has-override-dot::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
-    .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 11px; color: var(--text-secondary); }
-    .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; cursor: pointer; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 11px; margin-top: 12px; font-size: 11.5px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.04); }
+    .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
     .chart-wrap { display: flex; align-items: flex-end; gap: 8px; height: 120px; padding-top: 18px; }
     .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
@@ -634,7 +635,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.0.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.1.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -713,7 +714,69 @@
     let calDate = new Date(); calDate.setDate(1);
     let wakeLock = null, toastTimeout = null, dragIndex = null;
 
-    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveState() {
+      const nextStr = JSON.stringify(state);
+      if (!skipUndo && lastSnapshotStr && nextStr !== lastSnapshotStr) {
+        const now = new Date();
+        const ts = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        undoStack.unshift({ ts, label: inferUndoLabel(lastSnapshotStr, state), stateStr: lastSnapshotStr });
+        if (undoStack.length > 15) undoStack.length = 15;
+        persistUndo();
+      }
+      lastSnapshotStr = nextStr;
+      try { localStorage.setItem(STORAGE_KEY, nextStr); } catch {}
+    }
+    // Finfin-style Undo Stack
+    const UNDO_KEY = 'gymhub_undo_v1';
+    let undoStack = [];
+    let lastSnapshotStr = '';
+    let skipUndo = false;
+
+    try {
+      const savedUndo = JSON.parse(localStorage.getItem(UNDO_KEY) || '[]');
+      if (Array.isArray(savedUndo)) undoStack = savedUndo.slice(0, 15);
+    } catch {}
+
+    function persistUndo() {
+      for (let keep = Math.min(undoStack.length, 6); keep >= 0; keep--) {
+        try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack.slice(0, keep))); return; } catch {}
+      }
+    }
+
+    function inferUndoLabel(prevStr, curObj) {
+      try {
+        const prev = JSON.parse(prevStr);
+        if ((prev.history || []).length !== (curObj.history || []).length) return 'Alterou o calendário / histórico';
+        if (JSON.stringify(prev.gymOverrides || {}) !== JSON.stringify(curObj.gymOverrides || {})) return 'Alterou horário da academia';
+        if (JSON.stringify(prev.templates || {}) !== JSON.stringify(curObj.templates || {})) return 'Editou modelos de treino';
+        if (JSON.stringify(prev.draft?.setsDone || {}) !== JSON.stringify(curObj.draft?.setsDone || {})) return 'Marcou/desmarcou série';
+        if (JSON.stringify(prev.draft?.loads || {}) !== JSON.stringify(curObj.draft?.loads || {})) return 'Alterou carga';
+        if (JSON.stringify(prev.sessionOverrides || {}) !== JSON.stringify(curObj.sessionOverrides || {})) return 'Reordenou / removeu exercício';
+        return 'Alteração no treino';
+      } catch { return 'Alteração anterior'; }
+    }
+
+    function openUndoModal() {
+      const list = undoStack.length
+        ? undoStack.map((u, idx) => `<div class="entry-item" style="cursor:pointer" data-action="undo-to" data-idx="${idx}"><div><strong>${u.label}</strong><div class="muted">${u.ts}</div></div><span class="btn btn-xs btn-primary">↩ Voltar</span></div>`).join('')
+        : `<div class="muted" style="padding:12px 0;text-align:center;">Nenhuma ação para desfazer ainda.</div>`;
+      openModal(`<div class="modal-title"><span>↩ Desfazer ações (${undoStack.length})</span><button class="btn btn-xs" data-action="close-modal">✕</button></div><div>${list}</div>`, true);
+    }
+
+    function undoToIndex(idx) {
+      if (idx < 0 || idx >= undoStack.length) return;
+      const target = undoStack[idx];
+      undoStack = undoStack.slice(idx + 1);
+      persistUndo();
+      skipUndo = true;
+      state = migrateState(target.stateStr);
+      lastSnapshotStr = JSON.stringify(state);
+      try { localStorage.setItem(STORAGE_KEY, lastSnapshotStr); } catch {}
+      skipUndo = false;
+      applyThemeAndColors(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderCalendar(); closeModal();
+      showToast(`Desfeito: ${target.label}`);
+    }
+
 
     function getScheduleForISO(iso) {
       if (state.gymOverrides[iso]) return state.gymOverrides[iso];
@@ -1095,8 +1158,8 @@
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      const legItems = [['A','A'],['B','B'],['C','C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
-      document.getElementById('calLegend').innerHTML = legItems + `<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem treino</span>`;
+      const legItems = [['A','A'],['B','B'],['C','C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" style="color:${state.colors[k]}" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
+      document.getElementById('calLegend').innerHTML = legItems + `<span class="leg-item" style="color:var(--success)"><span class="leg-dot" style="background:var(--success)"></span>Descanso ok</span><span class="leg-item" style="color:var(--danger)"><span class="leg-dot" style="background:var(--danger)"></span>Sem treino</span>`;
       renderMuscleVolume();
     }
 
@@ -1121,7 +1184,8 @@
           <button class="btn" style="height:48px" data-action="open-gym-hours" data-iso="${todayISO()}" aria-label="Horário">${icoClock}</button>
           <button class="btn btn-primary" style="height:48px" data-action="force-update-app" aria-label="Atualizar">${icoSync}</button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <button class="btn" style="height:44px" data-action="open-undo" aria-label="Desfazer">↩ ${undoStack.length}</button>
           <button class="btn btn-primary" style="height:44px" data-action="export-backup" aria-label="Exportar">${icoExport} JSON</button>
           <button class="btn" style="height:44px" data-action="trigger-import" aria-label="Importar">${icoImport} JSON</button>
           <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
@@ -1146,6 +1210,8 @@
       else if (act === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); openSettings(); }
       else if (act === 'toggle-eco') { state.ecoMode = !state.ecoMode; saveState(); applyThemeAndColors(); openSettings(); showToast(state.ecoMode ? 'Economia de bateria ligada' : 'Animações do fundo ligadas'); }
       else if (act === 'export-backup') exportBackup();
+      else if (act === 'open-undo') openUndoModal();
+      else if (act === 'undo-to') undoToIndex(Number(el.dataset.idx));
       else if (act === 'force-update-app') {
         showToast('Buscando versão mais nova...');
         try {
@@ -1167,9 +1233,26 @@
         const iso = el.dataset.iso, sch = getScheduleForISO(iso);
         const hasOv = !!(state.gymOverrides && state.gymOverrides[iso]);
         const revertBtn = hasOv ? `<button class="btn btn-full" style="margin-top:8px" data-action="clear-gym-ov" data-iso="${iso}">↩ Desfazer ajuste manual</button>` : '';
-        openModal(`<div class="modal-title"><span>Editar horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">Atual: ${sch.label} (${sch.mode}${sch.closeHour?`, até ${sch.closeHour}h`:''})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn btn-primary" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-close="23">Normal (5h–23h)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-close="16">Até 16h (véspera)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-close="14">Até 14h (dom/feriado)</button><button class="btn btn-danger" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed">Fechada</button></div>${revertBtn}`, false);
+        const m = sch.mode;
+        const btnClass = (mode) => m === mode ? (mode === 'closed' ? 'btn btn-danger' : 'btn btn-primary') : 'btn';
+        const statusDesc = m === 'closed' ? 'Fechada' : `${sch.openHour || 8}h às ${sch.closeHour || 23}h`;
+        openModal(`<div class="modal-title"><span>Editar horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>
+          <div class="secondary" style="margin-bottom:10px;">Atual: <b>${sch.label || 'Padrão'}</b> · ${statusDesc}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="${btnClass('weekday')}" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-open="5" data-close="23">Normal (5h–23h)</button>
+            <button class="${btnClass('short')}" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-open="8" data-close="16">Até 16h (véspera)</button>
+            <button class="${btnClass('sunday')}" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-open="8" data-close="14">Até 14h (dom/feriado)</button>
+            <button class="${btnClass('closed')}" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed" data-open="" data-close="">Fechada</button>
+          </div>${revertBtn}`, false);
       }
-      else if (act === 'set-gym-ov') { state.gymOverrides[el.dataset.iso] = { mode: el.dataset.mode, closeHour: el.dataset.close ? Number(el.dataset.close) : null, label: 'Ajuste manual' }; saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário atualizado'); }
+      else if (act === 'set-gym-ov') {
+        const mode = el.dataset.mode;
+        const openHour = el.dataset.open ? Number(el.dataset.open) : null;
+        const closeHour = el.dataset.close ? Number(el.dataset.close) : null;
+        const labelMap = { weekday: 'Normal', short: 'Véspera', sunday: 'Dom/feriado', closed: 'Fechada' };
+        state.gymOverrides[el.dataset.iso] = { mode, openHour, closeHour, label: labelMap[mode] || 'Ajuste manual' };
+        saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast(`Horário: ${labelMap[mode] || mode}`);
+      }
       else if (act === 'select-split') { state.activeSplit = el.dataset.split; state.draft.rpeManual = false; saveState(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'toggle-cp') { const id = el.dataset.id; state.cardioPlusSelected = state.cardioPlusSelected.includes(id) ? state.cardioPlusSelected.filter(x => x !== id) : [...state.cardioPlusSelected, id]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'reset-session-override') { if (state.activeSplit === 'avulso') state.cardioPlusSelected = ['cp_supra', 'cp_prancha']; else delete state.sessionOverrides[state.activeSplit]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Treino restaurado'); }
@@ -1248,6 +1331,7 @@
       else if (act === 'del-tpl-ex') { state.templates[el.dataset.key].splice(Number(el.dataset.idx), 1); saveState(); renderTemplates(); renderExercises(); }
     });
 
+    lastSnapshotStr = JSON.stringify(state);
     renderDateAndGymStatus(); applyThemeAndColors(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
     setInterval(() => { updateWorkoutTimerUI(); tickRest(); }, 1000);
     setInterval(renderDateAndGymStatus, 60000);
