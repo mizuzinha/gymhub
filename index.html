@@ -95,19 +95,30 @@
     .bg-scene {
       position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 48% at 14% 8%, rgba(45, 212, 191, 0.34), transparent 60%),
-        radial-gradient(ellipse 68% 45% at 88% 18%, rgba(168, 85, 247, 0.24), transparent 62%),
-        radial-gradient(ellipse 80% 52% at 52% 94%, rgba(245, 158, 11, 0.20), transparent 64%),
-        linear-gradient(180deg, #0b2229 0%, #0f2c34 48%, #0a1d24 100%);
+        radial-gradient(ellipse 80% 52% at 15% 10%, rgba(45, 212, 191, 0.28), transparent 62%),
+        radial-gradient(ellipse 70% 48% at 86% 22%, rgba(244, 114, 182, 0.14), transparent 64%),
+        radial-gradient(ellipse 85% 55% at 50% 92%, rgba(56, 189, 248, 0.20), transparent 66%),
+        linear-gradient(180deg, #081e26 0%, #0c2c37 50%, #071b24 100%);
     }
-    .bg-grid-subtle {
-      position: absolute; inset: 0;
+    .water-caustics {
+      position: absolute; inset: -18%;
       background-image:
-        linear-gradient(rgba(45, 212, 191, 0.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(45, 212, 191, 0.065) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
-      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
+        repeating-radial-gradient(circle at 22% 28%, rgba(45, 212, 191, 0.12) 0px, rgba(45, 212, 191, 0.03) 22px, transparent 46px),
+        repeating-radial-gradient(circle at 78% 68%, rgba(125, 180, 232, 0.11) 0px, rgba(196, 161, 232, 0.04) 26px, transparent 54px),
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 2px, transparent 2px, transparent 34px);
+      opacity: 0.85;
+      animation: causticsDrift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes causticsDrift {
+      0% { transform: translate3d(-2%, -1.5%, 0) scale(1.02); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+    body.eco-mode #constellationCanvas,
+    body.eco-mode .water-caustics,
+    body.eco-mode .rpg-px {
+      animation: none !important;
+      opacity: 0.18;
     }
     [data-theme="light"] .bg-scene {
       background:
@@ -351,13 +362,13 @@
     }
     [data-theme="light"] #constellationCanvas { opacity: 0.35; }
 
-    /* Clean Cyan Border on Active Exercise Card (no spinning LED) */
+    /* Clean Cyan Border + Glow on Active Exercise Card (no spinning LED) */
     .ex-card.is-next {
       position: relative;
-      background: linear-gradient(155deg, rgba(18, 54, 60, 0.90), rgba(12, 34, 40, 0.92));
+      background: linear-gradient(155deg, rgba(18, 56, 64, 0.92), rgba(11, 34, 41, 0.94));
       color: var(--text);
       border: 2px solid var(--pine);
-      box-shadow: 0 0 18px rgba(45, 212, 191, 0.22);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.36), 0 0 60px rgba(45, 212, 191, 0.14), inset 0 0 18px rgba(45, 212, 191, 0.10);
     }
     .ex-card.is-next .ex-meta-row { color: var(--text-secondary); }
     .ex-card.is-next .badge { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
@@ -389,12 +400,22 @@
     .update-status { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center; }
 
 
-    /* Swipe-left to reveal trash button */
+    /* Swipe-left to reveal trash button (only clips horizontally when not dragging) */
     .swipe-wrap {
       position: relative;
       overflow: hidden;
       border-radius: 19px;
       margin-bottom: 9px;
+      background: #dc2626;
+    }
+    .swipe-wrap.is-dragging {
+      overflow: visible;
+      background: transparent;
+      z-index: 60;
+    }
+    .swipe-wrap.is-dragging .swipe-del-bg {
+      opacity: 0;
+      pointer-events: none;
     }
     .swipe-wrap .ex-card {
       margin-bottom: 0;
@@ -418,13 +439,14 @@
       font-weight: 800;
       z-index: 1;
       cursor: pointer;
+      transition: opacity 120ms ease;
     }
 
   </style>
 </head>
 <body>
   <div class="bg-scene" aria-hidden="true">
-    <div class="bg-grid-subtle"></div>
+    <div class="water-caustics"></div>
     <canvas id="constellationCanvas"></canvas>
     <div class="rpg-stars">
       <span class="rpg-px" style="top:9%; left:14%; animation-delay:0.2s;"></span>
@@ -600,7 +622,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.6.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '5.7.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -709,6 +731,7 @@
     function applyThemeAndColors() {
       const t = state.theme || 'dark';
       document.documentElement.setAttribute('data-theme', t);
+      document.body.classList.toggle('eco-mode', !!state.ecoMode);
       document.getElementById('metaTheme').setAttribute('content', t === 'dark' ? '#071214' : '#7b9d9a');
       Object.entries(state.colors).forEach(([k, v]) => document.documentElement.style.setProperty(`--cat-${k}`, v));
     }
@@ -838,7 +861,9 @@
         if (!handle) return;
         handle.addEventListener('pointerdown', e => {
           e.preventDefault();
+          const startX = e.clientX;
           const startY = e.clientY;
+          const wrap = card.closest('.swipe-wrap');
           const allCards = [...container.querySelectorAll('.ex-card')];
           const fromIdx = Number(card.dataset.dragIdx);
           let curIdx = fromIdx;
@@ -846,6 +871,7 @@
           let rects = allCards.map(c => c.getBoundingClientRect());
           const stepH = (rects[0] ? rects[0].height : 120) + 9;
 
+          if (wrap) wrap.classList.add('is-dragging');
           card.classList.add('dragging');
           card.style.transform = 'translate3d(0, 0, 0) scale(1.025)';
           try { handle.setPointerCapture(e.pointerId); } catch {}
@@ -862,8 +888,9 @@
           };
 
           const onMove = ev => {
+            const dx = (ev.clientX - startX) * 0.28;
             const dy = ev.clientY - startY;
-            card.style.transform = `translate3d(0, ${dy}px, 0) scale(1.025)`;
+            card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.025)`;
             let targetIdx = fromIdx;
             for (let i = 0; i < rects.length; i++) {
               const mid = rects[i].top + rects[i].height * 0.5;
@@ -891,7 +918,12 @@
             card.style.transform = `translate3d(0, ${settleDy}px, 0) scale(1)`;
 
             setTimeout(() => {
-              allCards.forEach(c => { c.classList.remove('flip-anim', 'row-settling'); c.style.transform = ''; });
+              allCards.forEach(c => {
+                c.classList.remove('flip-anim', 'row-settling');
+                c.style.transform = '';
+                const w = c.closest('.swipe-wrap');
+                if (w) w.classList.remove('is-dragging');
+              });
               if (movedAny && curIdx !== fromIdx) {
                 const items = getActiveExercises();
                 const [moved] = items.splice(fromIdx, 1);
@@ -1037,6 +1069,7 @@
       const isDark = (state.theme || 'dark') === 'dark';
       openModal(`<div class="modal-title"><span>Configurações</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>
         <div class="setting-row"><span>Modo noturno</span><button class="btn btn-sm ${isDark?'btn-primary':''}" data-action="toggle-theme">${isDark?'Ativado':'Desativado'}</button></div>
+        <div class="setting-row"><span>Economia de bateria (fundo)</span><button class="btn btn-sm ${state.ecoMode?'btn-primary':''}" data-action="toggle-eco">${state.ecoMode?'Ativado':'Desativado'}</button></div>
         <div class="setting-row"><span>Horário da academia</span><button class="btn btn-sm" data-action="open-gym-hours" data-iso="${todayISO()}">Editar</button></div>
         <div class="setting-row"><span>Atualizar aplicativo</span><button class="btn btn-sm btn-primary" data-action="force-update-app">Atualizar agora</button></div>
         <div class="muted" style="margin:12px 0 6px; font-weight:700; text-transform:uppercase;">Backup local (v${APP_VERSION})</div>
@@ -1059,6 +1092,7 @@
       if (act === 'close-modal') closeModal();
       else if (act === 'open-settings') openSettings();
       else if (act === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); openSettings(); }
+      else if (act === 'toggle-eco') { state.ecoMode = !state.ecoMode; saveState(); applyThemeAndColors(); openSettings(); showToast(state.ecoMode ? 'Economia de bateria ligada' : 'Animações do fundo ligadas'); }
       else if (act === 'export-backup') exportBackup();
       else if (act === 'force-update-app') {
         showToast('Buscando versão mais nova...');
@@ -1141,6 +1175,7 @@
       resize();
 
       function frame() {
+        if (state.ecoMode || document.hidden) { requestAnimationFrame(frame); return; }
         ctx.clearRect(0, 0, W, H);
         const shift = (scrollY * 0.12) % H;
         const coords = pts.map(p => {
