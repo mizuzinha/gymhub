@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.2" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.2" />
-  <link rel="manifest" href="manifest.json?v=6.2" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.3" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.3" />
+  <link rel="manifest" href="manifest.json?v=6.3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -307,7 +307,7 @@
     .cal-day.rest-ok { background: var(--rest-bg); color: var(--rest-text); border-color: var(--rest-ok-border); }
     .cal-day.missed-day { background: var(--danger-soft); color: var(--danger); border-color: var(--miss-border); }
     .cal-day.has-entry { color: #072226; font-weight: 800; border-color: transparent; text-shadow: 0 1px 0 rgba(255,255,255,0.22); }
-    .cal-day.has-override-dot::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+
     .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 11px; margin-top: 12px; font-size: 11.5px; }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.04); }
     .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
@@ -657,7 +657,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.2.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.3.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -1179,7 +1179,6 @@
           else cls+=' missed-day';
         }
         if(iso===today)cls+=' today';
-        if(hasOv)cls+=' has-override-dot';
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
@@ -1343,7 +1342,7 @@
             : '';
           return `<div class="day-log-card"><div class="day-log-head"><span>${title}</span><span class="badge">${en.rpe || 'ok'}</span></div><div class="day-log-meta">${win}${dur}${bike}</div>${exs}</div>`;
         }).join('');
-        const ovBanner = hasOv ? `<div class="tip-section"><strong>Ajuste manual ativo</strong>${sch.label} · ${sch.mode}${sch.closeHour ? ` (até ${sch.closeHour}h)` : ''}<div style="margin-top:6px"><button class="btn btn-xs" data-action="clear-gym-ov" data-iso="${iso}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div></div>` : '';
+        const ovBanner = hasOv ? `<div class="tip-section" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><strong>Ajuste manual ativo</strong>${sch.mode}${sch.closeHour ? ` · até ${sch.closeHour}h` : ''}</div><button class="btn btn-xs" data-action="clear-gym-ov" data-iso="${iso}" aria-label="Desfazer ajuste" title="Desfazer ajuste"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div>` : '';
         const del = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" data-action="del-day" data-iso="${iso}">Excluir registro</button>` : '';
         const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button class="btn" data-action="log-day" data-iso="${iso}" data-type="A">Treino A</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="B">Treino B</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="C">Treino C</button><button class="btn" data-action="open-yoga" data-iso="${iso}">Yoga</button></div>`;
         openModal(`<div class="modal-title"><span>${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>${cardsHtml}${ovBanner}${quick}<button class="btn btn-full" data-action="open-gym-hours" data-iso="${iso}">Editar horário da academia</button>${del}`, true);
