@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=5.0" />
-  <link rel="apple-touch-icon" href="icon.png?v=5.0" />
-  <link rel="manifest" href="manifest.json?v=5.0" />
+  <link rel="icon" type="image/png" href="icon.png?v=5.1" />
+  <link rel="apple-touch-icon" href="icon.png?v=5.1" />
+  <link rel="manifest" href="manifest.json?v=5.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,18 +20,15 @@
        ===================================================================== */
     :root {
       --bg-base: #071214;
-      --surface-glass: rgba(13, 30, 34, 0.72);
-      --surface-glass-strong: rgba(16, 36, 41, 0.92);
-      --surface-glass-bar: rgba(10, 24, 28, 0.70);
+      --surface-glass: rgba(13, 30, 34, 0.74);
+      --surface-glass-strong: rgba(16, 36, 41, 0.94);
+      --surface-glass-bar: rgba(10, 24, 28, 0.72);
       --surface-glass-soft: rgba(255, 255, 255, 0.06);
       --border-glass: rgba(45, 212, 191, 0.22);
       --border-subtle: rgba(255, 255, 255, 0.10);
 
       --pine: #2dd4bf;
       --pine-ink: #042f2e;
-      --neon-cyan: #2dd4bf;
-      --neon-pink: #f472b6;
-      --neon-amber: #fbbf24;
 
       --text: #f1f7f7;
       --text-secondary: #a5c0be;
@@ -44,8 +41,10 @@
       --success: #34d399;
       --success-soft: rgba(52, 211, 153, 0.18);
 
-      --rest-bg: rgba(255, 255, 255, 0.08);
+      --rest-bg: rgba(255, 255, 255, 0.07);
       --rest-text: #769695;
+      --rest-ok-border: rgba(52, 211, 153, 0.36);
+      --miss-border: rgba(242, 139, 130, 0.45);
 
       --cat-A: #f2a29d;
       --cat-B: #f5b963;
@@ -78,23 +77,19 @@
       --success: #16a34a;
       --rest-bg: rgba(15, 48, 50, 0.09);
       --rest-text: #5f7c7e;
+      --rest-ok-border: rgba(22, 163, 74, 0.35);
+      --miss-border: rgba(217, 107, 107, 0.45);
       --shadow-soft: 0 12px 32px rgba(15, 41, 43, 0.12);
       --shadow-pill: 0 14px 34px rgba(15, 41, 43, 0.18);
     }
 
-    /* =====================================================================
-       2. FUNDO ANIMADO (ONDAS NEON + GLOW + GRADE SUTIL)
-       ===================================================================== */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
     html, body {
       margin: 0; padding: 0; min-height: 100dvh;
-      background-color: var(--bg-base);
-      color: var(--text);
+      background-color: var(--bg-base); color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overscroll-behavior-y: none;
-      touch-action: pan-y;
+      -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; touch-action: pan-y;
     }
 
     .bg-scene {
@@ -111,30 +106,15 @@
         radial-gradient(circle at 82% 30%, rgba(242, 162, 157, 0.18), transparent 46%),
         linear-gradient(165deg, #628583 0%, #8fb0ad 42%, #cadbd9 80%, #dde7e5 100%);
     }
-
     .bg-grid {
       position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(45, 212, 191, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(45, 212, 191, 0.04) 1px, transparent 1px);
       background-size: 38px 38px;
       mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 85%);
     }
-
-    .bg-waves {
-      position: absolute; left: 0; right: 0; bottom: -8px; width: 200%; height: 260px;
-      opacity: 0.42;
-      animation: waveDrift 18s linear infinite;
-    }
-    .bg-waves.w2 {
-      bottom: -24px; height: 210px; opacity: 0.26;
-      animation: waveDrift 28s linear infinite reverse;
-    }
-    @keyframes waveDrift {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    .bg-waves { position: absolute; left: 0; right: 0; bottom: -8px; width: 200%; height: 260px; opacity: 0.42; animation: waveDrift 18s linear infinite; }
+    .bg-waves.w2 { bottom: -24px; height: 210px; opacity: 0.26; animation: waveDrift 28s linear infinite reverse; }
+    @keyframes waveDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     body { padding-bottom: calc(var(--nav-h) + 40px + env(safe-area-inset-bottom)); position: relative; }
     button, input, select, textarea { font-family: inherit; color: inherit; touch-action: manipulation; }
@@ -143,99 +123,57 @@
     .pico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .pico-lg { width: 20px; height: 20px; }
 
-    /* =====================================================================
-       3. CABEÇALHO & BARRA UNIFICADA DE SESSÃO/DESCANSO
-       ===================================================================== */
-    .top-header {
-      position: relative; z-index: 42;
-      padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
-      display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 8px;
-    }
-    .date-btn {
-      justify-self: center;
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; border: none; padding: 4px 8px;
-      font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
-      text-transform: capitalize; cursor: pointer;
-    }
+    /* Header */
+    .top-header { position: relative; z-index: 42; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 8px; }
+    .date-btn { justify-self: center; display: inline-flex; align-items: center; gap: 8px; background: transparent; border: none; padding: 4px 8px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; text-transform: capitalize; cursor: pointer; }
     .date-btn.open { color: #34d399; }
     .date-btn.closed { color: #f28b82; }
-    .date-btn.short { color: #fbbf24; }
-    .date-btn.late { color: #cbd5e1; }
+    .date-btn.short, .date-btn.late { color: #fbbf24; }
     [data-theme="light"] .date-btn.open { color: #15803d; }
     [data-theme="light"] .date-btn.closed { color: #b91c1c; }
-    [data-theme="light"] .date-btn.short { color: #b45309; }
-    [data-theme="light"] .date-btn.late { color: #334155; }
+    [data-theme="light"] .date-btn.short, [data-theme="light"] .date-btn.late { color: #b45309; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; flex-shrink: 0; }
+    .corner-gear-btn { width: 38px; height: 38px; border-radius: 12px; background: var(--surface-glass); border: 1px solid var(--border-glass); color: var(--text); display: grid; place-items: center; cursor: pointer; }
 
-    .corner-gear-btn {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--surface-glass); border: 1px solid var(--border-glass);
-      color: var(--text); display: grid; place-items: center; cursor: pointer;
-    }
-
-    .session-bar {
-      position: sticky; top: env(safe-area-inset-top); z-index: 40;
-      margin: 4px 12px 0; background: var(--surface-glass-bar);
-      backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
-      border: 1.5px solid var(--border-glass); border-radius: 20px; padding: 11px 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); transition: all 0.25s ease;
-    }
-    .session-bar.running {
-      background: var(--pine); color: var(--pine-ink); border-color: var(--pine);
-      box-shadow: 0 0 28px rgba(45, 212, 191, 0.36);
-    }
+    /* Unified Timer Bar */
+    .session-bar { position: sticky; top: env(safe-area-inset-top); z-index: 40; margin: 4px 12px 0; background: var(--surface-glass-bar); backdrop-filter: blur(22px) saturate(145%); border: 1.5px solid var(--border-glass); border-radius: 20px; padding: 11px 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); transition: all 0.25s ease; }
+    .session-bar.running { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 0 28px rgba(45, 212, 191, 0.36); }
     .session-bar.running .progress-track { background: rgba(0, 0, 0, 0.16); }
     .session-bar.running .progress-fill { background: var(--pine-ink); }
-    .session-bar.running .progress-label,
-    .session-bar.running .rest-inline-sub { color: rgba(4, 47, 46, 0.78); }
-    [data-theme="light"] .session-bar.running .progress-label,
-    [data-theme="light"] .session-bar.running .rest-inline-sub { color: rgba(248, 251, 251, 0.80); }
+    .session-bar.running .progress-label, .session-bar.running .rest-inline-sub { color: rgba(4, 47, 46, 0.78); }
+    [data-theme="light"] .session-bar.running .progress-label, [data-theme="light"] .session-bar.running .rest-inline-sub { color: rgba(248, 251, 251, 0.80); }
     .session-bar.running .btn { background: rgba(0, 0, 0, 0.14); border-color: rgba(0, 0, 0, 0.22); color: var(--pine-ink); }
     .session-bar.running .btn-primary { background: var(--pine-ink); color: var(--pine); border-color: transparent; }
     .session-bar.running .live-dot.running { background: var(--pine-ink); }
     .session-bar.running .rest-divider { border-top-color: rgba(0, 0, 0, 0.16); }
-
     .session-bar-inner { max-width: 680px; margin: 0 auto; }
     .session-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .session-time-wrap { display: flex; align-items: center; gap: 8px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
     .live-dot.running { background: #2dd4bf; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .session-time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .session-time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .session-progress { margin-top: 7px; display: flex; align-items: center; gap: 8px; }
     .progress-track { flex: 1; height: 5px; background: var(--rest-bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--pine); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
     .progress-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
     .rest-divider { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .rest-inline-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .rest-inline-time { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .rest-inline-sub { font-size: 11px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
     .rest-inline-btns { display: flex; gap: 4px; align-items: center; }
 
-    /* =====================================================================
-       4. LAYOUT, CARDS & BOTÕES
-       ===================================================================== */
     main { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 12px 16px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .card {
-      background: var(--surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass); border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
-      box-shadow: var(--shadow-soft);
-    }
+    .card { background: var(--surface-glass); backdrop-filter: blur(18px); border: 1px solid var(--border-glass); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-soft); }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .card-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 7px; }
+    .card-title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
     .muted { color: var(--text-muted); font-size: 12px; }
     .secondary { color: var(--text-secondary); font-size: 13px; }
 
-    .btn {
-      background: var(--surface-glass-strong); border: 1px solid var(--border-subtle); color: var(--text);
-      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    }
+    .btn { background: var(--surface-glass-strong); border: 1px solid var(--border-subtle); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--pine); color: var(--pine-ink); border-color: transparent; }
     .btn-danger { color: var(--danger); border-color: rgba(242, 139, 130, 0.35); background: var(--danger-soft); }
@@ -243,14 +181,8 @@
     .btn-xs { padding: 4px 8px; font-size: 11px; }
     .btn-full { width: 100%; padding: 13px; font-size: 14px; border-radius: 999px; font-weight: 700; }
 
-    /* =====================================================================
-       5. SELETOR DE TREINO (A, B, C, Cardio+) & CARDS DE EXERCÍCIO
-       ===================================================================== */
     .split-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .split-btn {
-      background: var(--surface-glass-soft); border: 1px solid var(--border-glass); border-radius: 16px;
-      padding: 10px 7px; text-align: left; cursor: pointer; position: relative; overflow: hidden;
-    }
+    .split-btn { background: var(--surface-glass-soft); border: 1px solid var(--border-glass); border-radius: 16px; padding: 10px 7px; text-align: left; cursor: pointer; position: relative; overflow: hidden; }
     .split-btn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.9; }
     .split-btn.c-A::before { background: var(--cat-A); }
     .split-btn.c-B::before { background: var(--cat-B); }
@@ -272,10 +204,17 @@
     .session-tools-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .session-tools-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
+    /* Drag-and-drop reorder cards */
     .ex-card {
       background: var(--surface-glass); backdrop-filter: blur(18px); border: 1px solid var(--border-glass);
       border-radius: var(--radius); padding: 15px; margin-bottom: 11px; box-shadow: var(--shadow-soft);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
     }
+    .ex-card.dragging { opacity: 0.65; transform: scale(1.02); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); z-index: 20; }
+    .ex-card.drag-over { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine); transform: translateY(2px); }
+    .drag-handle { cursor: grab; touch-action: none; user-select: none; }
+    .drag-handle:active { cursor: grabbing; }
+
     .ex-card.is-next { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 0 24px rgba(45, 212, 191, 0.25); }
     .ex-card.is-next .ex-meta-row { color: rgba(4, 47, 46, 0.78); }
     .ex-card.is-next .badge { background: rgba(0, 0, 0, 0.14); color: var(--pine-ink); }
@@ -285,9 +224,9 @@
     .ex-card.all-done { background: linear-gradient(180deg, var(--success-soft), var(--surface-glass)); border-color: rgba(52, 211, 153, 0.35); }
 
     .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .ex-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; letter-spacing: -0.01em; }
+    .ex-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .ex-meta-row { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
-    .ex-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .ex-actions { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
     .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--rest-bg); color: var(--text-secondary); }
 
     .sets-stack { display: flex; flex-direction: column; gap: 7px; margin: 11px 0; }
@@ -309,19 +248,12 @@
     .rpe-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--surface-glass-soft); color: var(--text-secondary); font-size: 11px; font-weight: 700; cursor: pointer; }
     .rpe-btn.active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
 
-    /* =====================================================================
-       6. CALENDÁRIO, VOLUME WGER, GRÁFICOS & RESUMO FINAL
-       ===================================================================== */
     .vol-row { margin-bottom: 10px; }
     .vol-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .vol-track { height: 7px; border-radius: 999px; background: var(--rest-bg); overflow: hidden; }
     .vol-fill { height: 100%; border-radius: 999px; background: var(--pine); transition: width 0.3s ease; }
 
-    .wake-fab {
-      position: fixed; right: 16px; bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom)); z-index: 42;
-      width: 44px; height: 48px; border-radius: 14px; background: var(--surface-glass-strong); backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-glass); color: var(--text-muted); display: grid; place-items: center; cursor: pointer;
-    }
+    .wake-fab { position: fixed; right: 16px; bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom)); z-index: 42; width: 44px; height: 48px; border-radius: 14px; background: var(--surface-glass-strong); backdrop-filter: blur(14px); border: 1.5px solid var(--border-glass); color: var(--text-muted); display: grid; place-items: center; cursor: pointer; }
     .wake-fab.on { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 0 22px rgba(45, 212, 191, 0.72); }
 
     .bottom-nav-wrap { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 16px; right: 16px; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
@@ -334,7 +266,7 @@
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi { background: var(--surface-glass); backdrop-filter: blur(18px); border: 1px solid var(--border-glass); border-radius: 18px; padding: 12px 10px; box-shadow: var(--shadow-soft); }
     .kpi-clickable { cursor: pointer; }
-    .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; }
+    .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; }
     .kpi-value { font-size: 20px; font-weight: 800; margin-top: 3px; }
     .kpi-sub { font-size: 10px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
 
@@ -348,11 +280,12 @@
     .cal-month { font-size: 15px; font-weight: 700; text-transform: capitalize; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-dow { text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 700; padding-bottom: 4px; }
-    .cal-day { aspect-ratio: 1; border-radius: 12px; border: 1px solid transparent; background: var(--surface-glass-soft); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
+    .cal-day { aspect-ratio: 1; border-radius: 12px; border: 1.5px solid transparent; background: var(--surface-glass-soft); color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
     .cal-day.empty { background: transparent; cursor: default; }
-    .cal-day.today { border: 2px solid var(--pine); color: var(--text); font-weight: 800; }
-    .cal-day.auto-rest { background: var(--rest-bg); color: var(--rest-text); }
-    .cal-day.has-entry { color: #0f292b; font-weight: 800; }
+    .cal-day.today { border-color: var(--pine); color: var(--text); font-weight: 800; }
+    .cal-day.rest-ok { background: var(--rest-bg); color: var(--rest-text); border-color: var(--rest-ok-border); }
+    .cal-day.missed-day { background: var(--danger-soft); color: var(--danger); border-color: var(--miss-border); }
+    .cal-day.has-entry { color: #0f292b; font-weight: 800; border-color: transparent; }
     .cal-day.has-override-dot::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
     .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 11px; color: var(--text-secondary); }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; cursor: pointer; }
@@ -393,58 +326,27 @@
   </style>
 </head>
 <body>
-  <!-- Animated Neon Waves + Subtle Grid Background -->
   <div class="bg-scene" aria-hidden="true">
     <div class="bg-grid"></div>
     <svg class="bg-waves" viewBox="0 0 1440 260" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="neonWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
-          <stop offset="50%" stop-color="#f2a29d" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.32"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="neonWave1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/><stop offset="50%" stop-color="#f2a29d" stop-opacity="0.22"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.32"/></linearGradient></defs>
       <path fill="url(#neonWave1)" d="M0,160 C240,90 480,220 720,160 C960,100 1200,220 1440,160 L1440,260 L0,260 Z"></path>
     </svg>
     <svg class="bg-waves w2" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="neonWave2" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#7db4e8" stop-opacity="0.28"/>
-          <stop offset="50%" stop-color="#c4a1e8" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#7db4e8" stop-opacity="0.28"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="neonWave2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7db4e8" stop-opacity="0.28"/><stop offset="50%" stop-color="#c4a1e8" stop-opacity="0.22"/><stop offset="100%" stop-color="#7db4e8" stop-opacity="0.28"/></linearGradient></defs>
       <path fill="url(#neonWave2)" d="M0,120 C360,40 720,190 1080,110 C1260,70 1350,130 1440,120 L1440,220 L0,220 Z"></path>
     </svg>
   </div>
 
-  <!-- Minimalist Pictograms -->
   <svg style="display:none" aria-hidden="true">
-    <symbol id="p-dumbbell" viewBox="0 0 24 24" fill="currentColor">
-      <rect x="2" y="7" width="3.2" height="10" rx="1"/><rect x="5.8" y="9" width="2.2" height="6" rx="0.8"/><rect x="8.2" y="10.8" width="7.6" height="2.4" rx="0.8"/><rect x="16" y="9" width="2.2" height="6" rx="0.8"/><rect x="18.8" y="7" width="3.2" height="10" rx="1"/>
-    </symbol>
-    <symbol id="p-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-      <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>
-    </symbol>
-    <symbol id="p-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-      <rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
-    </symbol>
-    <symbol id="p-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l4-4 3 3 4-5"/>
-    </symbol>
-    <symbol id="p-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/><path d="M6.5 17l4.5-7h5l1.5 7M11 10l-1.5-4h3"/>
-    </symbol>
-    <symbol id="p-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-      <path d="M3 14c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-3 3-3"/><path d="M3 19c2.5-3 5-3 7.5 0s5 3 7.5 0"/>
-    </symbol>
-    <symbol id="p-iphone-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="5.5" y="2.5" width="13" height="19" rx="3.4"/>
-      <rect x="9.5" y="4.7" width="5" height="1.6" rx="0.8" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="p-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-      <path d="M4 7h16M4 12h16M4 17h16"/>
-    </symbol>
+    <symbol id="p-dumbbell" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="3.2" height="10" rx="1"/><rect x="5.8" y="9" width="2.2" height="6" rx="0.8"/><rect x="8.2" y="10.8" width="7.6" height="2.4" rx="0.8"/><rect x="16" y="9" width="2.2" height="6" rx="0.8"/><rect x="18.8" y="7" width="3.2" height="10" rx="1"/></symbol>
+    <symbol id="p-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="p-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="p-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l4-4 3 3 4-5"/></symbol>
+    <symbol id="p-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/><path d="M6.5 17l4.5-7h5l1.5 7M11 10l-1.5-4h3"/></symbol>
+    <symbol id="p-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 14c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-3 3-3"/><path d="M3 19c2.5-3 5-3 7.5 0s5 3 7.5 0"/></symbol>
+    <symbol id="p-iphone-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="3.4"/><rect x="9.5" y="4.7" width="5" height="1.6" rx="0.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="p-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </svg>
 
   <header class="top-header">
@@ -568,7 +470,7 @@
         <div id="muscleVolumeBox"></div>
       </div>
 
-      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Em dias em casa, toque no dia no calendário para registrar <strong>Yoga</strong> ou ajustar o horário da academia.</div></div>
+      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Borda verde = descanso ok; borda salmão = dia útil sem registro.</div></div>
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
@@ -595,13 +497,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    /* =====================================================================
-       ARQUITETURA v5: SCHEMA VERSIONADO + CATÁLOGO + DELEGAÇÃO DE EVENTOS
-       ===================================================================== */
-    const APP_VERSION = '5.0.0';
-    const SCHEMA_VERSION = 5;
-    const STORAGE_KEY = 'gymhub_v4_state';
-
+    const APP_VERSION = '5.1.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -616,13 +512,6 @@
       { id: 'cp_along', name: 'Alongamento / Mobilidade', sets: 2, reps: '30s', rest: 20, identify: 'No colchonete.', tip: 'Respire devagar.' }
     ];
 
-    const DEFAULT_HOLIDAYS = {
-      '2026-12-24': { mode: 'short', closeHour: 16, label: 'Véspera de Natal' },
-      '2026-12-25': { mode: 'closed', closeHour: null, label: 'Natal' },
-      '2026-12-31': { mode: 'short', closeHour: 16, label: 'Véspera de Ano Novo' },
-      '2027-01-01': { mode: 'closed', closeHour: null, label: 'Ano Novo' }
-    };
-
     const MONTHS_PT = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
     const fmtDateShort = iso => { const [y, m, d] = iso.split('-'); return `${Number(d)} de ${MONTHS_PT[Number(m) - 1]} de ${y.slice(2)}`; };
     const fmtTodayLong = () => { const now = new Date(); return `${now.getDate()} de ${MONTHS_PT[now.getMonth()]}, ${now.toLocaleDateString('pt-BR', { weekday: 'long' })}`; };
@@ -634,15 +523,14 @@
 
     function seedData() {
       return {
-        schemaVersion: SCHEMA_VERSION,
-        theme: 'dark', weeklyGoal: 3, colors: { ...DEFAULT_COLORS }, photos: {}, gymOverrides: {}, activeSplit: 'A',
+        schemaVersion: SCHEMA_VERSION, theme: 'dark', weeklyGoal: 3, colors: { ...DEFAULT_COLORS }, photos: {}, gymOverrides: {}, activeSplit: 'A',
         cardioPlusSelected: ['cp_supra', 'cp_prancha'], sessionOverrides: {},
         templates: {
           A: [
             { id: 'ex_agach', name: 'Agachamento Livre', sets: 3, reps: '12', rest: 60, identify: 'Livre em pé.', tip: 'Coluna reta.' },
             { id: 'ex_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'Colchonete.', tip: 'Aperte o glúteo.' },
-            { id: 'ex_abdu', name: 'Cadeira Abdutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por fora.', tip: 'Abre as pernas.' },
-            { id: 'ex_adut', name: 'Cadeira Adutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por dentro.', tip: 'Fecha as pernas.' }
+            { id: 'ex_abdu', name: 'Cadeira Abdutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por fora (abre as pernas — glúteo lateral).', tip: 'ABdutora = ABre.' },
+            { id: 'ex_adut', name: 'Cadeira Adutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por dentro (fecha as pernas — parte interna da coxa).', tip: 'ADutora = ADiciona/fecha.' }
           ],
           B: [
             { id: 'ex_pux', name: 'Puxada Alta', sets: 3, reps: '12', rest: 60, identify: 'Torre alta.', tip: 'Base para barra fixa.' },
@@ -672,12 +560,9 @@
       if (!raw) return base;
       const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
       return {
-        ...base,
-        ...p,
-        schemaVersion: SCHEMA_VERSION,
+        ...base, ...p, schemaVersion: SCHEMA_VERSION,
         colors: { ...DEFAULT_COLORS, ...(p.colors || {}) },
-        photos: p.photos || {},
-        gymOverrides: p.gymOverrides || {},
+        photos: p.photos || {}, gymOverrides: p.gymOverrides || {},
         cardioPlusSelected: Array.isArray(p.cardioPlusSelected) ? p.cardioPlusSelected : base.cardioPlusSelected,
         sessionOverrides: p.sessionOverrides || {},
         draft: { ...base.draft, ...(p.draft || {}), setReps: (p.draft && p.draft.setReps) || {} },
@@ -689,28 +574,27 @@
 
     let state = (() => { try { return migrateState(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gymhub_v3_state')); } catch { return seedData(); } })();
     let calDate = new Date(); calDate.setDate(1);
-    let wakeLock = null, toastTimeout = null;
+    let wakeLock = null, toastTimeout = null, dragIndex = null;
 
     const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
     function getScheduleForISO(iso) {
       if (state.gymOverrides[iso]) return state.gymOverrides[iso];
-      if (DEFAULT_HOLIDAYS[iso]) return DEFAULT_HOLIDAYS[iso];
       const [y, m, d] = iso.split('-').map(Number);
       const dow = new Date(y, m - 1, d).getDay();
-      if (dow === 0) return { mode: 'sunday', openHour: 8, closeHour: 14, label: 'Domingo' };
+      if (dow === 0) return { mode: 'sunday', openHour: 8, closeHour: 14, label: 'Domingo e feriados' };
       if (dow === 6) return { mode: 'saturday', openHour: 8, closeHour: 17, label: 'Sábado' };
       return { mode: 'weekday', openHour: 5, closeHour: 23, label: 'Seg–Sex' };
     }
 
     function computeGymState(now = new Date()) {
       const iso = toISO(now), sch = getScheduleForISO(iso), hour = now.getHours() + now.getMinutes() / 60;
-      if (sch.mode === 'closed') return { cls: 'closed', detail: `${sch.label || 'Feriado'} · Fechada o dia todo.` };
+      if (sch.mode === 'closed') return { cls: 'closed', detail: `${sch.label || 'Ajuste'} · Fechada.` };
       if (hour < (sch.openHour || 5)) return { cls: 'closed', detail: `${sch.label} · Abre às ${sch.openHour}h.` };
       if (hour >= sch.closeHour) return { cls: 'closed', detail: `${sch.label} · Encerrou às ${sch.closeHour}h.` };
       if ((sch.closeHour - hour) <= 2 || hour >= 21) return { cls: 'late', detail: `${sch.label} · Reta final (fecha às ${sch.closeHour}h).` };
-      if (sch.mode === 'short' || sch.mode === 'sunday') return { cls: 'short', detail: `${sch.label} · Horário reduzido (${sch.openHour || 8}h–${sch.closeHour}h).` };
-      return { cls: 'open', detail: `${sch.label} · Aberta (${sch.openHour}h às ${sch.closeHour}h).` };
+      if (sch.mode === 'short' || sch.mode === 'sunday') return { cls: 'short', detail: `${sch.label} · Até ${sch.closeHour}h.` };
+      return { cls: 'open', detail: `${sch.label} · ${sch.openHour}h às ${sch.closeHour}h.` };
     }
 
     function renderDateAndGymStatus() {
@@ -749,6 +633,12 @@
         return ordered;
       }
       return filtered;
+    }
+
+    function applySessionOrder(items) {
+      if (state.activeSplit === 'avulso') state.cardioPlusSelected = items.map(e => e.id);
+      else { const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] }; cur.order = items.map(e => e.id); state.sessionOverrides[state.activeSplit] = cur; }
+      saveState(); renderExercises(); tickRest();
     }
 
     function getNextExercise() { return getActiveExercises().find(ex => (state.draft.setsDone[ex.id] || []).length < (ex.sets || 3)) || null; }
@@ -813,20 +703,62 @@
           </div>`;
         }).join('');
         const execBtn = timed ? `<button class="btn btn-xs" data-action="start-rest" data-sec="${parseTargetReps(ex.reps)}">Timer ${parseTargetReps(ex.reps)}s</button>` : '';
-        return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}">
+        return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}" data-drag-idx="${idx}">
           <div class="ex-top">
             <div><div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div>
             <div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div></div>
-            <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="move-session-ex" data-idx="${idx}" data-dir="-1">↑</button><button class="btn btn-xs" data-action="move-session-ex" data-idx="${idx}" data-dir="1">↓</button><button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button><button class="btn btn-xs btn-danger" data-action="remove-session-ex" data-id="${ex.id}">✕</button></div>
+            <div class="ex-actions">${execBtn}<span class="btn btn-xs drag-handle" data-drag-handle="${idx}" title="Arrastar para reordenar">⋮⋮</span><button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button><button class="btn btn-xs btn-danger" data-action="remove-session-ex" data-id="${ex.id}">✕</button></div>
           </div>
           <div class="sets-stack">${setsHtml}</div>
           <div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="-10">-10</button><input class="load-input" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}',this.value)" /><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="10">+10</button></div>
         </div>`;
       }).join('');
+      bindDragReorder();
       document.getElementById('bikeMin').value = state.draft.bikeMin || '';
       document.getElementById('bikeKm').value = state.draft.bikeKm || '';
       const bb = document.getElementById('btnBikeDone'); bb.textContent = state.draft.bikeDone ? '✓ Bike feita' : 'Fiz a bike'; bb.className = `btn btn-sm ${state.draft.bikeDone ? 'btn-primary' : ''}`;
       renderRPE();
+    }
+
+    function bindDragReorder() {
+      const container = document.getElementById('exerciseList');
+      const cards = [...container.querySelectorAll('.ex-card')];
+      cards.forEach(card => {
+        const handle = card.querySelector('.drag-handle');
+        if (!handle) return;
+        handle.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          dragIndex = Number(card.dataset.dragIdx);
+          card.classList.add('dragging');
+          handle.setPointerCapture(e.pointerId);
+
+          const onMove = ev => {
+            const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.ex-card');
+            cards.forEach(c => c.classList.remove('drag-over'));
+            if (target && target !== card) target.classList.add('drag-over');
+          };
+
+          const onUp = ev => {
+            handle.removeEventListener('pointermove', onMove);
+            handle.removeEventListener('pointerup', onUp);
+            const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.ex-card');
+            cards.forEach(c => c.classList.remove('dragging', 'drag-over'));
+            if (target && dragIndex !== null) {
+              const dropIndex = Number(target.dataset.dragIdx);
+              if (dropIndex !== dragIndex) {
+                const items = getActiveExercises();
+                const [moved] = items.splice(dragIndex, 1);
+                items.splice(dropIndex, 0, moved);
+                applySessionOrder(items);
+              }
+            }
+            dragIndex = null;
+          };
+
+          handle.addEventListener('pointermove', onMove);
+          handle.addEventListener('pointerup', onUp);
+        });
+      });
     }
 
     function setLoad(id, v) { const num = parseFloat(String(v).replace(',', '.')); if (!isNaN(num)) { state.draft.loads[id] = num; saveState(); showToast(`${num} kg salvo`); } }
@@ -842,41 +774,23 @@
         const def = n ? (n.rest || 60) : 60;
         document.getElementById('restDisplay').textContent = `00:${String(def).padStart(2,'0')}`;
         document.getElementById('restNextEx').textContent = n ? `Próx: ${n.name}` : 'Próx: Bike';
-        document.getElementById('btnRestPlay').style.display = 'inline-flex';
-        document.getElementById('btnRestSkip').style.display = 'none';
+        document.getElementById('btnRestPlay').style.display = 'inline-flex'; document.getElementById('btnRestSkip').style.display = 'none';
         return;
       }
       const rem = Math.ceil((rt.endAt - Date.now()) / 1000);
       if (rem <= 0) { rt.endAt = null; rt.done = true; saveState(); tickRest(); showToast('Descanso concluído!'); return; }
       document.getElementById('restDisplay').textContent = `00:${String(rem).padStart(2,'0')}`;
       document.getElementById('restNextEx').textContent = rem <= 10 ? 'Prepare-se!' : 'Descansando';
-      document.getElementById('btnRestPlay').style.display = 'none';
-      document.getElementById('btnRestSkip').style.display = 'inline-flex';
+      document.getElementById('btnRestPlay').style.display = 'none'; document.getElementById('btnRestSkip').style.display = 'inline-flex';
     }
 
     function openFinishSummary() {
-      const items = getActiveExercises();
-      const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
+      const items = getActiveExercises(), wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
       const mins = Math.max(1, Math.round(ms / 60000) || 45);
       let doneSets = 0, totalVolKg = 0;
-      items.forEach(ex => {
-        const load = getEffectiveLoad(ex) || 0;
-        const arr = state.draft.setsDone[ex.id] || [];
-        doneSets += arr.length;
-        arr.forEach(i => { totalVolKg += load * getSetReps(ex, i); });
-      });
+      items.forEach(ex => { const load = getEffectiveLoad(ex) || 0, arr = state.draft.setsDone[ex.id] || []; doneSets += arr.length; arr.forEach(i => { totalVolKg += load * getSetReps(ex, i); }); });
       const rpeMap = { easy: 'Leve', good: 'Na medida', hard: 'Pesado' };
-      openModal(`
-        <div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>
-        <div class="secondary">Confira o resumo do seu ${SPLIT_LABELS[state.activeSplit]} antes de salvar no calendário:</div>
-        <div class="summary-grid">
-          <div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div>
-          <div class="summary-stat"><div class="s-val">${doneSets}</div><div class="s-lbl">Séries feitas</div></div>
-          <div class="summary-stat"><div class="s-val">${Math.round(totalVolKg)} kg</div><div class="s-lbl">Volume total</div></div>
-          <div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div>
-        </div>
-        <button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>
-      `, true);
+      openModal(`<div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="summary-grid"><div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div><div class="summary-stat"><div class="s-val">${doneSets}</div><div class="s-lbl">Séries feitas</div></div><div class="summary-stat"><div class="s-val">${Math.round(totalVolKg)} kg</div><div class="s-lbl">Volume total</div></div><div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div></div><button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>`, true);
     }
 
     function renderTemplates() {
@@ -904,15 +818,21 @@
       let h = ['D','S','T','Q','Q','S','S'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
       for(let i=0;i<first;i++) h+=`<div class="cal-day empty"></div>`;
       for(let d=1;d<=days;d++){
-        const iso=toISO(new Date(y,m,d)), entries=state.history.filter(x=>x.date===iso), w=entries.find(x=>x.type!=='rest');
+        const iso=toISO(new Date(y,m,d)), entries=state.history.filter(x=>x.date===iso), w=entries.find(x=>x.type!=='rest'), isManualRest=!w && entries.some(x=>x.type==='rest');
         const hasOv = state.gymOverrides && state.gymOverrides[iso];
+        const sch = getScheduleForISO(iso);
         let cls='cal-day', st='';
-        if(w){cls+=' has-entry';st=`background:${state.colors[w.type]||state.colors.avulso};`;}else if(iso<today)cls+=' auto-rest';
-        if(iso===today)cls+=' today'; if(hasOv)cls+=' has-override-dot';
+        if(w){cls+=' has-entry';st=`background:${state.colors[w.type]||state.colors.avulso};`;}
+        else if(iso<today){
+          if(isManualRest || sch.mode==='closed' || sch.mode==='sunday') cls+=' rest-ok';
+          else cls+=' missed-day';
+        }
+        if(iso===today)cls+=' today';
+        if(hasOv)cls+=' has-override-dot';
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
+      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('')+`<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem registro</span>`;
       renderMuscleVolume();
     }
 
@@ -939,11 +859,9 @@
       openModal(`<div class="modal-title"><span>${ex.name}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="ex-visual-box">${photo ? `<img src="${photo}" alt="${ex.name}" />` : `<div class="muted">Sem foto ainda</div>`}<div style="display:flex;gap:8px;margin-top:8px;"><label class="btn btn-xs" style="cursor:pointer;">${photo?'Trocar foto':'Adicionar foto'}<input type="file" accept="image/*" style="display:none;" onchange="savePhoto('${pk}','${ex.id}',event)" /></label>${photo?`<button class="btn btn-xs btn-danger" data-action="remove-photo" data-pk="${pk}" data-id="${ex.id}">Remover</button>`:''}</div></div><div class="tip-section"><strong>Como identificar</strong>${ex.identify||''}</div><div class="tip-section"><strong>Como fazer</strong>${ex.tip||''}</div>`, false);
     }
 
-    // SINGLE DELEGATED CLICK HANDLER (cleaner, safer, zero inline quote bugs)
     document.addEventListener('click', async e => {
       if (e.target.id === 'modalBackdrop') { closeModal(); return; }
-      const el = e.target.closest('[data-action]');
-      if (!el) return;
+      const el = e.target.closest('[data-action]'); if (!el) return;
       const act = el.dataset.action;
 
       if (act === 'close-modal') closeModal();
@@ -952,8 +870,8 @@
       else if (act === 'export-backup') exportBackup();
       else if (act === 'trigger-import') document.getElementById('importFile').click();
       else if (act === 'switch-tab') switchTab(el.dataset.tab);
-      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom/Feriados 8h–14h · Vésperas (24/12 e 31/12) até 16h · 25/12 e 01/01 fechada.</div>`, false); }
-      else if (act === 'open-gym-hours') { const iso = el.dataset.iso, sch = getScheduleForISO(iso); openModal(`<div class="modal-title"><span>Horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">Atual: ${sch.label} (${sch.mode}${sch.closeHour?`, até ${sch.closeHour}h`:''})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed">Fechada</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-close="16">Até 16h</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-close="14">Até 14h</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-close="23">Normal (23h)</button></div>`, false); }
+      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom e feriados 8h–14h.</div>`, false); }
+      else if (act === 'open-gym-hours') { const iso = el.dataset.iso, sch = getScheduleForISO(iso); openModal(`<div class="modal-title"><span>Editar horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">Atual: ${sch.label} (${sch.mode}${sch.closeHour?`, até ${sch.closeHour}h`:''})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn btn-primary" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-close="23">Normal (5h–23h)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-close="16">Até 16h (véspera)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-close="14">Até 14h (dom/feriado)</button><button class="btn btn-danger" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed">Fechada</button></div>`, false); }
       else if (act === 'set-gym-ov') { state.gymOverrides[el.dataset.iso] = { mode: el.dataset.mode, closeHour: el.dataset.close ? Number(el.dataset.close) : null, label: 'Ajuste manual' }; saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário atualizado'); }
       else if (act === 'select-split') { state.activeSplit = el.dataset.split; state.draft.rpeManual = false; saveState(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'toggle-cp') { const id = el.dataset.id; state.cardioPlusSelected = state.cardioPlusSelected.includes(id) ? state.cardioPlusSelected.filter(x => x !== id) : [...state.cardioPlusSelected, id]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
@@ -961,7 +879,6 @@
       else if (act === 'step-rep') { const ex = getActiveExercises().find(x => x.id === el.dataset.id); if (!ex) return; const i = Number(el.dataset.idx); state.draft.setReps[`${ex.id}_${i}`] = Math.max(1, getSetReps(ex, i) + Number(el.dataset.delta)); state.draft.rpeManual = false; saveState(); renderExercises(); }
       else if (act === 'toggle-set') { const id = el.dataset.id, i = Number(el.dataset.idx); if (!state.draft.setsDone[id]) state.draft.setsDone[id] = []; const arr = state.draft.setsDone[id], p = arr.indexOf(i), ex = getActiveExercises().find(x => x.id === id); if (p >= 0) arr.splice(p, 1); else { arr.push(i); startRest((ex && ex.rest) || 60); } state.draft.rpeManual = false; saveState(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'adj-load') { const ex = getActiveExercises().find(x => x.id === el.dataset.id); if (ex) { setLoad(ex.id, Math.max(0, (getEffectiveLoad(ex) || 0) + Number(el.dataset.delta))); renderExercises(); } }
-      else if (act === 'move-session-ex') { const items = getActiveExercises(), idx = Number(el.dataset.idx), t = idx + Number(el.dataset.dir); if (t < 0 || t >= items.length) return; [items[idx], items[t]] = [items[t], items[idx]]; if (state.activeSplit === 'avulso') state.cardioPlusSelected = items.map(x => x.id); else { const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] }; cur.order = items.map(x => x.id); state.sessionOverrides[state.activeSplit] = cur; } saveState(); renderExercises(); tickRest(); }
       else if (act === 'remove-session-ex') { const id = el.dataset.id; if (state.activeSplit === 'avulso') state.cardioPlusSelected = state.cardioPlusSelected.filter(x => x !== id); else { const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] }; if (!cur.removed.includes(id)) cur.removed.push(id); cur.order = (cur.order || []).filter(x => x !== id); state.sessionOverrides[state.activeSplit] = cur; } saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Removido só hoje'); }
       else if (act === 'open-tip') openTipPopover(el.dataset.id);
       else if (act === 'remove-photo') { delete state.photos[el.dataset.pk]; saveState(); openTipPopover(el.dataset.id); }
