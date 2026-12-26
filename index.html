@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#0e1d1f" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=4.5" />
-  <link rel="apple-touch-icon" href="icon.png?v=4.5" />
-  <link rel="manifest" href="manifest.json?v=4.5" />
+  <link rel="icon" type="image/png" href="icon.png?v=4.6" />
+  <link rel="apple-touch-icon" href="icon.png?v=4.6" />
+  <link rel="manifest" href="manifest.json?v=4.6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -38,7 +38,6 @@
       --danger-soft: rgba(242, 139, 130, 0.18);
       --success: #34d399;
       --success-soft: rgba(52, 211, 153, 0.18);
-      --late-evening: #64748b;
 
       --rest-bg: rgba(255, 255, 255, 0.08);
       --rest-text: #769695;
@@ -73,7 +72,6 @@
       --text-muted: #5f7c7e;
       --danger: #d96b6b;
       --success: #16a34a;
-      --late-evening: #475569;
       --rest-bg: rgba(15, 48, 50, 0.09);
       --rest-text: #5f7c7e;
       --shadow-soft: 0 12px 32px rgba(15, 41, 43, 0.12);
@@ -82,7 +80,6 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
-    /* Elaborated dark gym aura + crisp 8-bit sparkles */
     html, body {
       margin: 0; padding: 0; min-height: 100dvh;
       background-color: var(--bg-solid);
@@ -113,7 +110,6 @@
     .pico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .pico-lg { width: 20px; height: 20px; }
 
-    /* Top Header: Date + Gym Status Pill + Settings button on the right corner */
     .top-header {
       position: relative; z-index: 42;
       padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
@@ -122,21 +118,13 @@
     .header-center { display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .date-line { font-size: 17px; font-weight: 800; color: var(--text); text-transform: capitalize; letter-spacing: -0.02em; line-height: 1.1; }
     .gym-status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 700;
-      padding: 4px 12px; border-radius: 999px;
-      border: 1px solid transparent; cursor: pointer;
-      transition: transform 0.12s ease;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
     }
-    .gym-status-pill:active { transform: scale(0.96); }
     .gym-status-pill.open { background: rgba(52, 211, 153, 0.20); color: #86efac; border-color: rgba(52, 211, 153, 0.35); }
     .gym-status-pill.closed { background: rgba(242, 139, 130, 0.22); color: #fca5a5; border-color: rgba(242, 139, 130, 0.38); }
     .gym-status-pill.short { background: rgba(245, 158, 11, 0.20); color: #fcd34d; border-color: rgba(245, 158, 11, 0.38); }
     .gym-status-pill.late { background: rgba(100, 116, 139, 0.28); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
-    [data-theme="light"] .gym-status-pill.open { background: rgba(22, 163, 74, 0.16); color: #14532d; border-color: rgba(22, 163, 74, 0.32); }
-    [data-theme="light"] .gym-status-pill.closed { background: rgba(217, 107, 107, 0.18); color: #7f1d1d; border-color: rgba(217, 107, 107, 0.34); }
-    [data-theme="light"] .gym-status-pill.short { background: rgba(217, 119, 6, 0.16); color: #78350f; border-color: rgba(217, 119, 6, 0.32); }
-    [data-theme="light"] .gym-status-pill.late { background: rgba(71, 85, 105, 0.18); color: #1e293b; border-color: rgba(71, 85, 105, 0.30); }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .corner-gear-btn {
@@ -144,30 +132,15 @@
       background: var(--surface-glass); border: 1px solid var(--border-glass);
       color: var(--text); display: grid; place-items: center; cursor: pointer;
     }
-    .corner-gear-btn:active { transform: scale(0.95); }
 
-    /* Sticky Workout Session Bar (no settings button here!) */
     .session-bar {
       position: sticky; top: env(safe-area-inset-top); z-index: 40;
-      margin: 4px 12px 0;
-      background: var(--surface-glass-bar);
+      margin: 4px 12px 0; background: var(--surface-glass-bar);
       backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%);
-      border: 1.5px solid var(--border-glass);
-      border-radius: 18px;
-      padding: 10px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      border: 1.5px solid var(--border-glass); border-radius: 18px; padding: 10px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); transition: all 0.25s ease;
     }
-    .session-bar.running {
-      border-color: var(--pine);
-      background: rgba(15, 48, 50, 0.84);
-      box-shadow: 0 0 24px rgba(45, 212, 191, 0.26);
-    }
-    [data-theme="light"] .session-bar.running {
-      background: rgba(240, 253, 250, 0.90);
-      border-color: #0d9488;
-      box-shadow: 0 0 20px rgba(13, 148, 136, 0.22);
-    }
+    .session-bar.running { border-color: var(--pine); background: rgba(15, 48, 50, 0.84); box-shadow: 0 0 24px rgba(45, 212, 191, 0.26); }
     .session-bar-inner { max-width: 680px; margin: 0 auto; }
     .session-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .session-time-wrap { display: flex; align-items: center; gap: 8px; }
@@ -201,33 +174,45 @@
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--pine); color: var(--pine-ink); border-color: transparent; }
-    .btn-amber { background: var(--amber); color: #09090b; border-color: transparent; }
     .btn-danger { color: var(--danger); border-color: rgba(242, 139, 130, 0.35); background: var(--danger-soft); }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
     .btn-xs { padding: 4px 9px; font-size: 11px; }
     .btn-full { width: 100%; padding: 13px; font-size: 14px; border-radius: 999px; font-weight: 700; }
 
-    .split-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    /* 4-column Split Selector (A, B, C, Cardio+) */
+    .split-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .split-btn {
       background: var(--surface-glass-soft); border: 1px solid var(--border-glass); border-radius: 16px;
-      padding: 11px 9px; text-align: left; cursor: pointer; position: relative; overflow: hidden;
+      padding: 10px 7px; text-align: left; cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.16s ease;
     }
-    .split-btn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.85; }
+    .split-btn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.9; }
     .split-btn.c-A::before { background: var(--cat-A); }
     .split-btn.c-B::before { background: var(--cat-B); }
     .split-btn.c-C::before { background: var(--cat-C); }
-    .split-btn.active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); }
-    .split-name { font-size: 13px; font-weight: 700; }
-    .split-sub { font-size: 10px; opacity: 0.78; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .split-meta { font-size: 10px; opacity: 0.7; margin-top: 3px; font-weight: 600; }
+    .split-btn.c-avulso::before { background: var(--cat-avulso); }
+    .split-btn.active.c-A { background: var(--cat-A); color: #0f292b; border-color: var(--cat-A); }
+    .split-btn.active.c-B { background: var(--cat-B); color: #0f292b; border-color: var(--cat-B); }
+    .split-btn.active.c-C { background: var(--cat-C); color: #0f292b; border-color: var(--cat-C); }
+    .split-btn.active.c-avulso { background: var(--cat-avulso); color: #0f292b; border-color: var(--cat-avulso); }
+    .split-name { font-size: 12px; font-weight: 800; }
+    .split-sub { font-size: 9.5px; opacity: 0.85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .split-meta { font-size: 9.5px; opacity: 0.75; margin-top: 3px; font-weight: 700; }
 
-    .quick-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .chip-btn {
-      background: var(--surface-glass-strong); border: 1px solid var(--border-glass); border-radius: 999px;
-      padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary);
+    /* Cardio+ chip picker */
+    .picker-card {
+      background: var(--surface-glass); border: 1px solid rgba(196, 161, 232, 0.35);
+      border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px;
     }
-    .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .picker-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pick-chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: var(--surface-glass-soft); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    }
+    .pick-chip.on { background: var(--cat-avulso); color: #0f292b; border-color: var(--cat-avulso); }
+
+    .session-tools-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .session-tools-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
     .rest-card {
       background: var(--surface-glass-strong); border: 2px solid var(--pine); border-radius: var(--radius);
@@ -257,7 +242,6 @@
     }
     .ex-card.is-next { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
     .ex-card.is-next .ex-meta-row { color: rgba(4, 47, 46, 0.78); }
-    [data-theme="light"] .ex-card.is-next .ex-meta-row { color: rgba(248, 251, 251, 0.78); }
     .ex-card.is-next .badge { background: rgba(0, 0, 0, 0.14); color: var(--pine-ink); }
     .ex-card.is-next .set-row-box { background: rgba(0, 0, 0, 0.12); border-color: rgba(0, 0, 0, 0.2); }
     .ex-card.is-next .load-input { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.34); color: var(--pine-ink); }
@@ -267,6 +251,7 @@
     .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .ex-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; letter-spacing: -0.01em; }
     .ex-meta-row { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+    .ex-actions { display: flex; gap: 4px; flex-shrink: 0; }
     .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--rest-bg); color: var(--text-secondary); }
 
     .sets-stack { display: flex; flex-direction: column; gap: 7px; margin: 11px 0; }
@@ -293,28 +278,15 @@
     .vol-track { height: 7px; border-radius: 999px; background: var(--rest-bg); overflow: hidden; }
     .vol-fill { height: 100%; border-radius: 999px; background: var(--pine); transition: width 0.3s ease; }
 
-    /* iPhone silhouette + sparkle button */
     .wake-fab {
       position: fixed; right: 16px; bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom)); z-index: 42;
-      width: 44px; height: 48px; border-radius: 13px;
-      background: var(--surface-glass-strong); backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-glass);
-      color: var(--text-muted);
-      display: grid; place-items: center;
-      cursor: pointer; box-shadow: var(--shadow-soft);
-      transition: all 0.2s ease;
+      width: 44px; height: 48px; border-radius: 13px; background: var(--surface-glass-strong); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-glass); color: var(--text-muted); display: grid; place-items: center; cursor: pointer;
     }
-    .wake-fab.on {
-      background: var(--pine); color: var(--pine-ink); border-color: var(--pine);
-      box-shadow: 0 0 20px rgba(45, 212, 191, 0.65);
-    }
+    .wake-fab.on { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 0 20px rgba(45, 212, 191, 0.65); }
 
     .bottom-nav-wrap { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 16px; right: 16px; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
-    .bottom-nav {
-      pointer-events: auto; width: 100%; max-width: 430px; height: var(--nav-h);
-      background: var(--surface-glass-strong); backdrop-filter: blur(22px); border: 1.5px solid var(--border-glass);
-      border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 6px; box-shadow: var(--shadow-pill);
-    }
+    .bottom-nav { pointer-events: auto; width: 100%; max-width: 430px; height: var(--nav-h); background: var(--surface-glass-strong); backdrop-filter: blur(22px); border: 1.5px solid var(--border-glass); border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 6px; box-shadow: var(--shadow-pill); }
     .nav-item { background: transparent; border: none; color: var(--text-secondary); height: 100%; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .nav-item .nav-lbl { display: none; }
     .nav-item.active { background: var(--pine); color: var(--pine-ink); padding: 0 15px; }
@@ -407,7 +379,6 @@
     <symbol id="p-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
       <path d="M3 14c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-3 3-3"/><path d="M3 19c2.5-3 5-3 7.5 0s5 3 7.5 0"/>
     </symbol>
-    <!-- iPhone silhouette with dynamic island/notch + sparkle -->
     <symbol id="p-iphone-awake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="5.5" y="2.5" width="13" height="19" rx="3.2"/>
       <rect x="9.5" y="4.6" width="5" height="1.4" rx="0.7" fill="currentColor" stroke="none"/>
@@ -419,7 +390,6 @@
     </symbol>
   </svg>
 
-  <!-- Date & Gym Status Header + corner Settings gear -->
   <header class="top-header">
     <div></div>
     <div class="header-center">
@@ -434,7 +404,6 @@
     </button>
   </header>
 
-  <!-- Sticky Workout Session Bar (changes border/glow when running) -->
   <div class="session-bar" id="sessionBar">
     <div class="session-bar-inner">
       <div class="session-bar-top">
@@ -458,11 +427,9 @@
     <section class="tab-panel active" id="tab-treinar">
       <div class="card">
         <div class="split-grid" id="splitGrid"></div>
-        <div class="quick-actions">
-          <button class="chip-btn" onclick="selectSplit('avulso')"><span class="leg-dot" id="dotAvulso"></span><svg class="pico"><use href="#p-bike"></use></svg>Cardio + Colchonete</button>
-          <button class="chip-btn" onclick="openYogaModal()"><span class="leg-dot" id="dotYoga"></span><svg class="pico"><use href="#p-wave"></use></svg>Yoga</button>
-        </div>
       </div>
+
+      <div id="cardioPlusPicker" style="display:none;"></div>
 
       <div class="rest-card" id="restCard">
         <div class="rest-top">
@@ -488,6 +455,11 @@
           <button class="btn btn-xs" onclick="startRest(90)">90s</button>
           <button class="btn btn-xs" onclick="addRest(15)">+15s</button>
         </div>
+      </div>
+
+      <div class="session-tools-row">
+        <span class="session-tools-label" id="sessionLabel">Treino A · hoje</span>
+        <button class="btn btn-xs" onclick="resetSessionOverride()">Restaurar padrão</button>
       </div>
 
       <div id="exerciseList"></div>
@@ -519,16 +491,13 @@
           <div style="display:flex; gap:8px; align-items:center;">
             <label class="color-pill"><span>Cor</span><input type="color" id="tplColorPicker" onchange="updateCurrentTplColor(this.value)" /></label>
             <select id="templateSelect" onchange="renderTemplates()" style="background:var(--surface-glass-strong); border:1px solid var(--border-subtle); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600;">
-              <option value="A">Treino A</option><option value="B">Treino B</option><option value="C">Treino C</option><option value="avulso">Cardio + Colchonete</option><option value="yoga">Yoga</option>
+              <option value="A">Treino A</option><option value="B">Treino B</option><option value="C">Treino C</option><option value="avulso">Cardio+</option><option value="yoga">Yoga</option>
             </select>
           </div>
         </div>
         <div id="templateList"></div>
         <div class="add-ex-box" id="addExBox">
-          <div>
-            <label class="add-ex-label" for="newExName">Novo exercício</label>
-            <input type="text" id="newExName" placeholder="Ex.: Coice na máquina" />
-          </div>
+          <div><label class="add-ex-label" for="newExName">Novo exercício</label><input type="text" id="newExName" placeholder="Ex.: Coice na máquina" /></div>
           <div class="add-ex-row">
             <div><label class="add-ex-label" for="newExTarget">Séries × reps</label><input type="text" id="newExTarget" placeholder="3x12" /></div>
             <div><label class="add-ex-label" for="newExRest">Descanso (s)</label><input type="number" id="newExRest" inputmode="numeric" placeholder="60" /></div>
@@ -560,7 +529,7 @@
         <div id="muscleVolumeBox"></div>
       </div>
 
-      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Toque na bolinha de horário no topo para ver ou editar exceções de um dia.</div></div>
+      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Em dias em casa, toque no dia no calendário para registrar <strong>Yoga</strong>.</div></div>
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
@@ -587,11 +556,20 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '4.5.0', STORAGE_KEY = 'gymhub_v4_state', RING_CIRC = 2 * Math.PI * 26;
+    const APP_VERSION = '4.6.0', STORAGE_KEY = 'gymhub_v4_state', RING_CIRC = 2 * Math.PI * 26;
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
-    const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio + Colchonete', yoga: 'Yoga' };
-    const SPLIT_SUBTITLES = { A: 'Pernas e glúteos', B: 'Costas e abdômen', C: 'Pernas leve e infra', avulso: 'Abdômen e bike', yoga: 'Alongamento' };
-    const MUSCLE_GROUPS = { agachamento: 'Pernas & Glúteos', elevacao: 'Pernas & Glúteos', abdutora: 'Pernas & Glúteos', adutora: 'Pernas & Glúteos', 'leg press': 'Pernas & Glúteos', puxada: 'Costas (Base Barra Fixa)', remada: 'Costas (Base Barra Fixa)', abdominal: 'Core / Abdômen', prancha: 'Core / Abdômen' };
+    const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
+    const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
+    const MUSCLE_GROUPS = { agachamento: 'Pernas & Glúteos', elevacao: 'Pernas & Glúteos', abdutora: 'Pernas & Glúteos', adutora: 'Pernas & Glúteos', 'leg press': 'Pernas & Glúteos', coice: 'Pernas & Glúteos', puxada: 'Costas (Base Barra Fixa)', remada: 'Costas (Base Barra Fixa)', abdominal: 'Core / Abdômen', prancha: 'Core / Abdômen' };
+
+    const CARDIO_PLUS_POOL = [
+      { id: 'cp_supra', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Solte o ar ao subir.' },
+      { id: 'cp_infra', name: 'Abdominal Infra', sets: 3, reps: '12', rest: 45, identify: 'No colchonete.', tip: 'Lombar apoiada.' },
+      { id: 'cp_prancha', name: 'Prancha Isométrica', sets: 3, reps: '25', rest: 45, identify: 'No colchonete.', tip: 'Corpo alinhado.' },
+      { id: 'cp_coice', name: 'Coice 4 Apoios', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Sem dobrar a lombar.' },
+      { id: 'cp_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Aperte o glúteo no alto.' },
+      { id: 'cp_along', name: 'Alongamento / Mobilidade', sets: 2, reps: '30', rest: 20, identify: 'No colchonete.', tip: 'Respire devagar.' }
+    ];
 
     const DEFAULT_HOLIDAYS = {
       '2026-12-24': { mode: 'short', closeHour: 16, label: 'Véspera de Natal' },
@@ -612,80 +590,38 @@
     }
 
     function computeGymState(now = new Date()) {
-      const iso = toISO(now);
-      const sch = getScheduleForISO(iso);
-      const hour = now.getHours() + now.getMinutes() / 60;
-
-      if (sch.mode === 'closed') {
-        return { cls: 'closed', badge: 'Fechada hoje', detail: `${sch.label || 'Feriado'} · Fechada o dia todo.` };
-      }
-      if (hour < (sch.openHour || 5)) {
-        return { cls: 'closed', badge: 'Fechada agora', detail: `${sch.label} · Abre às ${sch.openHour}h.` };
-      }
-      if (hour >= sch.closeHour) {
-        return { cls: 'closed', badge: 'Fechada agora', detail: `${sch.label} · Encerrou às ${sch.closeHour}h.` };
-      }
-      const left = sch.closeHour - hour;
-      if (left <= 2 || hour >= 21) {
-        return { cls: 'late', badge: `Fecha às ${sch.closeHour}h`, detail: `${sch.label} · Reta final (até ${sch.closeHour}h).` };
-      }
-      if (sch.mode === 'short' || sch.mode === 'sunday') {
-        return { cls: 'short', badge: `Até ${sch.closeHour}h`, detail: `${sch.label} · Horário reduzido (${sch.openHour || 8}h–${sch.closeHour}h).` };
-      }
+      const iso = toISO(now), sch = getScheduleForISO(iso), hour = now.getHours() + now.getMinutes() / 60;
+      if (sch.mode === 'closed') return { cls: 'closed', badge: 'Fechada hoje', detail: `${sch.label || 'Feriado'} · Fechada o dia todo.` };
+      if (hour < (sch.openHour || 5)) return { cls: 'closed', badge: 'Fechada agora', detail: `${sch.label} · Abre às ${sch.openHour}h.` };
+      if (hour >= sch.closeHour) return { cls: 'closed', badge: 'Fechada agora', detail: `${sch.label} · Encerrou às ${sch.closeHour}h.` };
+      if ((sch.closeHour - hour) <= 2 || hour >= 21) return { cls: 'late', badge: `Fecha às ${sch.closeHour}h`, detail: `${sch.label} · Reta final.` };
+      if (sch.mode === 'short' || sch.mode === 'sunday') return { cls: 'short', badge: `Até ${sch.closeHour}h`, detail: `${sch.label} · Horário reduzido.` };
       return { cls: 'open', badge: 'Aberta hoje', detail: `${sch.label} · ${sch.openHour}h às ${sch.closeHour}h.` };
     }
 
     function renderDateAndGymStatus() {
       const now = new Date();
       document.getElementById('todayDateLine').textContent = now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
-      const st = computeGymState(now);
-      const pill = document.getElementById('gymStatusPill');
+      const st = computeGymState(now), pill = document.getElementById('gymStatusPill');
       pill.className = `gym-status-pill ${st.cls}`;
       document.getElementById('gymStatusText').textContent = st.badge;
     }
 
     function openGymHoursModal(targetISO) {
-      const iso = targetISO || todayISO();
-      const sch = getScheduleForISO(iso);
-      const st = iso === todayISO() ? computeGymState(new Date()).detail : `${sch.label} · modo: ${sch.mode}${sch.closeHour ? ` (até ${sch.closeHour}h)` : ''}`;
-      openModal(`
-        <div class="modal-title"><span>Horário · ${iso}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom/Feriados 8h–14h · Vésperas (24/12 e 31/12) até 16h · 25/12 e 01/01 fechada.</div>
-        <div class="secondary" style="margin-bottom:10px;">${st}</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn" onclick="setGymOverride('${iso}','closed',null)">Fechada</button>
-          <button class="btn" onclick="setGymOverride('${iso}','short',16)">Até 16h</button>
-          <button class="btn" onclick="setGymOverride('${iso}','sunday',14)">Até 14h (Dom)</button>
-          <button class="btn" onclick="setGymOverride('${iso}','weekday',23)">Normal (23h)</button>
-        </div>
-        ${(state.gymOverrides && state.gymOverrides[iso]) ? `<button class="btn btn-danger btn-full" style="margin-top:10px;" onclick="clearGymOverride('${iso}')">Remover ajuste deste dia</button>` : ''}
-      `, false);
+      const iso = targetISO || todayISO(), sch = getScheduleForISO(iso);
+      openModal(`<div class="modal-title"><span>Horário · ${iso}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">${sch.label || 'Dia'} · ${sch.mode}${sch.closeHour?` (até ${sch.closeHour}h)`:''}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn" onclick="setGymOverride('${iso}','closed',null)">Fechada</button><button class="btn" onclick="setGymOverride('${iso}','short',16)">Até 16h</button><button class="btn" onclick="setGymOverride('${iso}','sunday',14)">Até 14h</button><button class="btn" onclick="setGymOverride('${iso}','weekday',23)">Normal (23h)</button></div>`, false);
     }
-
-    function setGymOverride(iso, mode, closeHour) {
-      if (!state.gymOverrides) state.gymOverrides = {};
-      state.gymOverrides[iso] = { mode, closeHour, label: 'Ajuste manual' };
-      saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário atualizado');
-    }
-    function clearGymOverride(iso) {
-      if (state.gymOverrides) delete state.gymOverrides[iso];
-      saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário padrão restaurado');
-    }
-
-    function getExercisePlaceholderSVG(name) {
-      const k = normName(name), s = 'currentColor';
-      if (k.includes('bike') || k.includes('cardio')) return `<svg viewBox="0 0 220 100" fill="none" stroke="${s}" stroke-width="3.5" stroke-linecap="round"><circle cx="62" cy="72" r="20"/><circle cx="158" cy="72" r="20"/><path d="M62 72l42-34h42l10 34M104 38l-14-18h24"/></svg>`;
-      if (k.includes('puxada') || k.includes('remada')) return `<svg viewBox="0 0 220 100" fill="none" stroke="${s}" stroke-width="3.5" stroke-linecap="round"><path d="M40 22h140M110 22v26M80 48h60"/><rect x="92" y="66" width="36" height="22" rx="4"/></svg>`;
-      return `<svg viewBox="0 0 220 100" fill="none" stroke="${s}" stroke-width="3.5" stroke-linecap="round"><rect x="44" y="45" width="132" height="10" rx="5"/><rect x="58" y="26" width="18" height="48" rx="4"/><rect x="144" y="26" width="18" height="48" rx="4"/></svg>`;
-    }
+    function setGymOverride(iso, mode, closeHour) { if (!state.gymOverrides) state.gymOverrides = {}; state.gymOverrides[iso] = { mode, closeHour, label: 'Ajuste manual' }; saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário atualizado'); }
 
     function seedData() {
       return {
         theme: 'dark', weeklyGoal: 3, colors: { ...DEFAULT_COLORS }, photos: {}, gymOverrides: {}, activeSplit: 'A',
+        cardioPlusSelected: ['cp_supra', 'cp_prancha'],
+        sessionOverrides: {},
         templates: {
           A: [
-            { id: 'ex_agach', name: 'Agachamento Livre', sets: 3, reps: '12', rest: 60, identify: 'Sem máquina — feito livre em pé.', tip: 'Pés na largura dos ombros, coluna reta.' },
-            { id: 'ex_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Suba o quadril apertando o glúteo por 1s.' },
+            { id: 'ex_agach', name: 'Agachamento Livre', sets: 3, reps: '12', rest: 60, identify: 'Livre em pé.', tip: 'Coluna reta.' },
+            { id: 'ex_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'Colchonete.', tip: 'Aperte o glúteo.' },
             { id: 'ex_abdu', name: 'Cadeira Abdutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por fora.', tip: 'Abre as pernas.' },
             { id: 'ex_adut', name: 'Cadeira Adutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por dentro.', tip: 'Fecha as pernas.' }
           ],
@@ -699,8 +635,7 @@
             { id: 'ex_leg', name: 'Leg Press', sets: 3, reps: '12', rest: 60, identify: 'Plataforma inclinada.', tip: 'Não trave os joelhos.' },
             { id: 'ex_elev_c', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'Colchonete ou coice.', tip: 'Sem dobrar a lombar.' },
             { id: 'ex_infra', name: 'Abdominal Infra', sets: 3, reps: '12', rest: 45, identify: 'Colchonete.', tip: 'Lombar apoiada.' }
-          ],
-          avulso: [{ id: 'ex_av_ab', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'Colchonete.', tip: 'Ritmo controlado.' }]
+          ]
         },
         history: [
           { date: '2026-12-18', type: 'A', durationMin: 55, bikeMin: 20, rpe: 'good', exercises: [{ name: 'Agachamento Livre', load: null }, { name: 'Elevação Pélvica', load: null }] },
@@ -724,6 +659,8 @@
         if (!p.colors) p.colors = { ...DEFAULT_COLORS };
         if (!p.photos) p.photos = {};
         if (!p.gymOverrides) p.gymOverrides = {};
+        if (!p.cardioPlusSelected) p.cardioPlusSelected = ['cp_supra', 'cp_prancha'];
+        if (!p.sessionOverrides) p.sessionOverrides = {};
         if (!p.draft) p.draft = { loads: {}, setsDone: {}, setReps: {}, bikeDone: false, bikeMin: '', bikeKm: '', rpe: null, rpeManual: false };
         if (!p.draft.setReps) p.draft.setReps = {};
         if (!p.workoutTimer) p.workoutTimer = { running: false, startAt: null, elapsedMs: 0 };
@@ -743,11 +680,9 @@
       document.documentElement.setAttribute('data-theme', t);
       document.getElementById('metaTheme').setAttribute('content', t === 'dark' ? '#0b191a' : '#7b9d9a');
       Object.entries(state.colors).forEach(([k, v]) => document.documentElement.style.setProperty(`--cat-${k}`, v));
-      document.getElementById('dotAvulso').style.background = state.colors.avulso;
-      document.getElementById('dotYoga').style.background = state.colors.yoga;
     }
     function toggleThemeInSettings() { state.theme = (state.theme || 'dark') === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); openSettings(); }
-    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => t.classList.remove('show'), 2300); }
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => t.classList.remove('show'), 2200); }
 
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -758,7 +693,73 @@
       if (tab === 'evolucao') renderEvolution();
     }
 
-    function getNextExercise() { for (const ex of (state.templates[state.activeSplit] || [])) if ((state.draft.setsDone[ex.id] || []).length < (ex.sets || 3)) return ex; return null; }
+    // Active exercises for TODAY (supports per-day reorder & removal without mutating templates!)
+    function getActiveExercises() {
+      if (state.activeSplit === 'avulso') {
+        return (state.cardioPlusSelected || []).map(id => CARDIO_PLUS_POOL.find(x => x.id === id)).filter(Boolean);
+      }
+      const base = [...(state.templates[state.activeSplit] || [])];
+      const ov = state.sessionOverrides[state.activeSplit];
+      if (!ov) return base;
+      const removed = new Set(ov.removed || []);
+      const filtered = base.filter(e => !removed.has(e.id));
+      if (Array.isArray(ov.order) && ov.order.length) {
+        const map = Object.fromEntries(filtered.map(e => [e.id, e]));
+        const ordered = ov.order.map(id => map[id]).filter(Boolean);
+        filtered.forEach(e => { if (!ordered.includes(e)) ordered.push(e); });
+        return ordered;
+      }
+      return filtered;
+    }
+
+    function moveSessionEx(idx, dir) {
+      const items = getActiveExercises(), t = idx + dir;
+      if (t < 0 || t >= items.length) return;
+      [items[idx], items[t]] = [items[t], items[idx]];
+      if (state.activeSplit === 'avulso') {
+        state.cardioPlusSelected = items.map(e => e.id);
+      } else {
+        const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] };
+        cur.order = items.map(e => e.id);
+        state.sessionOverrides[state.activeSplit] = cur;
+      }
+      saveState(); renderExercises(); tickRest();
+    }
+
+    function removeSessionEx(id) {
+      if (state.activeSplit === 'avulso') {
+        state.cardioPlusSelected = (state.cardioPlusSelected || []).filter(x => x !== id);
+      } else {
+        const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] };
+        if (!cur.removed.includes(id)) cur.removed.push(id);
+        cur.order = (cur.order || []).filter(x => x !== id);
+        state.sessionOverrides[state.activeSplit] = cur;
+      }
+      saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Removido só neste treino');
+    }
+
+    function resetSessionOverride() {
+      if (state.activeSplit === 'avulso') state.cardioPlusSelected = ['cp_supra', 'cp_prancha'];
+      else delete state.sessionOverrides[state.activeSplit];
+      saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Treino restaurado');
+    }
+
+    function toggleCardioPlusChip(id) {
+      const arr = state.cardioPlusSelected || [];
+      if (arr.includes(id)) state.cardioPlusSelected = arr.filter(x => x !== id);
+      else arr.push(id);
+      saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest();
+    }
+
+    function renderCardioPlusPicker() {
+      const box = document.getElementById('cardioPlusPicker');
+      if (state.activeSplit !== 'avulso') { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      const sel = state.cardioPlusSelected || [];
+      box.innerHTML = `<div class="picker-card"><div class="card-title" style="font-size:13px;">Montar Cardio+ de hoje</div><div class="muted">Toque nos exercícios (com séries e reps prontas) para montar o dia:</div><div class="picker-chips">${CARDIO_PLUS_POOL.map(item => `<button class="pick-chip ${sel.includes(item.id)?'on':''}" onclick="toggleCardioPlusChip('${item.id}')">${sel.includes(item.id)?'✓ ':''}${item.name} · ${item.sets}×${item.reps}</button>`).join('')}</div></div>`;
+    }
+
+    function getNextExercise() { for (const ex of getActiveExercises()) if ((state.draft.setsDone[ex.id] || []).length < (ex.sets || 3)) return ex; return null; }
     function getLastLoad(n) { const t = normName(n); for (const h of [...state.history].sort((a, b) => b.date.localeCompare(a.date))) for (const e of (h.exercises || [])) if (normName(e.name) === t && e.load != null && e.load !== '') return Number(e.load); return null; }
     function getEffectiveLoad(ex) { return (state.draft.loads[ex.id] !== undefined && state.draft.loads[ex.id] !== '') ? Number(state.draft.loads[ex.id]) : getLastLoad(ex.name); }
     function hoursSinceSplit(s) { const f = state.history.filter(h => h.type === s).sort((a, b) => b.date.localeCompare(a.date))[0]; if (!f) return 999; const [y, m, d] = f.date.split('-').map(Number); return Math.round((Date.now() - new Date(y, m - 1, d, 12, 0, 0).getTime()) / 3600000); }
@@ -775,39 +776,34 @@
     }
 
     function renderSplits() {
-      document.getElementById('splitGrid').innerHTML = ['A','B','C'].map(s => `<button class="split-btn c-${s} ${state.activeSplit===s?'active':''}" onclick="selectSplit('${s}')"><div class="split-name">${SPLIT_LABELS[s]}</div><div class="split-sub">${SPLIT_SUBTITLES[s]}</div><div class="split-meta">${hoursSinceSplit(s)>=48?'Pronto':'Pausa'}</div></button>`).join('');
+      document.getElementById('splitGrid').innerHTML = ['A','B','C','avulso'].map(s => `<button class="split-btn c-${s} ${state.activeSplit===s?'active':''}" onclick="selectSplit('${s}')"><div class="split-name">${SPLIT_LABELS[s]}</div><div class="split-sub">${SPLIT_SUBTITLES[s]}</div><div class="split-meta">${s==='avulso'?'Livre':(hoursSinceSplit(s)>=48?'Pronto':'Pausa')}</div></button>`).join('');
+      document.getElementById('sessionLabel').textContent = `${SPLIT_LABELS[state.activeSplit]} · hoje`;
     }
-    function selectSplit(s) { state.activeSplit = s; state.draft.rpeManual = false; saveState(); renderSplits(); renderExercises(); updateProgress(); tickRest(); }
+    function selectSplit(s) { state.activeSplit = s; state.draft.rpeManual = false; saveState(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
 
     function getSetReps(ex, i) { const k = `${ex.id}_${i}`; return state.draft.setReps[k] !== undefined ? Number(state.draft.setReps[k]) : parseTargetReps(ex.reps); }
-    function stepSetReps(id, i, d) { const ex = (state.templates[state.activeSplit] || []).find(e => e.id === id); if (!ex) return; state.draft.setReps[`${id}_${i}`] = Math.max(1, getSetReps(ex, i) + d); state.draft.rpeManual = false; saveState(); renderExercises(); }
-    function toggleSetDone(id, i) { if (!state.draft.setsDone[id]) state.draft.setsDone[id] = []; const arr = state.draft.setsDone[id], p = arr.indexOf(i), ex = (state.templates[state.activeSplit] || []).find(e => e.id === id); if (p >= 0) arr.splice(p, 1); else { arr.push(i); startRest((ex && ex.rest) || 60); } state.draft.rpeManual = false; saveState(); renderExercises(); updateProgress(); tickRest(); }
+    function stepSetReps(id, i, d) { const ex = getActiveExercises().find(e => e.id === id); if (!ex) return; state.draft.setReps[`${id}_${i}`] = Math.max(1, getSetReps(ex, i) + d); state.draft.rpeManual = false; saveState(); renderExercises(); }
+    function toggleSetDone(id, i) { if (!state.draft.setsDone[id]) state.draft.setsDone[id] = []; const arr = state.draft.setsDone[id], p = arr.indexOf(i), ex = getActiveExercises().find(e => e.id === id); if (p >= 0) arr.splice(p, 1); else { arr.push(i); startRest((ex && ex.rest) || 60); } state.draft.rpeManual = false; saveState(); renderExercises(); updateProgress(); tickRest(); }
 
     function computeAutoRPE() {
-      const items = state.templates[state.activeSplit] || [];
-      let total = 0, sumRatio = 0;
-      items.forEach(ex => { const target = parseTargetReps(ex.reps), sets = ex.sets || 3; for (let i = 0; i < sets; i++) { sumRatio += getSetReps(ex, i) / Math.max(1, target); total++; } });
+      const items = getActiveExercises(); let total = 0, sumRatio = 0;
+      items.forEach(ex => { const t = parseTargetReps(ex.reps), s = ex.sets || 3; for (let i = 0; i < s; i++) { sumRatio += getSetReps(ex, i) / Math.max(1, t); total++; } });
       const avg = total ? sumRatio / total : 1;
       if (avg >= 1.12) return 'hard'; if (avg <= 0.85) return 'easy'; return 'good';
     }
     function setSessionRPE(v, manual) { state.draft.rpe = v; if (manual) state.draft.rpeManual = true; saveState(); renderRPE(); }
-    function renderRPE() {
-      const active = state.draft.rpeManual && state.draft.rpe ? state.draft.rpe : computeAutoRPE();
-      state.draft.rpe = active;
-      document.querySelectorAll('#rpeRow .rpe-btn').forEach(b => b.classList.toggle('active', b.dataset.rpe === active));
-      document.getElementById('rpeHint').textContent = state.draft.rpeManual ? 'ajustado' : 'auto';
-    }
+    function renderRPE() { const active = state.draft.rpeManual && state.draft.rpe ? state.draft.rpe : computeAutoRPE(); state.draft.rpe = active; document.querySelectorAll('#rpeRow .rpe-btn').forEach(b => b.classList.toggle('active', b.dataset.rpe === active)); document.getElementById('rpeHint').textContent = state.draft.rpeManual ? 'ajustado' : 'auto'; }
 
     function renderExercises() {
-      const items = state.templates[state.activeSplit] || [], nextEx = getNextExercise();
-      document.getElementById('exerciseList').innerHTML = items.map(ex => {
+      const items = getActiveExercises(), nextEx = getNextExercise();
+      document.getElementById('exerciseList').innerHTML = items.map((ex, idx) => {
         const last = getLastLoad(ex.name), eff = getEffectiveLoad(ex), doneArr = state.draft.setsDone[ex.id] || [], numSets = ex.sets || 3;
         const isNext = nextEx && nextEx.id === ex.id, allDone = doneArr.length >= numSets;
         const setsHtml = Array.from({ length: numSets }, (_, i) => {
           const isDone = doneArr.includes(i), actual = getSetReps(ex, i);
           return `<div class="set-row-box ${isDone?'done':''}"><div class="set-meta"><span>S${i+1}</span><span class="set-target">alvo ${ex.reps}</span></div><div class="rep-stepper"><button class="rep-step-btn" onclick="stepSetReps('${ex.id}',${i},-1)">−</button><span class="rep-val">${actual}</span><button class="rep-step-btn" onclick="stepSetReps('${ex.id}',${i},1)">+</button></div><button class="set-done-btn ${isDone?'done':''}" onclick="toggleSetDone('${ex.id}',${i})">${isDone?'✓ Feita':'Marcar'}</button></div>`;
         }).join('');
-        return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}"><div class="ex-top"><div><div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div><div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div></div><button class="btn btn-xs" onclick="openTipPopover('${ex.id}')">?</button></div><div class="sets-stack">${setsHtml}</div><div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" onclick="adjustLoad('${ex.id}','${ex.name}',-10)">-10</button><input class="load-input" id="load-${ex.id}" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}','${ex.name}',this.value)" /><button class="btn btn-xs" onclick="adjustLoad('${ex.id}','${ex.name}',10)">+10</button></div></div>`;
+        return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}"><div class="ex-top"><div><div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div><div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div></div><div class="ex-actions"><button class="btn btn-xs" onclick="moveSessionEx(${idx},-1)">↑</button><button class="btn btn-xs" onclick="moveSessionEx(${idx},1)">↓</button><button class="btn btn-xs" onclick="openTipPopover('${ex.id}')">?</button><button class="btn btn-xs btn-danger" onclick="removeSessionEx('${ex.id}')">✕</button></div></div><div class="sets-stack">${setsHtml}</div><div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" onclick="adjustLoad('${ex.id}','${ex.name}',-10)">-10</button><input class="load-input" id="load-${ex.id}" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}','${ex.name}',this.value)" /><button class="btn btn-xs" onclick="adjustLoad('${ex.id}','${ex.name}',10)">+10</button></div></div>`;
       }).join('');
       document.getElementById('bikeMin').value = state.draft.bikeMin || '';
       document.getElementById('bikeKm').value = state.draft.bikeKm || '';
@@ -816,19 +812,13 @@
     }
 
     function setLoad(id, n, v) { const num = parseFloat(String(v).replace(',', '.')); if (!isNaN(num)) { state.draft.loads[id] = num; saveState(); showToast(`${n}: ${num} kg`); } }
-    function adjustLoad(id, n, d) { const ex = (state.templates[state.activeSplit]||[]).find(e=>e.id===id); setLoad(id, n, Math.max(0, (getEffectiveLoad(ex)||0) + d)); renderExercises(); }
+    function adjustLoad(id, n, d) { const ex = getActiveExercises().find(e=>e.id===id); setLoad(id, n, Math.max(0, (getEffectiveLoad(ex)||0) + d)); renderExercises(); }
     function toggleBikeDone() { state.draft.bikeDone = !state.draft.bikeDone; saveState(); renderExercises(); updateProgress(); }
     function saveDraft() { state.draft.bikeMin = document.getElementById('bikeMin').value; state.draft.bikeKm = document.getElementById('bikeKm').value; saveState(); }
-    function updateProgress() { const items = state.templates[state.activeSplit]||[], tot = items.reduce((a,e)=>a+(e.sets||3),0)+1, dn = items.reduce((a,e)=>a+(state.draft.setsDone[e.id]||[]).length,0)+(state.draft.bikeDone?1:0); document.getElementById('progressText').textContent = `${dn}/${tot}`; document.getElementById('progressFill').style.width = `${tot?Math.min(100,Math.round(dn/tot*100)):0}%`; }
+    function updateProgress() { const items = getActiveExercises(), tot = items.reduce((a,e)=>a+(e.sets||3),0)+1, dn = items.reduce((a,e)=>a+(state.draft.setsDone[e.id]||[]).length,0)+(state.draft.bikeDone?1:0); document.getElementById('progressText').textContent = `${dn}/${tot}`; document.getElementById('progressFill').style.width = `${tot?Math.min(100,Math.round(dn/tot*100)):0}%`; }
 
     function fmtHMS(ms) { const s = Math.max(0, Math.floor(ms/1000)); return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
-    function updateWorkoutTimerUI() {
-      const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
-      document.getElementById('workoutTimer').textContent = fmtHMS(ms);
-      document.getElementById('btnWorkoutToggle').textContent = wt.running ? 'Pausar' : (ms>0?'Retomar':'Iniciar treino');
-      document.getElementById('liveDot').classList.toggle('running', wt.running);
-      document.getElementById('sessionBar').classList.toggle('running', !!wt.running);
-    }
+    function updateWorkoutTimerUI() { const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0); document.getElementById('workoutTimer').textContent = fmtHMS(ms); document.getElementById('btnWorkoutToggle').textContent = wt.running ? 'Pausar' : (ms>0?'Retomar':'Iniciar treino'); document.getElementById('liveDot').classList.toggle('running', wt.running); document.getElementById('sessionBar').classList.toggle('running', !!wt.running); }
     function toggleWorkoutTimer() { const wt = state.workoutTimer; if (wt.running) { wt.elapsedMs += Date.now()-wt.startAt; wt.running=false; wt.startAt=null; } else { wt.running=true; wt.startAt=Date.now(); } saveState(); updateWorkoutTimerUI(); }
     function resetWorkoutTimer() { state.workoutTimer = { running:false, startAt:null, elapsedMs:0 }; saveState(); updateWorkoutTimerUI(); }
 
@@ -851,39 +841,33 @@
     async function toggleWakeLockInstant() { const fab = document.getElementById('wakeFab'); if (wakeLock) { try { await wakeLock.release(); } catch(e){} wakeLock=null; fab.classList.remove('on'); showToast('Tela normal'); return; } if ('wakeLock' in navigator) { try { wakeLock = await navigator.wakeLock.request('screen'); fab.classList.add('on'); showToast('Tela ligada'); } catch(e) { showToast('Não foi possível ativar'); } } else { showToast('Indisponível neste navegador'); } }
 
     function openTipPopover(id) {
-      const ex = Object.values(state.templates).flat().find(e=>e.id===id); if (!ex) return;
+      const ex = getActiveExercises().find(e=>e.id===id) || Object.values(state.templates).flat().find(e=>e.id===id); if (!ex) return;
       const pk = normName(ex.name), photo = state.photos && state.photos[pk];
-      openModal(`<div class="modal-title"><span>${ex.name}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="ex-visual-box">${photo ? `<img src="${photo}" alt="${ex.name}" />` : getExercisePlaceholderSVG(ex.name)}<div style="display:flex;gap:8px;margin-top:8px;"><label class="btn btn-xs" style="cursor:pointer;">${photo?'Trocar foto':'Adicionar foto'}<input type="file" accept="image/*" style="display:none;" onchange="savePhoto('${pk}','${ex.id}',event)" /></label>${photo?`<button class="btn btn-xs btn-danger" onclick="removePhoto('${pk}','${ex.id}')">Remover</button>`:''}</div></div><div class="tip-section"><strong>Como identificar</strong>${ex.identify||''}</div><div class="tip-section"><strong>Como fazer</strong>${ex.tip||''}</div>`, false);
+      openModal(`<div class="modal-title"><span>${ex.name}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="ex-visual-box">${photo ? `<img src="${photo}" alt="${ex.name}" />` : `<div class="muted">Sem foto ainda</div>`}<div style="display:flex;gap:8px;margin-top:8px;"><label class="btn btn-xs" style="cursor:pointer;">${photo?'Trocar foto':'Adicionar foto'}<input type="file" accept="image/*" style="display:none;" onchange="savePhoto('${pk}','${ex.id}',event)" /></label>${photo?`<button class="btn btn-xs btn-danger" onclick="removePhoto('${pk}','${ex.id}')">Remover</button>`:''}</div></div><div class="tip-section"><strong>Como identificar</strong>${ex.identify||''}</div><div class="tip-section"><strong>Como fazer</strong>${ex.tip||''}</div>`, false);
     }
     function savePhoto(pk, id, ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), sc = Math.min(1, 600/img.width); c.width = img.width*sc; c.height = img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); state.photos[pk] = c.toDataURL('image/jpeg',0.72); saveState(); openTipPopover(id); showToast('Foto salva'); }; img.src = e.target.result; }; r.readAsDataURL(f); }
     function removePhoto(pk, id) { delete state.photos[pk]; saveState(); openTipPopover(id); }
 
-    function openSettings() {
-      const isDark = (state.theme || 'dark') === 'dark';
-      openModal(`
-        <div class="modal-title"><span>Configurações</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div class="setting-row"><span>Modo noturno</span><button class="btn btn-sm ${isDark?'btn-primary':''}" onclick="toggleThemeInSettings()">${isDark?'Ativado':'Desativado'}</button></div>
-        <div class="muted" style="margin:12px 0 6px; font-weight:700; text-transform:uppercase;">Backup local (v${APP_VERSION})</div>
-        <div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="exportBackup()">Exportar JSON</button><button class="btn" style="flex:1;" onclick="document.getElementById('importFile').click()">Importar JSON</button><input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" /></div>`, false);
-    }
+    function openSettings() { const isDark = (state.theme || 'dark') === 'dark'; openModal(`<div class="modal-title"><span>Configurações</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="setting-row"><span>Modo noturno</span><button class="btn btn-sm ${isDark?'btn-primary':''}" onclick="toggleThemeInSettings()">${isDark?'Ativado':'Desativado'}</button></div><div class="muted" style="margin:12px 0 6px; font-weight:700; text-transform:uppercase;">Backup local (v${APP_VERSION})</div><div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="exportBackup()">Exportar JSON</button><button class="btn" style="flex:1;" onclick="document.getElementById('importFile').click()">Importar JSON</button><input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" /></div>`, false); }
     function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download = `gymhub-backup-${todayISO()}.json`; a.click(); }
     function importBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state = JSON.parse(r.result); saveState(); applyThemeAndColors(); renderSplits(); renderExercises(); renderCalendar(); closeModal(); showToast('Restaurado'); }; r.readAsText(f); }
     function openGoalModal() { openModal(`<div class="modal-title"><span>Meta semanal</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">${[2,3,4,5].map(n=>`<button class="btn ${state.weeklyGoal===n?'btn-primary':''}" onclick="state.weeklyGoal=${n};saveState();renderKPIs();closeModal();">${n}×/sem</button>`).join('')}</div>`, false); }
-    function openColorPickerModal(k) { openModal(`<div class="modal-title"><span>Cor: ${SPLIT_LABELS[k]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><input type="color" value="${state.colors[k]}" style="width:100%;height:44px;" onchange="state.colors['${k}']=this.value;saveState();applyThemeAndColors();renderSplits();renderCalendar();" />`, false); }
+    function openColorPickerModal(k) { openModal(`<div class="modal-title"><span>Cor: ${SPLIT_LABELS[k]||'Yoga'}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><input type="color" value="${state.colors[k]}" style="width:100%;height:44px;" onchange="state.colors['${k}']=this.value;saveState();applyThemeAndColors();renderSplits();renderCalendar();" />`, false); }
     function openFinishModal() { openModal(`<div class="modal-title"><span>Salvar ${SPLIT_LABELS[state.activeSplit]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><button class="btn btn-primary btn-full" onclick="confirmSaveWorkout()">Confirmar e salvar</button>`, true); }
-    function confirmSaveWorkout() { const items = state.templates[state.activeSplit]||[]; state.history.push({ date: todayISO(), type: state.activeSplit, durationMin: 45, bikeMin: Number(state.draft.bikeMin)||0, rpe: state.draft.rpe||'good', exercises: items.map(e=>({name:e.name,load:getEffectiveLoad(e)})) }); state.draft = { loads:{}, setsDone:{}, setReps:{}, bikeDone:false, bikeMin:'', bikeKm:'', rpe:null, rpeManual:false }; saveState(); closeModal(); renderSplits(); renderExercises(); updateProgress(); renderKPIs(); showToast('Treino salvo'); }
-    function openYogaModal(d) { openModal(`<div class="modal-title"><span>Yoga</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="field"><label>Minutos</label><input type="number" id="yogaMin" value="30" /></div><button class="btn btn-primary btn-full" onclick="state.history.push({date:'${d||todayISO()}',type:'yoga',durationMin:Number(document.getElementById('yogaMin').value)||20,bikeMin:0,exercises:[]});saveState();closeModal();renderCalendar();showToast('Yoga salvo');">Salvar</button>`, false); }
+    function confirmSaveWorkout() { const items = getActiveExercises(); state.history.push({ date: todayISO(), type: state.activeSplit, durationMin: 45, bikeMin: Number(state.draft.bikeMin)||0, rpe: state.draft.rpe||'good', exercises: items.map(e=>({name:e.name,load:getEffectiveLoad(e)})) }); state.draft = { loads:{}, setsDone:{}, setReps:{}, bikeDone:false, bikeMin:'', bikeKm:'', rpe:null, rpeManual:false }; if (state.activeSplit !== 'avulso') delete state.sessionOverrides[state.activeSplit]; saveState(); closeModal(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); renderKPIs(); showToast('Treino salvo'); }
+    function openYogaModal(d) { openModal(`<div class="modal-title"><span>Registrar Yoga</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="field"><label>Minutos</label><input type="number" id="yogaMin" value="30" /></div><button class="btn btn-primary btn-full" onclick="state.history.push({date:'${d||todayISO()}',type:'yoga',durationMin:Number(document.getElementById('yogaMin').value)||20,bikeMin:0,exercises:[]});saveState();closeModal();renderCalendar();showToast('Yoga salvo');">Salvar</button>`, false); }
 
     function renderTemplates() {
       const k = document.getElementById('templateSelect').value; document.getElementById('tplColorPicker').value = state.colors[k] || DEFAULT_COLORS.A;
-      document.getElementById('addExBox').style.display = k === 'yoga' ? 'none' : 'flex';
-      if (k === 'yoga') { document.getElementById('templateList').innerHTML = `<div class="secondary">Yoga é registrada por minutos.</div>`; return; }
-      document.getElementById('templateList').innerHTML = (state.templates[k]||[]).map((ex,i)=>`<div class="entry-item"><div><strong>${ex.name}</strong><div class="muted">${ex.sets}×${ex.reps} · ${ex.rest||60}s</div></div><div style="display:flex;gap:4px;"><button class="btn btn-xs" onclick="moveEx('${k}',${i},-1)">↑</button><button class="btn btn-xs" onclick="moveEx('${k}',${i},1)">↓</button><button class="btn btn-danger btn-xs" onclick="deleteEx('${k}',${i})">✕</button></div></div>`).join('');
+      document.getElementById('addExBox').style.display = (k === 'yoga' || k === 'avulso') ? 'none' : 'flex';
+      if (k === 'yoga') { document.getElementById('templateList').innerHTML = `<div class="secondary">Yoga é registrada direto no Calendário (ao tocar no dia).</div>`; return; }
+      if (k === 'avulso') { document.getElementById('templateList').innerHTML = `<div class="secondary">Cardio+ monta os exercícios na hora dentro da aba Treinar.</div>`; return; }
+      document.getElementById('templateList').innerHTML = (state.templates[k]||[]).map((ex,i)=>`<div class="entry-item"><div><strong>${ex.name}</strong><div class="muted">${ex.sets}×${ex.reps} · ${ex.rest||60}s</div></div><div style="display:flex;gap:4px;"><button class="btn btn-xs" onclick="moveTplEx('${k}',${i},-1)">↑</button><button class="btn btn-xs" onclick="moveTplEx('${k}',${i},1)">↓</button><button class="btn btn-danger btn-xs" onclick="deleteTplEx('${k}',${i})">✕</button></div></div>`).join('');
     }
     function updateCurrentTplColor(v) { const k = document.getElementById('templateSelect').value; state.colors[k]=v; saveState(); applyThemeAndColors(); renderSplits(); renderCalendar(); }
     function addTemplateExercise() { const k = document.getElementById('templateSelect').value, n = document.getElementById('newExName').value.trim(); if (!n) return; const [s,r] = (document.getElementById('newExTarget').value.trim()||'3x12').toLowerCase().split('x'); state.templates[k].push({ id:'ex_'+Date.now(), name:n, sets:Number(s)||3, reps:r||'12', rest:Number(document.getElementById('newExRest').value)||60, tip:'' }); document.getElementById('newExName').value=''; document.getElementById('newExTarget').value=''; document.getElementById('newExRest').value=''; saveState(); renderTemplates(); renderExercises(); showToast('Exercício adicionado'); }
-    function moveEx(k,i,d) { const a=state.templates[k],t=i+d; if(t<0||t>=a.length)return; [a[i],a[t]]=[a[t],a[i]]; saveState(); renderTemplates(); renderExercises(); }
-    function deleteEx(k,i) { state.templates[k].splice(i,1); saveState(); renderTemplates(); renderExercises(); }
+    function moveTplEx(k,i,d) { const a=state.templates[k],t=i+d; if(t<0||t>=a.length)return; [a[i],a[t]]=[a[t],a[i]]; saveState(); renderTemplates(); renderExercises(); }
+    function deleteTplEx(k,i) { state.templates[k].splice(i,1); saveState(); renderTemplates(); renderExercises(); }
 
     function renderMuscleVolume() {
       const curMonth = todayISO().slice(0, 7);
@@ -909,12 +893,12 @@
         h+=`<button class="${cls}" style="${st}" onclick="openDayModal('${iso}')">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Avulso'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" onclick="openColorPickerModal('${k}')"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
+      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" onclick="openColorPickerModal('${k}')"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
       renderMuscleVolume();
     }
     function openDayModal(iso) {
       const entries=state.history.filter(x=>x.date===iso);
-      const delBtn = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="state.history=state.history.filter(x=>x.date!=='${iso}');saveState();closeModal();renderCalendar();">Excluir treino</button>` : '';
+      const delBtn = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="state.history=state.history.filter(x=>x.date!=='${iso}');saveState();closeModal();renderCalendar();">Excluir registro</button>` : '';
       const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button class="btn" onclick="state.history.push({date:'${iso}',type:'A',durationMin:45,bikeMin:20,exercises:[]});saveState();closeModal();renderCalendar();">Treino A</button><button class="btn" onclick="state.history.push({date:'${iso}',type:'B',durationMin:45,bikeMin:20,exercises:[]});saveState();closeModal();renderCalendar();">Treino B</button><button class="btn" onclick="state.history.push({date:'${iso}',type:'C',durationMin:45,bikeMin:20,exercises:[]});saveState();closeModal();renderCalendar();">Treino C</button><button class="btn" onclick="openYogaModal('${iso}')">Yoga</button></div>`;
       openModal(`<div class="modal-title"><span>${iso}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>${quick}<button class="btn btn-full" onclick="closeModal();openGymHoursModal('${iso}')">Editar horário da academia</button>${delBtn}`, true);
     }
@@ -924,8 +908,7 @@
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
     function closeModalOnBackdrop(e) { if(e.target.id==='modalBackdrop')closeModal(); }
 
-    renderDateAndGymStatus();
-    applyThemeAndColors(); renderSplits(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
+    renderDateAndGymStatus(); applyThemeAndColors(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
     setInterval(() => { updateWorkoutTimerUI(); tickRest(); }, 1000);
     setInterval(renderDateAndGymStatus, 60000);
   </script>
