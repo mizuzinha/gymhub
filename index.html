@@ -351,28 +351,14 @@
     }
     [data-theme="light"] #constellationCanvas { opacity: 0.35; }
 
-    /* Animated Neon Border on Active Exercise Card */
+    /* Clean Cyan Border on Active Exercise Card (no spinning LED) */
     .ex-card.is-next {
       position: relative;
-      background: linear-gradient(155deg, rgba(16, 48, 54, 0.92), rgba(11, 30, 36, 0.94));
+      background: linear-gradient(155deg, rgba(18, 54, 60, 0.90), rgba(12, 34, 40, 0.92));
       color: var(--text);
-      border: 2px solid transparent;
-      box-shadow: 0 0 26px rgba(45, 212, 191, 0.28), inset 0 0 18px rgba(45, 212, 191, 0.08);
-      background-clip: padding-box;
+      border: 2px solid var(--pine);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.22);
     }
-    .ex-card.is-next::before {
-      content: '';
-      position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px);
-      padding: 2px;
-      background: conic-gradient(from var(--neon-angle, 0deg), #2dd4bf, #7db4e8, #c4a1e8, #f2a29d, #2dd4bf);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: neonSpin 6s linear infinite;
-      pointer-events: none;
-    }
-    @property --neon-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-    @keyframes neonSpin { to { --neon-angle: 360deg; } }
     .ex-card.is-next .ex-meta-row { color: var(--text-secondary); }
     .ex-card.is-next .badge { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
     .ex-card.is-next .set-row-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(45, 212, 191, 0.24); }
@@ -402,6 +388,38 @@
     /* Subtle Update Button/Pill in Settings */
     .update-status { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center; }
 
+
+    /* Swipe-left to reveal trash button */
+    .swipe-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 19px;
+      margin-bottom: 9px;
+    }
+    .swipe-wrap .ex-card {
+      margin-bottom: 0;
+      position: relative;
+      z-index: 2;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .swipe-del-bg {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 78px;
+      background: #dc2626;
+      color: #ffffff;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      z-index: 1;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -425,13 +443,13 @@
 
   <svg style="display:none" aria-hidden="true">
     <symbol id="p-dumbbell" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="3.2" height="10" rx="1"/><rect x="5.8" y="9" width="2.2" height="6" rx="0.8"/><rect x="8.2" y="10.8" width="7.6" height="2.4" rx="0.8"/><rect x="16" y="9" width="2.2" height="6" rx="0.8"/><rect x="18.8" y="7" width="3.2" height="10" rx="1"/></symbol>
-    <symbol id="p-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="p-list" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 2.5A1.5 1.5 0 0 0 7.5 4H6a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 6 22h12a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 18 4h-1.5A1.5 1.5 0 0 0 15 2.5H9zm.5 3h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zM7 10.5a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2H8a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h8a1 1 0 1 1 0 2H8a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h5a1 1 0 1 1 0 2H8a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="p-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="p-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l4-4 3 3 4-5"/></symbol>
     <symbol id="p-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/><path d="M6.5 17l4.5-7h5l1.5 7M11 10l-1.5-4h3"/></symbol>
     <symbol id="p-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 14c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-3 3-3"/><path d="M3 19c2.5-3 5-3 7.5 0s5 3 7.5 0"/></symbol>
     <symbol id="p-iphone-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="3.4"/><rect x="9.5" y="4.7" width="5" height="1.6" rx="0.8" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="p-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="p-menu" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.3 2.5a1.5 1.5 0 0 0-1.48 1.25l-.24 1.44a7.1 7.1 0 0 0-1.56.9l-1.36-.52a1.5 1.5 0 0 0-1.83.66l-1.7 2.94a1.5 1.5 0 0 0 .35 1.9l1.13.92a7.2 7.2 0 0 0 0 1.82l-1.13.92a1.5 1.5 0 0 0-.35 1.9l1.7 2.94a1.5 1.5 0 0 0 1.83.66l1.36-.52c.48.36 1 .66 1.56.9l.24 1.44a1.5 1.5 0 0 0 1.48 1.25h3.4a1.5 1.5 0 0 0 1.48-1.25l.24-1.44c.56-.24 1.08-.54 1.56-.9l1.36.52a1.5 1.5 0 0 0 1.83-.66l1.7-2.94a1.5 1.5 0 0 0-.35-1.9l-1.13-.92a7.2 7.2 0 0 0 0-1.82l1.13-.92a1.5 1.5 0 0 0 .35-1.9l-1.7-2.94a1.5 1.5 0 0 0-1.83-.66l-1.36.52a7.1 7.1 0 0 0-1.56-.9l-.24-1.44A1.5 1.5 0 0 0 13.7 2.5h-3.4zM12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6z"/></symbol>
   </svg>
 
   <header class="top-header">
@@ -582,7 +600,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.5.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '5.6.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -788,7 +806,7 @@
           </div>`;
         }).join('');
         const execBtn = timed ? `<button class="btn btn-xs" data-action="start-rest" data-sec="${parseTargetReps(ex.reps)}">Timer ${parseTargetReps(ex.reps)}s</button>` : '';
-        return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}" data-drag-idx="${idx}">
+        return `<div class="swipe-wrap" data-swipe-id="${ex.id}"><button type="button" class="swipe-del-bg" data-action="remove-session-ex" data-id="${ex.id}" aria-label="Excluir exercício"><span>🗑</span><span>Excluir</span></button><div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}" data-drag-idx="${idx}">
           <div class="ex-top">
             <div style="display:flex; align-items:flex-start; gap:2px; min-width:0;">
               <span class="drag-handle" data-drag-handle="${idx}" title="Arrastar para reordenar">⋮⋮</span>
@@ -797,13 +815,14 @@
                 <div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div>
               </div>
             </div>
-            <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button><button class="btn btn-xs btn-danger" data-action="remove-session-ex" data-id="${ex.id}">✕</button></div>
+            <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button></div>
           </div>
           <div class="sets-stack">${setsHtml}</div>
           <div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="-10">-10</button><input class="load-input" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}',this.value)" /><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="10">+10</button></div>
-        </div>`;
+        </div></div>`;
       }).join('');
       bindDragReorder();
+      bindSwipeDelete();
       document.getElementById('bikeMin').value = state.draft.bikeMin || '';
       document.getElementById('bikeKm').value = state.draft.bikeKm || '';
       const bb = document.getElementById('btnBikeDone'); bb.textContent = state.draft.bikeDone ? '✓ Bike feita' : 'Fiz a bike'; bb.className = `btn btn-sm ${state.draft.bikeDone ? 'btn-primary' : ''}`;
@@ -890,6 +909,40 @@
       });
     }
 
+
+    function bindSwipeDelete() {
+      document.querySelectorAll('#exerciseList .swipe-wrap').forEach(wrap => {
+        const card = wrap.querySelector('.ex-card');
+        if (!card) return;
+        let sx = 0, sy = 0, curX = 0, active = false;
+        card.addEventListener('touchstart', e => {
+          if (e.target.closest('.drag-handle, input, button')) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+          curX = 0;
+          active = true;
+          card.style.transition = 'none';
+        }, { passive: true });
+        card.addEventListener('touchmove', e => {
+          if (!active) return;
+          const dx = e.touches[0].clientX - sx;
+          const dy = e.touches[0].clientY - sy;
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(curX) < 6) { active = false; card.style.transition = ''; return; }
+          if (dx < 0) {
+            curX = Math.max(-84, dx);
+            card.style.transform = `translate3d(${curX}px, 0, 0)`;
+          }
+        }, { passive: true });
+        card.addEventListener('touchend', () => {
+          if (!active) return;
+          active = false;
+          card.style.transition = '';
+          if (curX < -42) card.style.transform = 'translate3d(-78px, 0, 0)';
+          else card.style.transform = '';
+        });
+      });
+    }
+
     function setLoad(id, v) { const num = parseFloat(String(v).replace(',', '.')); if (!isNaN(num)) { state.draft.loads[id] = num; saveState(); showToast(`${num} kg salvo`); } }
     function saveDraft() { state.draft.bikeMin = document.getElementById('bikeMin').value; state.draft.bikeKm = document.getElementById('bikeKm').value; saveState(); }
     function updateProgress() { const items = getActiveExercises(), tot = items.reduce((a,e)=>a+(e.sets||3),0)+1, dn = items.reduce((a,e)=>a+(state.draft.setsDone[e.id]||[]).length,0)+(state.draft.bikeDone?1:0); document.getElementById('progressText').textContent = `${dn}/${tot}`; document.getElementById('progressFill').style.width = `${tot?Math.min(100,Math.round(dn/tot*100)):0}%`; }
@@ -916,10 +969,15 @@
     function openFinishSummary() {
       const items = getActiveExercises(), wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
       const mins = Math.max(1, Math.round(ms / 60000) || 45);
-      let doneSets = 0, totalVolKg = 0;
-      items.forEach(ex => { const load = getEffectiveLoad(ex) || 0, arr = state.draft.setsDone[ex.id] || []; doneSets += arr.length; arr.forEach(i => { totalVolKg += load * getSetReps(ex, i); }); });
+      const cardioMins = Number(state.draft.bikeMin) || 0;
+      let doneSets = 0, doneEx = 0;
+      items.forEach(ex => {
+        const arr = state.draft.setsDone[ex.id] || [];
+        doneSets += arr.length;
+        if (arr.length > 0) doneEx++;
+      });
       const rpeMap = { easy: 'Leve', good: 'Na medida', hard: 'Pesado' };
-      openModal(`<div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="summary-grid"><div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div><div class="summary-stat"><div class="s-val">${doneSets}</div><div class="s-lbl">Séries feitas</div></div><div class="summary-stat"><div class="s-val">${Math.round(totalVolKg)} kg</div><div class="s-lbl">Volume total</div></div><div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div></div><button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>`, true);
+      openModal(`<div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="summary-grid"><div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div><div class="summary-stat"><div class="s-val">${cardioMins}m</div><div class="s-lbl">Cardio (bike)</div></div><div class="summary-stat"><div class="s-val">${doneEx} · ${doneSets}</div><div class="s-lbl">Exerc. · Séries</div></div><div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div></div><button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>`, true);
     }
 
     function renderTemplates() {
