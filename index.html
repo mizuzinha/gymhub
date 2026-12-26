@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=5.9" />
-  <link rel="apple-touch-icon" href="icon.png?v=5.9" />
-  <link rel="manifest" href="manifest.json?v=5.9" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.0" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.0" />
+  <link rel="manifest" href="manifest.json?v=6.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -435,6 +435,19 @@
       pointer-events: auto;
     }
 
+
+    .day-log-card {
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .day-log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; }
+    .day-log-meta { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
+    .day-log-exs { margin-top: 6px; font-size: 12px; color: var(--text); line-height: 1.45; }
+
   </style>
 </head>
 <body>
@@ -621,7 +634,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.9.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.0.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -854,45 +867,43 @@
     function bindDragReorder() {
       const container = document.getElementById('exerciseList');
       if (!container) return;
-      const cards = [...container.querySelectorAll('.ex-card')];
-      cards.forEach(card => {
-        const handle = card.querySelector('.drag-handle');
-        if (!handle) return;
+      const wraps = [...container.querySelectorAll('.swipe-wrap')];
+      wraps.forEach(wrap => {
+        const card = wrap.querySelector('.ex-card');
+        const handle = card && card.querySelector('.drag-handle');
+        if (!card || !handle) return;
+
         handle.addEventListener('pointerdown', e => {
           e.preventDefault();
           const startX = e.clientX;
           const startY = e.clientY;
-          const wrap = card.closest('.swipe-wrap');
-          const allCards = [...container.querySelectorAll('.ex-card')];
+          const allWraps = [...container.querySelectorAll('.swipe-wrap')];
           const fromIdx = Number(card.dataset.dragIdx);
           let curIdx = fromIdx;
           let movedAny = false;
-          let rects = allCards.map(c => c.getBoundingClientRect());
-          const stepH = (rects[0] ? rects[0].height : 120) + 9;
+          const rects = allWraps.map(w => w.getBoundingClientRect());
+          const draggedH = (rects[fromIdx] ? rects[fromIdx].height : 130) + 9;
 
           document.body.classList.add('is-reordering');
-          if (wrap) { wrap.classList.remove('swipe-open', 'swiping'); wrap.classList.add('is-dragging'); }
-          card.style.transform = '';
+          allWraps.forEach(w => w.classList.remove('swipe-open', 'swiping'));
+          wrap.classList.add('is-dragging');
           card.classList.add('dragging');
           card.style.transform = 'translate3d(0, 0, 0) scale(1.025)';
           try { handle.setPointerCapture(e.pointerId); } catch {}
 
           const applyLiveShift = (targetIdx) => {
-            allCards.forEach((c, i) => {
-              if (c === card) return;
+            allWraps.forEach((w, i) => {
+              if (w === wrap) return;
               let shift = 0;
-              if (fromIdx < targetIdx && i > fromIdx && i <= targetIdx) {
-                shift = -(rects[fromIdx].height + 9);
-              } else if (fromIdx > targetIdx && i >= targetIdx && i < fromIdx) {
-                shift = (rects[fromIdx].height + 9);
-              }
-              c.classList.add('flip-anim');
-              c.style.transform = shift ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : '';
+              if (fromIdx < targetIdx && i > fromIdx && i <= targetIdx) shift = -draggedH;
+              else if (fromIdx > targetIdx && i >= targetIdx && i < fromIdx) shift = draggedH;
+              w.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+              w.style.transform = shift ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : '';
             });
           };
 
           const onMove = ev => {
-            const dx = (ev.clientX - startX) * 0.28;
+            const dx = (ev.clientX - startX) * 0.24;
             const dy = ev.clientY - startY;
             card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.025)`;
             let targetIdx = fromIdx;
@@ -900,7 +911,7 @@
               const mid = rects[i].top + rects[i].height * 0.5;
               if (ev.clientY > mid) targetIdx = i;
             }
-            targetIdx = Math.max(0, Math.min(allCards.length - 1, targetIdx));
+            targetIdx = Math.max(0, Math.min(allWraps.length - 1, targetIdx));
             if (targetIdx !== curIdx) {
               curIdx = targetIdx;
               movedAny = true;
@@ -913,52 +924,46 @@
             handle.removeEventListener('pointerup', finishDrag);
             handle.removeEventListener('pointercancel', finishDrag);
 
-            const targetRect = rects[curIdx] || card.getBoundingClientRect();
-            const curRect = card.getBoundingClientRect();
-            const settleDy = targetRect.top - curRect.top;
+            // Capture FIRST positions of every card before re-render
+            const firstTops = new Map();
+            container.querySelectorAll('.swipe-wrap').forEach(w => {
+              firstTops.set(w.dataset.swipeId, w.getBoundingClientRect().top);
+            });
 
             document.body.classList.remove('is-reordering');
             card.classList.remove('dragging');
-            card.classList.add('row-settling');
-            card.style.transform = `translate3d(0, ${settleDy}px, 0) scale(1)`;
+            card.style.transform = '';
 
-            setTimeout(() => {
-              const prevBoxes = new Map();
-              container.querySelectorAll('.swipe-wrap').forEach(w => {
-                prevBoxes.set(w.dataset.swipeId, w.getBoundingClientRect().top);
-              });
+            allWraps.forEach(w => {
+              w.style.transition = '';
+              w.style.transform = '';
+              w.classList.remove('is-dragging');
+            });
 
-              allCards.forEach(c => {
-                c.classList.remove('flip-anim', 'row-settling');
-                c.style.transform = '';
-                const w = c.closest('.swipe-wrap');
-                if (w) w.classList.remove('is-dragging');
-              });
+            if (movedAny && curIdx !== fromIdx) {
+              const items = getActiveExercises();
+              const [moved] = items.splice(fromIdx, 1);
+              items.splice(curIdx, 0, moved);
+              if (navigator.vibrate) navigator.vibrate(18);
+              applySessionOrder(items);
 
-              if (movedAny && curIdx !== fromIdx) {
-                const items = getActiveExercises();
-                const [moved] = items.splice(fromIdx, 1);
-                items.splice(curIdx, 0, moved);
-                if (navigator.vibrate) navigator.vibrate(18);
-                applySessionOrder(items);
-
-                // Post-render FLIP invert + play so displaced card visibly glides into its new slot
-                requestAnimationFrame(() => {
-                  container.querySelectorAll('.swipe-wrap').forEach(w => {
-                    const oldTop = prevBoxes.get(w.dataset.swipeId);
-                    if (oldTop == null) return;
-                    const deltaY = oldTop - w.getBoundingClientRect().top;
-                    if (Math.abs(deltaY) < 2) return;
-                    w.style.transition = 'none';
-                    w.style.transform = `translate3d(0, ${deltaY.toFixed(1)}px, 0)`;
-                    w.getBoundingClientRect();
-                    w.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
-                    w.style.transform = '';
-                    setTimeout(() => { w.style.transition = ''; }, 280);
-                  });
+              // FLIP: Invert & Play both the dragged card and displaced cards into their final slots
+              requestAnimationFrame(() => {
+                container.querySelectorAll('.swipe-wrap').forEach(w => {
+                  const oldTop = firstTops.get(w.dataset.swipeId);
+                  if (oldTop == null) return;
+                  const newTop = w.getBoundingClientRect().top;
+                  const deltaY = oldTop - newTop;
+                  if (Math.abs(deltaY) < 2) return;
+                  w.style.transition = 'none';
+                  w.style.transform = `translate3d(0, ${deltaY.toFixed(1)}px, 0)`;
+                  w.getBoundingClientRect();
+                  w.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+                  w.style.transform = 'translate3d(0, 0, 0)';
+                  setTimeout(() => { w.style.transition = ''; w.style.transform = ''; }, 300);
                 });
-              }
-            }, 210);
+              });
+            }
           };
 
           handle.addEventListener('pointermove', onMove);
@@ -1066,7 +1071,8 @@
     function renderCalendar() {
       renderKPIs();
       const y=calDate.getFullYear(), m=calDate.getMonth();
-      document.getElementById('calMonthLabel').textContent = calDate.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+      const MONTHS_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+      document.getElementById('calMonthLabel').textContent = `${MONTHS_SHORT[m]}/${String(y).slice(2)}`;
       const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate(), today=todayISO();
       let h = ['D','S','T','Q','Q','S','S'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
       for(let i=0;i<first;i++) h+=`<div class="cal-day empty"></div>`;
@@ -1089,7 +1095,8 @@
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('')+`<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem treino</span>`;
+      const legItems = [['A','A'],['B','B'],['C','C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('');
+      document.getElementById('calLegend').innerHTML = legItems + `<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem treino</span>`;
       renderMuscleVolume();
     }
 
@@ -1156,7 +1163,12 @@
       else if (act === 'trigger-import') document.getElementById('importFile').click();
       else if (act === 'switch-tab') switchTab(el.dataset.tab);
       else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom e feriados 8h–14h.</div>`, false); }
-      else if (act === 'open-gym-hours') { const iso = el.dataset.iso, sch = getScheduleForISO(iso); openModal(`<div class="modal-title"><span>Editar horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">Atual: ${sch.label} (${sch.mode}${sch.closeHour?`, até ${sch.closeHour}h`:''})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn btn-primary" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-close="23">Normal (5h–23h)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-close="16">Até 16h (véspera)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-close="14">Até 14h (dom/feriado)</button><button class="btn btn-danger" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed">Fechada</button></div>`, false); }
+      else if (act === 'open-gym-hours') {
+        const iso = el.dataset.iso, sch = getScheduleForISO(iso);
+        const hasOv = !!(state.gymOverrides && state.gymOverrides[iso]);
+        const revertBtn = hasOv ? `<button class="btn btn-full" style="margin-top:8px" data-action="clear-gym-ov" data-iso="${iso}">↩ Desfazer ajuste manual</button>` : '';
+        openModal(`<div class="modal-title"><span>Editar horário · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="secondary" style="margin-bottom:10px;">Atual: ${sch.label} (${sch.mode}${sch.closeHour?`, até ${sch.closeHour}h`:''})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn btn-primary" data-action="set-gym-ov" data-iso="${iso}" data-mode="weekday" data-close="23">Normal (5h–23h)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="short" data-close="16">Até 16h (véspera)</button><button class="btn" data-action="set-gym-ov" data-iso="${iso}" data-mode="sunday" data-close="14">Até 14h (dom/feriado)</button><button class="btn btn-danger" data-action="set-gym-ov" data-iso="${iso}" data-mode="closed">Fechada</button></div>${revertBtn}`, false);
+      }
       else if (act === 'set-gym-ov') { state.gymOverrides[el.dataset.iso] = { mode: el.dataset.mode, closeHour: el.dataset.close ? Number(el.dataset.close) : null, label: 'Ajuste manual' }; saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Horário atualizado'); }
       else if (act === 'select-split') { state.activeSplit = el.dataset.split; state.draft.rpeManual = false; saveState(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'toggle-cp') { const id = el.dataset.id; state.cardioPlusSelected = state.cardioPlusSelected.includes(id) ? state.cardioPlusSelected.filter(x => x !== id) : [...state.cardioPlusSelected, id]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
@@ -1170,9 +1182,31 @@
       else if (act === 'toggle-bike-done') { state.draft.bikeDone = !state.draft.bikeDone; saveState(); renderExercises(); updateProgress(); }
       else if (act === 'set-rpe') { state.draft.rpe = el.dataset.rpe; state.draft.rpeManual = true; saveState(); renderRPE(); }
       else if (act === 'open-finish-modal') openFinishSummary();
-      else if (act === 'confirm-save-workout') { const items = getActiveExercises(), wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0); state.history.push({ date: todayISO(), type: state.activeSplit, durationMin: Math.max(1, Math.round(ms/60000)||45), bikeMin: Number(state.draft.bikeMin)||0, rpe: state.draft.rpe||'good', exercises: items.map(x=>({name:x.name,load:getEffectiveLoad(x)})) }); state.draft = { loads:{}, setsDone:{}, setReps:{}, bikeDone:false, bikeMin:'', bikeKm:'', rpe:null, rpeManual:false }; state.workoutTimer = { running:false, startAt:null, elapsedMs:0 }; if (state.activeSplit !== 'avulso') delete state.sessionOverrides[state.activeSplit]; saveState(); closeModal(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); renderKPIs(); showToast('Treino salvo!'); }
-      else if (act === 'toggle-workout-timer') { const wt = state.workoutTimer; if (wt.running) { wt.elapsedMs += Date.now()-wt.startAt; wt.running=false; wt.startAt=null; } else { wt.running=true; wt.startAt=Date.now(); } saveState(); updateWorkoutTimerUI(); }
-      else if (act === 'reset-workout-timer') { state.workoutTimer = { running:false, startAt:null, elapsedMs:0 }; saveState(); updateWorkoutTimerUI(); }
+      else if (act === 'confirm-save-workout') {
+        const items = getActiveExercises(), wt = state.workoutTimer, nowMs = Date.now();
+        const ms = wt.elapsedMs + (wt.running && wt.startAt ? nowMs - wt.startAt : 0);
+        const mins = Math.max(1, Math.round(ms/60000)||45);
+        const endD = new Date(nowMs);
+        const startD = new Date(wt.startedAt || (nowMs - mins * 60000));
+        const fmtHM = d => `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+        const exSummary = items.map(x => {
+          const doneCnt = (state.draft.setsDone[x.id] || []).length;
+          const load = getEffectiveLoad(x);
+          return { name: x.name, setsDone: doneCnt, setsTarget: x.sets || 3, load: load != null ? load : null };
+        });
+        state.history.push({
+          date: todayISO(), type: state.activeSplit,
+          startTime: fmtHM(startD), endTime: fmtHM(endD),
+          durationMin: mins, bikeMin: Number(state.draft.bikeMin)||0,
+          rpe: state.draft.rpe||'good', exercises: exSummary
+        });
+        state.draft = { loads:{}, setsDone:{}, setReps:{}, bikeDone:false, bikeMin:'', bikeKm:'', rpe:null, rpeManual:false };
+        state.workoutTimer = { running:false, startAt:null, elapsedMs:0, startedAt:null };
+        if (state.activeSplit !== 'avulso') delete state.sessionOverrides[state.activeSplit];
+        saveState(); closeModal(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); renderKPIs(); showToast('Treino salvo!');
+      }
+      else if (act === 'toggle-workout-timer') { const wt = state.workoutTimer; if (wt.running) { wt.elapsedMs += Date.now()-wt.startAt; wt.running=false; wt.startAt=null; } else { const now = Date.now(); if (!wt.startedAt) wt.startedAt = now; wt.running=true; wt.startAt=now; } saveState(); updateWorkoutTimerUI(); }
+      else if (act === 'reset-workout-timer') { state.workoutTimer = { running:false, startAt:null, elapsedMs:0, startedAt:null }; saveState(); updateWorkoutTimerUI(); }
       else if (act === 'start-rest') startRest(Number(el.dataset.sec));
       else if (act === 'add-rest') { const rt = state.restTimer, base = rt.endAt&&rt.endAt>Date.now()?rt.endAt:Date.now(); rt.endAt = base + Number(el.dataset.sec)*1000; saveState(); tickRest(); }
       else if (act === 'play-current-rest') { const n = getNextExercise(); startRest((n&&n.rest)||60); }
@@ -1181,7 +1215,29 @@
       else if (act === 'open-goal-modal') openModal(`<div class="modal-title"><span>Meta semanal</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">${[2,3,4,5].map(n=>`<button class="btn ${state.weeklyGoal===n?'btn-primary':''}" data-action="set-goal" data-val="${n}">${n}×/sem</button>`).join('')}</div>`, false);
       else if (act === 'set-goal') { state.weeklyGoal = Number(el.dataset.val); saveState(); renderKPIs(); closeModal(); }
       else if (act === 'shift-month') { calDate.setMonth(calDate.getMonth() + Number(el.dataset.delta)); renderCalendar(); }
-      else if (act === 'open-day') { const iso = el.dataset.iso, entries = state.history.filter(x => x.date === iso); const del = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" data-action="del-day" data-iso="${iso}">Excluir registro</button>` : ''; const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button class="btn" data-action="log-day" data-iso="${iso}" data-type="A">Treino A</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="B">Treino B</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="C">Treino C</button><button class="btn" data-action="open-yoga" data-iso="${iso}">Yoga</button></div>`; openModal(`<div class="modal-title"><span>${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>${quick}<button class="btn btn-full" data-action="open-gym-hours" data-iso="${iso}">Editar horário da academia</button>${del}`, true); }
+      else if (act === 'open-day') {
+        const iso = el.dataset.iso, entries = state.history.filter(x => x.date === iso);
+        const hasOv = !!(state.gymOverrides && state.gymOverrides[iso]);
+        const sch = getScheduleForISO(iso);
+        const cardsHtml = entries.map(en => {
+          const title = SPLIT_LABELS[en.type] || (en.type === 'yoga' ? 'Yoga' : 'Descanso');
+          const win = (en.startTime && en.endTime) ? `${en.startTime} – ${en.endTime} · ` : '';
+          const dur = en.durationMin ? `${en.durationMin} min` : '';
+          const bike = en.bikeMin ? ` · Bike ${en.bikeMin} min` : '';
+          const exs = (en.exercises || []).length
+            ? `<div class="day-log-exs">${en.exercises.map(x => `• ${x.name}${x.setsDone != null ? ` (${x.setsDone}/${x.setsTarget||3})` : ''}${x.load != null ? ` · ${x.load} kg` : ''}`).join('<br>')}</div>`
+            : '';
+          return `<div class="day-log-card"><div class="day-log-head"><span>${title}</span><span class="badge">${en.rpe || 'ok'}</span></div><div class="day-log-meta">${win}${dur}${bike}</div>${exs}</div>`;
+        }).join('');
+        const ovBanner = hasOv ? `<div class="tip-section"><strong>Ajuste manual ativo</strong>${sch.label} · ${sch.mode}${sch.closeHour ? ` (até ${sch.closeHour}h)` : ''}<div style="margin-top:6px"><button class="btn btn-xs" data-action="clear-gym-ov" data-iso="${iso}">↩ Reverter ajuste</button></div></div>` : '';
+        const del = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" data-action="del-day" data-iso="${iso}">Excluir registro</button>` : '';
+        const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button class="btn" data-action="log-day" data-iso="${iso}" data-type="A">Treino A</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="B">Treino B</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="C">Treino C</button><button class="btn" data-action="open-yoga" data-iso="${iso}">Yoga</button></div>`;
+        openModal(`<div class="modal-title"><span>${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>${cardsHtml}${ovBanner}${quick}<button class="btn btn-full" data-action="open-gym-hours" data-iso="${iso}">Editar horário da academia</button>${del}`, true);
+      }
+      else if (act === 'clear-gym-ov') {
+        if (state.gymOverrides) delete state.gymOverrides[el.dataset.iso];
+        saveState(); renderDateAndGymStatus(); renderCalendar(); closeModal(); showToast('Ajuste revertido');
+      }
       else if (act === 'log-day') { state.history.push({ date: el.dataset.iso, type: el.dataset.type, durationMin: 45, bikeMin: 20, exercises: [] }); saveState(); closeModal(); renderCalendar(); }
       else if (act === 'del-day') { state.history = state.history.filter(x => x.date !== el.dataset.iso); saveState(); closeModal(); renderCalendar(); }
       else if (act === 'open-yoga') { const iso = el.dataset.iso; openModal(`<div class="modal-title"><span>Registrar Yoga · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="field"><label>Minutos</label><input type="number" id="yogaMin" value="30" /></div><button class="btn btn-primary btn-full" data-action="save-yoga" data-iso="${iso}">Salvar</button>`, false); }
