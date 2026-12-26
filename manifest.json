@@ -1,0 +1,16 @@
+{
+  "name": "gymhub",
+  "short_name": "gymhub",
+  "start_url": "./index.html?v=4.1",
+  "display": "standalone",
+  "background_color": "#c7d9d7",
+  "theme_color": "#0f3032",
+  "icons": [
+    {
+      "src": "icon.png?v=4.1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
