@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=5.1" />
-  <link rel="apple-touch-icon" href="icon.png?v=5.1" />
-  <link rel="manifest" href="manifest.json?v=5.1" />
+  <link rel="icon" type="image/png" href="icon.png?v=5.4" />
+  <link rel="apple-touch-icon" href="icon.png?v=5.4" />
+  <link rel="manifest" href="manifest.json?v=5.4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -343,11 +343,73 @@
 
     .toast { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-90px); background: var(--pine); color: var(--pine-ink); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 120; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.2s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Constellation Canvas (reacts subtly to scroll) */
+    #constellationCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.72;
+    }
+    [data-theme="light"] #constellationCanvas { opacity: 0.35; }
+
+    /* Animated Neon Border on Active Exercise Card */
+    .ex-card.is-next {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 48, 54, 0.92), rgba(11, 30, 36, 0.94));
+      color: var(--text);
+      border: 2px solid transparent;
+      box-shadow: 0 0 26px rgba(45, 212, 191, 0.28), inset 0 0 18px rgba(45, 212, 191, 0.08);
+      background-clip: padding-box;
+    }
+    .ex-card.is-next::before {
+      content: '';
+      position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px);
+      padding: 2px;
+      background: conic-gradient(from var(--neon-angle, 0deg), #2dd4bf, #7db4e8, #c4a1e8, #f2a29d, #2dd4bf);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: neonSpin 6s linear infinite;
+      pointer-events: none;
+    }
+    @property --neon-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes neonSpin { to { --neon-angle: 360deg; } }
+    .ex-card.is-next .ex-meta-row { color: var(--text-secondary); }
+    .ex-card.is-next .badge { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
+    .ex-card.is-next .set-row-box { background: rgba(255, 255, 255, 0.07); border-color: rgba(45, 212, 191, 0.24); }
+    .ex-card.is-next .load-input { background: rgba(255, 255, 255, 0.10); border-color: rgba(45, 212, 191, 0.35); color: var(--text); }
+    .ex-card.is-next .btn-xs, .ex-card.is-next .rep-step-btn { background: rgba(255, 255, 255, 0.10); border-color: rgba(45, 212, 191, 0.28); color: var(--text); }
+    .ex-card.is-next .drag-handle { color: var(--pine); }
+
+    /* Smooth Drag Elevation + "Pluft" Drop Pop */
+    .ex-card.dragging {
+      opacity: 0.92 !important;
+      transform: scale(1.035) translateY(-4px) !important;
+      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.62), 0 0 0 2px var(--pine) !important;
+      z-index: 50;
+      transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+    }
+    .ex-card.drag-over {
+      border-color: var(--pine);
+      transform: translateY(6px);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes dropPluft {
+      0% { transform: scale(1.04); }
+      45% { transform: scale(0.975); }
+      75% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .ex-card.drop-pop { animation: dropPluft 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Subtle Update Button/Pill in Settings */
+    .update-status { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-align: center; }
+
   </style>
 </head>
 <body>
   <div class="bg-scene" aria-hidden="true">
     <div class="bg-grid-subtle"></div>
+    <canvas id="constellationCanvas"></canvas>
     <div class="rpg-stars">
       <span class="rpg-px" style="top:9%; left:14%; animation-delay:0.2s;"></span>
       <span class="rpg-px gold" style="top:15%; left:76%; animation-delay:1.4s;"></span>
@@ -522,7 +584,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.3.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '5.4.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -779,7 +841,10 @@
                 const items = getActiveExercises();
                 const [moved] = items.splice(dragIndex, 1);
                 items.splice(dropIndex, 0, moved);
+                if (navigator.vibrate) navigator.vibrate(18);
                 applySessionOrder(items);
+                const newCard = document.querySelector(`.ex-card[data-drag-idx="${dropIndex}"]`);
+                if (newCard) { newCard.classList.add('drop-pop'); setTimeout(() => newCard.classList.remove('drop-pop'), 380); }
               }
             }
             dragIndex = null;
@@ -881,6 +946,7 @@
       openModal(`<div class="modal-title"><span>Configurações</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>
         <div class="setting-row"><span>Modo noturno</span><button class="btn btn-sm ${isDark?'btn-primary':''}" data-action="toggle-theme">${isDark?'Ativado':'Desativado'}</button></div>
         <div class="setting-row"><span>Horário da academia</span><button class="btn btn-sm" data-action="open-gym-hours" data-iso="${todayISO()}">Editar</button></div>
+        <div class="setting-row"><span>Atualizar aplicativo</span><button class="btn btn-sm btn-primary" data-action="force-update-app">Atualizar agora</button></div>
         <div class="muted" style="margin:12px 0 6px; font-weight:700; text-transform:uppercase;">Backup local (v${APP_VERSION})</div>
         <div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" data-action="export-backup">Exportar JSON</button><button class="btn" style="flex:1;" data-action="trigger-import">Importar JSON</button><input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" /></div>`, false);
     }
@@ -902,6 +968,20 @@
       else if (act === 'open-settings') openSettings();
       else if (act === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); openSettings(); }
       else if (act === 'export-backup') exportBackup();
+      else if (act === 'force-update-app') {
+        showToast('Buscando versão mais nova...');
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          const url = new URL(location.href);
+          url.searchParams.set('v', Date.now());
+          location.replace(url.toString());
+        } catch (err) {
+          location.reload(true);
+        }
+      }
       else if (act === 'trigger-import') document.getElementById('importFile').click();
       else if (act === 'switch-tab') switchTab(el.dataset.tab);
       else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom e feriados 8h–14h.</div>`, false); }
@@ -944,6 +1024,59 @@
     renderDateAndGymStatus(); applyThemeAndColors(); renderSplits(); renderCardioPlusPicker(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
     setInterval(() => { updateWorkoutTimerUI(); tickRest(); }, 1000);
     setInterval(renderDateAndGymStatus, 60000);
+
+    // Scroll-reactive Constellation Canvas
+    (function initConstellation() {
+      const canvas = document.getElementById('constellationCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, scrollY = window.scrollY || 0;
+      const pts = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: (Math.random() - 0.5) * 0.00018,
+        r: (i % 4 === 0) ? 2.4 : 1.5,
+        c: (i % 5 === 0) ? '#fbbf24' : ((i % 3 === 0) ? '#c4a1e8' : '#2dd4bf')
+      }));
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, { passive: true });
+      resize();
+
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        const shift = (scrollY * 0.12) % H;
+        const coords = pts.map(p => {
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+          return { x: p.x * W, y: ((p.y * H - shift) % H + H) % H, r: p.r, c: p.c };
+        });
+
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = i + 1; j < coords.length; j++) {
+            const dx = coords[i].x - coords[j].x, dy = coords[i].y - coords[j].y;
+            const d = Math.hypot(dx, dy);
+            if (d < 120) {
+              ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - d / 120) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(coords[i].x, coords[i].y); ctx.lineTo(coords[j].x, coords[j].y); ctx.stroke();
+            }
+          }
+        }
+        coords.forEach(pt => {
+          ctx.fillStyle = pt.c;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
   </script>
 </body>
 </html>
