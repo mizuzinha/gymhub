@@ -19,13 +19,13 @@
        1. DESIGN TOKENS & TEMAS
        ===================================================================== */
     :root {
-      --bg-base: #071214;
-      --surface-glass: rgba(10, 26, 32, 0.48);
-      --surface-glass-strong: rgba(13, 32, 39, 0.84);
-      --surface-glass-bar: rgba(9, 23, 29, 0.54);
-      --surface-glass-soft: rgba(255, 255, 255, 0.06);
-      --border-glass: rgba(45, 212, 191, 0.28);
-      --border-subtle: rgba(255, 255, 255, 0.10);
+      --bg-base: #0a1b20;
+      --surface-glass: rgba(16, 40, 48, 0.62);
+      --surface-glass-strong: rgba(20, 49, 58, 0.90);
+      --surface-glass-bar: rgba(14, 34, 42, 0.66);
+      --surface-glass-soft: rgba(255, 255, 255, 0.08);
+      --border-glass: rgba(45, 212, 191, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.13);
 
       --pine: #2dd4bf;
       --pine-ink: #042f2e;
@@ -95,10 +95,19 @@
     .bg-scene {
       position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 48% at 14% 8%, rgba(20, 184, 166, 0.26), transparent 62%),
-        radial-gradient(ellipse 68% 45% at 88% 18%, rgba(168, 85, 247, 0.18), transparent 64%),
-        radial-gradient(ellipse 80% 52% at 52% 94%, rgba(245, 158, 11, 0.15), transparent 65%),
-        linear-gradient(180deg, #061318 0%, #0a1f26 48%, #07151b 100%);
+        radial-gradient(ellipse 75% 48% at 14% 8%, rgba(45, 212, 191, 0.34), transparent 60%),
+        radial-gradient(ellipse 68% 45% at 88% 18%, rgba(168, 85, 247, 0.24), transparent 62%),
+        radial-gradient(ellipse 80% 52% at 52% 94%, rgba(245, 158, 11, 0.20), transparent 64%),
+        linear-gradient(180deg, #0b2229 0%, #0f2c34 48%, #0a1d24 100%);
+    }
+    .bg-grid-subtle {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(45, 212, 191, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.065) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 90%);
     }
     [data-theme="light"] .bg-scene {
       background:
@@ -215,8 +224,16 @@
     }
     .ex-card.dragging { opacity: 0.65; transform: scale(1.02); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); z-index: 20; }
     .ex-card.drag-over { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine); transform: translateY(2px); }
-    .drag-handle { cursor: grab; touch-action: none; user-select: none; }
-    .drag-handle:active { cursor: grabbing; }
+    .drag-handle {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 4px 6px 4px 0; margin-right: 2px;
+      color: var(--text-muted); font-size: 16px; line-height: 1;
+      cursor: grab; touch-action: none;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .drag-handle:active { cursor: grabbing; color: var(--pine); }
+    .ex-card.is-next .drag-handle { color: rgba(4, 47, 46, 0.65); }
+    .ex-card.dragging, .ex-card.dragging * { user-select: none; -webkit-user-select: none; }
 
     .ex-card.is-next { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 0 24px rgba(45, 212, 191, 0.25); }
     .ex-card.is-next .ex-meta-row { color: rgba(4, 47, 46, 0.78); }
@@ -330,6 +347,7 @@
 </head>
 <body>
   <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid-subtle"></div>
     <div class="rpg-stars">
       <span class="rpg-px" style="top:9%; left:14%; animation-delay:0.2s;"></span>
       <span class="rpg-px gold" style="top:15%; left:76%; animation-delay:1.4s;"></span>
@@ -477,7 +495,7 @@
         <div id="muscleVolumeBox"></div>
       </div>
 
-      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Borda verde = descanso ok; borda salmão = dia útil sem registro.</div></div>
+      <div class="guide-strip"><svg class="pico pico-lg" style="margin-top:1px"><use href="#p-wave"></use></svg><div><strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Borda verde = descanso ok; borda salmão = dia sem treino.</div></div>
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
@@ -504,7 +522,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '5.2.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '5.3.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -712,9 +730,14 @@
         const execBtn = timed ? `<button class="btn btn-xs" data-action="start-rest" data-sec="${parseTargetReps(ex.reps)}">Timer ${parseTargetReps(ex.reps)}s</button>` : '';
         return `<div class="ex-card ${allDone?'all-done':(isNext?'is-next':'')}" data-drag-idx="${idx}">
           <div class="ex-top">
-            <div><div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div>
-            <div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div></div>
-            <div class="ex-actions">${execBtn}<span class="btn btn-xs drag-handle" data-drag-handle="${idx}" title="Arrastar para reordenar">⋮⋮</span><button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button><button class="btn btn-xs btn-danger" data-action="remove-session-ex" data-id="${ex.id}">✕</button></div>
+            <div style="display:flex; align-items:flex-start; gap:2px; min-width:0;">
+              <span class="drag-handle" data-drag-handle="${idx}" title="Arrastar para reordenar">⋮⋮</span>
+              <div style="min-width:0;">
+                <div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div>
+                <div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div>
+              </div>
+            </div>
+            <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button><button class="btn btn-xs btn-danger" data-action="remove-session-ex" data-id="${ex.id}">✕</button></div>
           </div>
           <div class="sets-stack">${setsHtml}</div>
           <div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="-10">-10</button><input class="load-input" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}',this.value)" /><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="10">+10</button></div>
@@ -829,9 +852,13 @@
         const hasOv = state.gymOverrides && state.gymOverrides[iso];
         const sch = getScheduleForISO(iso);
         let cls='cal-day', st='';
+        const dObj = new Date(y, m, d);
+        const prev1 = new Date(dObj); prev1.setDate(dObj.getDate() - 1);
+        const prev2 = new Date(dObj); prev2.setDate(dObj.getDate() - 2);
+        const hadRecentWorkout = state.history.some(x => x.type !== 'rest' && (x.date === toISO(prev1) || x.date === toISO(prev2)));
         if(w){cls+=' has-entry';st=`background:${state.colors[w.type]||state.colors.avulso};`;}
         else if(iso<today){
-          if(isManualRest || sch.mode==='closed' || sch.mode==='sunday') cls+=' rest-ok';
+          if(isManualRest || sch.mode==='closed' || sch.mode==='sunday' || hadRecentWorkout) cls+=' rest-ok';
           else cls+=' missed-day';
         }
         if(iso===today)cls+=' today';
@@ -839,7 +866,7 @@
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('')+`<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem registro</span>`;
+      document.getElementById('calLegend').innerHTML=[['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Cardio+'],['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${state.colors[k]}"></span>${l}</span>`).join('')+`<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg);border:1.5px solid var(--rest-ok-border);"></span>Descanso ok</span><span class="leg-item"><span class="leg-dot" style="background:var(--danger-soft);border:1.5px solid var(--miss-border);"></span>Sem treino</span>`;
       renderMuscleVolume();
     }
 
