@@ -8,19 +8,21 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#7b9d9a" id="metaTheme" />
   <title>gymhub</title>
+  <link rel="icon" type="image/png" href="icon.png?v=4.1" />
+  <link rel="apple-touch-icon" href="icon.png?v=4.1" />
+  <link rel="manifest" href="manifest.json?v=4.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Sage / Misty Teal Glassmorphic Palette */
-      --bg-grad: linear-gradient(165deg, #5d807e 0%, #89aba8 38%, #c7d9d7 75%, #dce7e5 100%);
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(45, 212, 191, 0.22), transparent 45%), linear-gradient(165deg, #5d807e 0%, #89aba8 38%, #c7d9d7 75%, #dce7e5 100%);
       --bg-solid: #dce7e5;
       --surface-glass: rgba(255, 255, 255, 0.72);
-      --surface-glass-strong: rgba(255, 255, 255, 0.92);
+      --surface-glass-strong: rgba(255, 255, 255, 0.93);
       --surface-glass-bar: rgba(255, 255, 255, 0.44);
-      --surface-glass-soft: rgba(255, 255, 255, 0.48);
-      --border-glass: rgba(255, 255, 255, 0.65);
+      --surface-glass-soft: rgba(255, 255, 255, 0.50);
+      --border-glass: rgba(255, 255, 255, 0.68);
       --border-subtle: rgba(15, 48, 50, 0.14);
 
       --pine: #0f3032;
@@ -45,7 +47,6 @@
       --rest-bg: rgba(15, 48, 50, 0.09);
       --rest-text: #5f7c7e;
 
-      /* User-customizable category colors */
       --cat-A: #f2a29d;
       --cat-B: #f5b963;
       --cat-C: #7db4e8;
@@ -61,7 +62,7 @@
     }
 
     [data-theme="dark"] {
-      --bg-grad: linear-gradient(165deg, #0b1c1d 0%, #12292b 45%, #0e1d1f 100%);
+      --bg-grad: radial-gradient(circle at 80% 0%, rgba(45, 212, 191, 0.14), transparent 45%), linear-gradient(165deg, #0b1c1d 0%, #12292b 45%, #0e1d1f 100%);
       --bg-solid: #0e1d1f;
       --surface-glass: rgba(20, 40, 43, 0.72);
       --surface-glass-strong: rgba(24, 48, 51, 0.94);
@@ -106,74 +107,61 @@
       touch-action: pan-y;
     }
 
-    body {
-      padding-bottom: calc(var(--nav-h) + 38px + env(safe-area-inset-bottom));
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-      touch-action: manipulation;
-    }
-
+    body { padding-bottom: calc(var(--nav-h) + 38px + env(safe-area-inset-bottom)); }
+    button, input, select, textarea { font-family: inherit; color: inherit; touch-action: manipulation; }
     input, select, textarea { font-size: 16px; }
 
     /* Header */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(93, 128, 126, 0.32);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(93, 128, 126, 0.34);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       height: calc(var(--header-h) + env(safe-area-inset-top));
     }
-    [data-theme="dark"] .topbar {
-      background: rgba(11, 28, 29, 0.52);
-      border-bottom-color: rgba(255, 255, 255, 0.08);
-    }
+    [data-theme="dark"] .topbar { background: rgba(11, 28, 29, 0.55); border-bottom-color: rgba(255, 255, 255, 0.08); }
 
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 32px; height: 32px; border-radius: 10px; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
+    .brand-avatar {
+      width: 34px; height: 34px; border-radius: 11px; overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      background: #c7d9d7; flex-shrink: 0;
+    }
+    .brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--text-on-hero); }
 
     .topbar-right { display: flex; align-items: center; gap: 8px; }
     .glass-circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.42);
-      color: var(--text-on-hero);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 16px;
+      color: var(--text-on-hero); display: grid; place-items: center; cursor: pointer; font-size: 16px;
     }
     .glass-circle-btn:active { transform: scale(0.94); }
 
-    /* More transparent Glass Session Bar */
+    /* Update Banner */
+    .update-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--pine); color: var(--pine-ink);
+      padding: 8px 14px; font-size: 12px; font-weight: 700;
+      position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top)); z-index: 39;
+    }
+    .update-banner.show { display: flex; }
+
+    /* Session Bar */
     .session-bar {
-      position: sticky;
-      top: calc(var(--header-h) + env(safe-area-inset-top));
-      z-index: 35;
+      position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top)); z-index: 35;
       background: var(--surface-glass-bar);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.35);
       padding: 10px 16px 9px;
       box-shadow: 0 6px 20px rgba(15, 41, 43, 0.05);
     }
-    [data-theme="dark"] .session-bar {
-      border-bottom-color: rgba(255, 255, 255, 0.09);
-    }
+    [data-theme="dark"] .session-bar { border-bottom-color: rgba(255, 255, 255, 0.09); }
     .session-bar-inner { max-width: 680px; margin: 0 auto; }
     .session-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .session-time-wrap { display: flex; align-items: center; gap: 8px; }
@@ -181,7 +169,6 @@
     .live-dot.running { background: #10b981; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .session-time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-
     .session-progress { margin-top: 7px; display: flex; align-items: center; gap: 8px; }
     .progress-track { flex: 1; height: 5px; background: var(--rest-bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--pine); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
@@ -191,15 +178,9 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Frosted Glass Cards */
     .card {
-      background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 12px;
+      background: var(--surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass); border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
       box-shadow: var(--shadow-soft);
     }
     .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -207,20 +188,10 @@
     .muted { color: var(--text-muted); font-size: 12px; }
     .secondary { color: var(--text-secondary); font-size: 13px; }
 
-    /* Buttons */
     .btn {
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-subtle);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      background: var(--surface-glass-strong); border: 1px solid var(--border-subtle); color: var(--text);
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--pine); color: var(--pine-ink); border-color: transparent; }
@@ -230,77 +201,39 @@
     .btn-xs { padding: 4px 9px; font-size: 11px; }
     .btn-full { width: 100%; padding: 14px; font-size: 14px; border-radius: 999px; font-weight: 700; }
 
-    /* Workout Split Selector */
+    /* Split Selector */
     .split-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .split-btn {
-      background: var(--surface-glass-soft);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 11px 9px;
-      text-align: left;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.16s ease;
+      background: var(--surface-glass-soft); border: 1px solid var(--border-glass); border-radius: 16px;
+      padding: 11px 9px; text-align: left; cursor: pointer; position: relative; overflow: hidden;
     }
-    .split-btn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.8; }
+    .split-btn::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; opacity: 0.85; }
     .split-btn.c-A::before { background: var(--cat-A); }
     .split-btn.c-B::before { background: var(--cat-B); }
     .split-btn.c-C::before { background: var(--cat-C); }
-    .split-btn.active {
-      background: var(--pine);
-      color: var(--pine-ink);
-      border-color: var(--pine);
-      box-shadow: 0 8px 20px rgba(15, 48, 50, 0.22);
-    }
-    .split-btn.active::before { opacity: 1; }
-    .split-name { font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .split-btn.active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); box-shadow: 0 8px 20px rgba(15, 48, 50, 0.22); }
+    .split-name { font-size: 13px; font-weight: 700; }
     .split-sub { font-size: 10px; opacity: 0.78; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .split-meta { font-size: 10px; opacity: 0.7; margin-top: 3px; font-weight: 600; }
 
     .quick-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .chip-btn {
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-glass);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-secondary);
+      background: var(--surface-glass-strong); border: 1px solid var(--border-glass); border-radius: 999px;
+      padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary);
     }
-    .chip-btn:active { transform: scale(0.96); }
     .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    /* High-contrast, non-faded Rest Timer Card */
+    /* Rest Timer */
     .rest-card {
-      background: var(--surface-glass-strong);
-      border: 2px solid var(--pine);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 12px 28px rgba(15, 41, 43, 0.16);
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      background: var(--surface-glass-strong); border: 2px solid var(--pine); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 12px 28px rgba(15, 41, 43, 0.16);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .rest-card.active {
-      background: var(--amber-bg);
-      border-color: var(--amber);
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.28);
-    }
-    .rest-card.urgent {
-      background: #fff1f2;
-      border-color: var(--danger);
-      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.30);
-    }
+    .rest-card.active { background: var(--amber-bg); border-color: var(--amber); }
+    .rest-card.urgent { background: #fff1f2; border-color: var(--danger); }
     [data-theme="dark"] .rest-card.urgent { background: #331019; }
-    .rest-card.done {
-      background: #ccfbf1;
-      border-color: var(--success);
-      box-shadow: 0 12px 30px rgba(13, 148, 136, 0.28);
-    }
+    .rest-card.done { background: #ccfbf1; border-color: var(--success); }
     [data-theme="dark"] .rest-card.done { background: #0f2f2e; }
 
     .rest-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -309,194 +242,116 @@
     .rest-ring svg { width: 56px; height: 56px; transform: rotate(-90deg); }
     .rest-ring circle.bg { fill: none; stroke: rgba(15, 48, 50, 0.14); stroke-width: 6; }
     [data-theme="dark"] .rest-ring circle.bg { stroke: rgba(255, 255, 255, 0.14); }
-    .rest-ring circle.fg { fill: none; stroke: var(--pine); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.2s ease; }
+    .rest-ring circle.fg { fill: none; stroke: var(--pine); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear; }
     .rest-card.active .rest-ring circle.fg { stroke: var(--amber-deep); }
-    [data-theme="dark"] .rest-card.active .rest-ring circle.fg { stroke: var(--amber); }
     .rest-card.urgent .rest-ring circle.fg { stroke: var(--danger); }
     .rest-card.done .rest-ring circle.fg { stroke: var(--success); }
     .rest-ring-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .rest-context { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pine); }
-    .rest-card.active .rest-context { color: var(--amber-deep); }
-    [data-theme="dark"] .rest-card.active .rest-context { color: var(--amber); }
-    .rest-card.urgent .rest-context { color: var(--danger); }
-    .rest-card.done .rest-context { color: var(--success); }
     .rest-big { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
     .rest-next-ex { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     .rest-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 
     /* Exercise Cards */
     .ex-card {
-      background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 11px;
+      background: var(--surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass); border-radius: var(--radius); padding: 15px; margin-bottom: 11px;
       box-shadow: var(--shadow-soft);
-      transition: background 0.2s, color 0.2s;
     }
-    .ex-card.is-next {
-      background: var(--pine);
-      color: var(--pine-ink);
-      border-color: var(--pine);
-    }
-    .ex-card.is-next .ex-meta-row,
-    .ex-card.is-next .ex-last { color: rgba(248, 251, 251, 0.78); }
-    [data-theme="dark"] .ex-card.is-next .ex-meta-row,
-    [data-theme="dark"] .ex-card.is-next .ex-last { color: rgba(4, 47, 46, 0.78); }
-    .ex-card.is-next .reps-hero {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: var(--pine-ink);
-    }
-    [data-theme="dark"] .ex-card.is-next .reps-hero {
-      background: rgba(0, 0, 0, 0.14);
-      border-color: rgba(0, 0, 0, 0.22);
-      color: var(--pine-ink);
-    }
+    .ex-card.is-next { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+    .ex-card.is-next .ex-meta-row { color: rgba(248, 251, 251, 0.78); }
+    [data-theme="dark"] .ex-card.is-next .ex-meta-row { color: rgba(4, 47, 46, 0.78); }
     .ex-card.is-next .badge { background: rgba(255, 255, 255, 0.18); color: var(--pine-ink); }
     [data-theme="dark"] .ex-card.is-next .badge { background: rgba(0, 0, 0, 0.14); color: var(--pine-ink); }
-    .ex-card.is-next .set-btn { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: var(--pine-ink); }
-    [data-theme="dark"] .ex-card.is-next .set-btn { background: rgba(0, 0, 0, 0.12); border-color: rgba(0, 0, 0, 0.22); color: var(--pine-ink); }
-    .ex-card.is-next .set-btn.done { background: var(--accent-mint); border-color: var(--accent-mint); color: #042f2e; }
-    [data-theme="dark"] .ex-card.is-next .set-btn.done { background: #0f292b; border-color: #0f292b; color: #f8fbfb; }
+    .ex-card.is-next .set-row-box { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+    [data-theme="dark"] .ex-card.is-next .set-row-box { background: rgba(0, 0, 0, 0.12); border-color: rgba(0, 0, 0, 0.2); }
     .ex-card.is-next .load-input { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.34); color: var(--pine-ink); }
-    .ex-card.is-next .load-input::placeholder { color: rgba(248, 251, 251, 0.6); }
-    .ex-card.is-next .btn-xs { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); color: var(--pine-ink); }
-
-    .ex-card.all-done {
-      background: linear-gradient(180deg, var(--success-soft), var(--surface-glass));
-      border-color: rgba(13, 148, 136, 0.35);
-    }
+    .ex-card.is-next .btn-xs, .ex-card.is-next .rep-step-btn { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); color: var(--pine-ink); }
+    .ex-card.all-done { background: linear-gradient(180deg, var(--success-soft), var(--surface-glass)); border-color: rgba(13, 148, 136, 0.35); }
 
     .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .ex-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; letter-spacing: -0.01em; }
-    .ex-meta-row { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
-    .reps-hero {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 9px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-subtle);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .reps-hero .big-num { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--rest-bg); color: var(--text-secondary); }
+    .ex-meta-row { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--rest-bg); color: var(--text-secondary); }
 
-    .sets-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 11px 0; }
-    .sets-row.many { grid-template-columns: repeat(4, 1fr); }
-    .set-btn {
-      height: 40px;
-      border-radius: 12px;
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-subtle);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+    /* Set Rows with Target + Actual Reps Stepper + Done Toggle */
+    .sets-stack { display: flex; flex-direction: column; gap: 7px; margin: 11px 0; }
+    .set-row-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 14px;
+      background: var(--surface-glass-soft); border: 1px solid var(--border-subtle);
     }
-    .set-btn.done { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+    .set-row-box.done { background: rgba(13, 148, 136, 0.18); border-color: var(--success); }
+    .set-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .set-target { opacity: 0.65; font-size: 11px; font-weight: 600; }
+    .rep-stepper { display: inline-flex; align-items: center; gap: 5px; }
+    .rep-step-btn {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--surface-glass-strong); border: 1px solid var(--border-subtle);
+      color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .rep-val { min-width: 34px; text-align: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .rep-val.over { color: var(--amber-deep); }
+    .ex-card.is-next .rep-val.over { color: var(--accent-mint); }
+    .set-done-btn {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: var(--surface-glass-strong); color: var(--text-secondary);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .set-done-btn.done { background: var(--success); border-color: var(--success); color: #042f2e; }
 
     .load-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .load-input {
-      width: 78px;
-      text-align: center;
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 6px;
-      font-size: 16px;
-      font-weight: 800;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 78px; text-align: center; background: var(--surface-glass-strong);
+      border: 1px solid var(--border-subtle); border-radius: 999px; padding: 6px;
+      font-size: 16px; font-weight: 800; transition: border-color 0.2s, box-shadow 0.2s;
     }
     .load-input.saved-flash { border-color: var(--success); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.35); }
     .load-label { font-size: 11px; font-weight: 700; opacity: 0.78; margin-right: 2px; }
 
-    /* Single-tap Wake Lock Corner Button */
+    /* RPE / RIR pills */
+    .rpe-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .rpe-btn {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: var(--surface-glass-soft); color: var(--text-secondary);
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .rpe-btn.active { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
+
+    /* wger Muscle Volume Breakdown */
+    .vol-row { margin-bottom: 10px; }
+    .vol-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .vol-track { height: 7px; border-radius: 999px; background: var(--rest-bg); overflow: hidden; }
+    .vol-fill { height: 100%; border-radius: 999px; background: var(--pine); transition: width 0.3s ease; }
+
+    /* Wake Lock FAB */
     .wake-fab {
-      position: fixed;
-      right: 16px;
-      bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom));
-      z-index: 42;
-      height: 42px;
-      min-width: 42px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--surface-glass-strong);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-glass);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      font-size: 15px;
-      font-weight: 700;
-      transition: all 0.16s ease;
+      position: fixed; right: 16px; bottom: calc(var(--nav-h) + 26px + env(safe-area-inset-bottom)); z-index: 42;
+      height: 42px; min-width: 42px; padding: 0 12px; border-radius: 999px;
+      background: var(--surface-glass-strong); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-glass); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer; box-shadow: var(--shadow-soft); font-size: 15px; font-weight: 700;
     }
-    .wake-fab.on {
-      background: var(--pine);
-      color: var(--pine-ink);
-      border-color: var(--pine);
-      box-shadow: 0 8px 22px rgba(15, 48, 50, 0.32);
-    }
+    .wake-fab.on { background: var(--pine); color: var(--pine-ink); border-color: var(--pine); }
     .wake-fab .wake-txt { display: none; font-size: 11px; }
     .wake-fab.on .wake-txt { display: inline; }
 
     /* Floating Pill Bottom Nav */
     .bottom-nav-wrap {
-      position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      left: 16px;
-      right: 16px;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
+      position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 16px; right: 16px;
+      z-index: 50; display: flex; justify-content: center; pointer-events: none;
     }
     .bottom-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 420px;
-      height: var(--nav-h);
-      background: var(--surface-glass-strong);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid var(--pine);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px;
-      box-shadow: var(--shadow-pill);
+      pointer-events: auto; width: 100%; max-width: 420px; height: var(--nav-h);
+      background: var(--surface-glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--pine); border-radius: 999px;
+      display: flex; align-items: center; justify-content: space-between; padding: 6px; box-shadow: var(--shadow-pill);
     }
     [data-theme="dark"] .bottom-nav { border-color: var(--border-glass); }
     .nav-item {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      height: 100%;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
+      background: transparent; border: none; color: var(--text-secondary); height: 100%; padding: 0 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
     .nav-item .nav-lbl { display: none; }
     .nav-item.active { background: var(--pine); color: var(--pine-ink); padding: 0 16px; }
@@ -506,36 +361,17 @@
     /* KPIs & Calendar */
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi {
-      background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
-      padding: 12px 10px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--surface-glass); backdrop-filter: blur(18px); border: 1px solid var(--border-glass);
+      border-radius: 18px; padding: 12px 10px; box-shadow: var(--shadow-soft);
     }
     .kpi-clickable { cursor: pointer; }
-    .kpi-clickable:active { transform: scale(0.97); }
-    .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; }
     .kpi-value { font-size: 20px; font-weight: 800; margin-top: 3px; }
     .kpi-sub { font-size: 10px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
 
     .guide-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.4;
+      background: var(--surface-glass); border: 1px solid var(--border-glass); border-radius: 16px;
+      padding: 10px 14px; margin-bottom: 12px; font-size: 12px; color: var(--text-secondary); line-height: 1.4;
     }
 
     .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -543,19 +379,9 @@
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-dow { text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 700; padding-bottom: 4px; }
     .cal-day {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: var(--surface-glass-soft);
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
+      aspect-ratio: 1; border-radius: 12px; border: 1px solid transparent; background: var(--surface-glass-soft);
+      color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; cursor: pointer; position: relative;
     }
     .cal-day.empty { background: transparent; cursor: default; }
     .cal-day.today { border: 2px solid var(--pine); color: var(--text); font-weight: 800; }
@@ -573,166 +399,51 @@
     .chart-val { font-size: 10px; font-weight: 700; color: var(--text-secondary); }
     .chart-lbl { font-size: 10px; color: var(--text-muted); }
 
-    /* Popover / Modal */
+    /* Modal / Popover */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 41, 43, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 41, 43, 0.45); backdrop-filter: blur(8px);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.sheet-mode { align-items: flex-end; padding: 0; }
     .modal-card {
-      width: 100%;
-      max-width: 420px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      background: var(--surface-glass-strong);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-glass);
-      border-radius: 24px;
-      padding: 18px;
+      width: 100%; max-width: 420px; max-height: 86dvh; overflow-y: auto;
+      background: var(--surface-glass-strong); backdrop-filter: blur(24px);
+      border: 1px solid var(--border-glass); border-radius: 24px; padding: 18px;
       box-shadow: 0 22px 54px rgba(15, 41, 43, 0.25);
     }
-    .sheet-mode .modal-card {
-      max-width: 560px;
-      border-bottom: none;
-      border-radius: 26px 26px 0 0;
-      padding-bottom: calc(24px + env(safe-area-inset-bottom));
-    }
+    .sheet-mode .modal-card { max-width: 560px; border-bottom: none; border-radius: 26px 26px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
     .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%;
-      background: var(--surface-glass-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
+    .field input, .field select { width: 100%; background: var(--surface-glass-soft); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px 12px; }
 
-    /* Visual Box inside ? Popover */
-    .ex-visual-box {
-      width: 100%;
-      border-radius: 16px;
-      background: var(--rest-bg);
-      border: 1px solid var(--border-subtle);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .ex-visual-box img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-    .ex-visual-box svg {
-      width: 100%;
-      max-width: 240px;
-      height: 120px;
-    }
-    .tip-section {
-      background: var(--surface-glass-soft);
-      border: 1px solid var(--border-glass);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    .ex-visual-box { width: 100%; border-radius: 16px; background: var(--rest-bg); border: 1px solid var(--border-subtle); padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .ex-visual-box img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; }
+    .ex-visual-box svg { width: 100%; max-width: 240px; height: 120px; }
+    .tip-section { background: var(--surface-glass-soft); border: 1px solid var(--border-glass); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
     .tip-section strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pine); margin-bottom: 3px; }
-
-    .entry-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 13px;
-    }
+    .entry-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
     .entry-item:last-child { border-bottom: none; }
 
-    /* Color button inside template header */
-    .color-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-glass-strong);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .color-pill input[type="color"] {
-      width: 22px;
-      height: 22px;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-    }
+    .color-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-glass-strong); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
+    .color-pill input[type="color"] { width: 22px; height: 22px; border: none; background: transparent; padding: 0; cursor: pointer; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-90px);
-      background: var(--pine);
-      color: var(--pine-ink);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 120;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-pill);
-      transition: transform 0.2s ease;
-      max-width: calc(100% - 28px);
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-90px);
+      background: var(--pine); color: var(--pine-ink); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      z-index: 120; display: inline-flex; align-items: center; gap: 10px; box-shadow: var(--shadow-pill); transition: transform 0.2s ease; max-width: calc(100% - 28px);
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast button {
-      border: none;
-      background: rgba(255,255,255,0.22);
-      color: var(--pine-ink);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .toast button { border: none; background: rgba(255,255,255,0.22); color: var(--pine-ink); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="64" height="64" rx="18" fill="#0F3032"/>
-        <circle cx="32" cy="32" r="22" fill="#2DD4BF" opacity="0.16"/>
-        <path d="M46 23V20.5C46 16.9 43.1 14 39.5 14H22.5C18.9 14 16 16.9 16 20.5V43.5C16 47.1 18.9 50 22.5 50H39.5C43.1 50 46 47.1 46 43.5V34H34" stroke="#F8FAFC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="rotate(-45 31 32)">
-          <rect x="20" y="29.5" width="22" height="5" rx="2.5" fill="#F8FAFC"/>
-          <rect x="28" y="29.5" width="6" height="5" rx="1.5" fill="#2DD4BF"/>
-          <rect x="17" y="24" width="4.5" height="16" rx="2" fill="#F8FAFC"/>
-          <rect x="40.5" y="24" width="4.5" height="16" rx="2" fill="#F8FAFC"/>
-        </g>
-      </svg>
+      <div class="brand-avatar">
+        <img src="icon.png?v=4.1" alt="gymhub" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\'0 0 64 64\' width=\'34\' height=\'34\'><rect width=\'64\' height=\'64\' rx=\'18\' fill=\'#c7d9d7\'/><circle cx=\'32\' cy=\'22\' r=\'10\' fill=\'#0f3032\'/><path d=\'M14 54c2-11 9-18 18-18s16 7 18 18\' fill=\'#0f3032\'/></svg>';" />
+      </div>
       <div class="brand-title">gymhub</div>
     </div>
     <div class="topbar-right">
@@ -744,6 +455,11 @@
       </button>
     </div>
   </header>
+
+  <div class="update-banner" id="updateBanner">
+    <span>Nova versão do gymhub disponível no GitHub</span>
+    <button class="btn btn-xs" onclick="applyAppUpdate()">Atualizar</button>
+  </div>
 
   <div class="session-bar" id="sessionBar">
     <div class="session-bar-inner">
@@ -770,12 +486,8 @@
       <div class="card">
         <div class="split-grid" id="splitGrid"></div>
         <div class="quick-actions">
-          <button class="chip-btn" onclick="selectSplit('avulso')">
-            <span class="leg-dot" id="dotAvulso"></span>Cardio + Colchonete
-          </button>
-          <button class="chip-btn" onclick="openYogaModal()">
-            <span class="leg-dot" id="dotYoga"></span>Yoga
-          </button>
+          <button class="chip-btn" onclick="selectSplit('avulso')"><span class="leg-dot" id="dotAvulso"></span>Cardio + Colchonete</button>
+          <button class="chip-btn" onclick="openYogaModal()"><span class="leg-dot" id="dotYoga"></span>Yoga</button>
         </div>
       </div>
 
@@ -816,14 +528,17 @@
           <button class="btn btn-sm" id="btnBikeDone" onclick="toggleBikeDone()">Fiz a bike</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div class="field" style="margin-bottom:0;">
-            <label>Minutos</label>
-            <input type="number" inputmode="numeric" id="bikeMin" placeholder="20" oninput="saveDraft()" />
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label>Distância (km)</label>
-            <input type="number" inputmode="decimal" step="0.1" id="bikeKm" placeholder="opcional" oninput="saveDraft()" />
-          </div>
+          <div class="field" style="margin-bottom:0;"><label>Minutos</label><input type="number" inputmode="numeric" id="bikeMin" placeholder="20" oninput="saveDraft()" /></div>
+          <div class="field" style="margin-bottom:0;"><label>Distância (km)</label><input type="number" inputmode="decimal" step="0.1" id="bikeKm" placeholder="opcional" oninput="saveDraft()" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:6px;"><div class="card-title">Esforço da sessão (RPE / RIR)</div><span class="muted">opcional</span></div>
+        <div class="rpe-row" id="rpeRow">
+          <button class="rpe-btn" data-rpe="easy" onclick="setSessionRPE('easy')">Leve · RIR 3+</button>
+          <button class="rpe-btn" data-rpe="good" onclick="setSessionRPE('good')">Na medida · RIR 2</button>
+          <button class="rpe-btn" data-rpe="hard" onclick="setSessionRPE('hard')">Pesado · RIR 0–1</button>
         </div>
       </div>
 
@@ -836,10 +551,7 @@
         <div class="card-header" style="flex-wrap:wrap;">
           <div class="card-title">Modelos de treino</div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <label class="color-pill" title="Cor desta categoria">
-              <span>Cor</span>
-              <input type="color" id="tplColorPicker" onchange="updateCurrentTplColor(this.value)" />
-            </label>
+            <label class="color-pill" title="Cor desta categoria"><span>Cor</span><input type="color" id="tplColorPicker" onchange="updateCurrentTplColor(this.value)" /></label>
             <select id="templateSelect" onchange="renderTemplates()" style="background:var(--surface-glass-strong); border:1px solid var(--border-subtle); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600;">
               <option value="A">Treino A</option>
               <option value="B">Treino B</option>
@@ -849,9 +561,7 @@
             </select>
           </div>
         </div>
-        <div class="muted" style="margin-bottom:10px;">
-          As alterações valem para os próximos treinos e a cor escolhida aparece no calendário e nos gráficos.
-        </div>
+        <div class="muted" style="margin-bottom:10px;">Alterações valem para os próximos treinos; a cor aparece no calendário e nos gráficos.</div>
         <div id="templateList"></div>
         <div id="addExRow" style="display:grid; grid-template-columns:1fr 64px 58px auto; gap:6px; margin-top:12px;">
           <input type="text" id="newExName" placeholder="Novo exercício" style="background:var(--surface-glass-strong); border:1px solid var(--border-subtle); border-radius:999px; padding:8px 12px; font-size:14px;" />
@@ -865,25 +575,16 @@
     <!-- TAB 3: CALENDÁRIO -->
     <section class="tab-panel" id="tab-calendario">
       <div class="kpi-row">
-        <div class="kpi kpi-clickable" onclick="openGoalModal()">
-          <div class="kpi-label">Semana <span>✎</span></div>
-          <div class="kpi-value" id="kpiWeek">0/3</div>
-          <div class="kpi-sub" id="kpiWeekSub">dom – sáb</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Mês</div>
-          <div class="kpi-value" id="kpiMonth">0</div>
-          <div class="kpi-sub">sessões</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Próximo</div>
-          <div class="kpi-value" id="kpiNext">A</div>
-          <div class="kpi-sub" id="kpiNextSub">rotação</div>
-        </div>
+        <div class="kpi kpi-clickable" onclick="openGoalModal()"><div class="kpi-label">Semana <span>✎</span></div><div class="kpi-value" id="kpiWeek">0/3</div><div class="kpi-sub" id="kpiWeekSub">toque p/ editar</div></div>
+        <div class="kpi"><div class="kpi-label">Mês</div><div class="kpi-value" id="kpiMonth">0</div><div class="kpi-sub">sessões</div></div>
+        <div class="kpi"><div class="kpi-label">Próximo</div><div class="kpi-value" id="kpiNext">A</div><div class="kpi-sub" id="kpiNextSub">rotação</div></div>
       </div>
 
-      <div class="guide-strip" id="restGuideStrip">
-        <span>💤 <strong>Guia rápido de descanso:</strong> deixe ~48h antes de repetir o mesmo músculo. Treinou 3 dias seguidos? Um dia off ou yoga cai super bem.</span>
+      <div class="guide-strip">💤 <strong>Guia de descanso:</strong> ~48h entre treinos do mesmo músculo. Treinou 3 dias seguidos? Um dia off ou yoga ajuda na recuperação.</div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Volume por grupo (padrão wger)</div><span class="muted">mês atual</span></div>
+        <div id="muscleVolumeBox"></div>
       </div>
 
       <div class="card">
@@ -895,9 +596,7 @@
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-legend" id="calLegend"></div>
       </div>
-      <div class="muted" style="padding:0 6px;">
-        Dias passados sem registro ficam marcados automaticamente como descanso. Toque em qualquer dia para ver ou editar, ou toque em uma cor da legenda para personalizá-la.
-      </div>
+      <div class="muted" style="padding:0 6px;">Dias passados sem registro ficam marcados automaticamente como descanso. Toque em qualquer dia para editar.</div>
     </section>
 
     <!-- TAB 4: EVOLUÇÃO -->
@@ -909,197 +608,96 @@
         </div>
         <div id="evoChart" class="chart-wrap"></div>
       </div>
-
-      <div class="card">
-        <div class="card-header"><div class="card-title">Yoga (min)</div></div>
-        <div id="yogaChart" class="chart-wrap"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header"><div class="card-title">Bicicleta (min)</div></div>
-        <div id="bikeChart" class="chart-wrap"></div>
-      </div>
+      <div class="card"><div class="card-header"><div class="card-title">Yoga (min)</div></div><div id="yogaChart" class="chart-wrap"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Bicicleta (min)</div></div><div id="bikeChart" class="chart-wrap"></div></div>
     </section>
   </main>
 
-  <button class="wake-fab" id="wakeFab" onclick="toggleWakeLockInstant()" aria-label="Manter tela ligada" title="Manter tela ligada">
-    <span>💡</span><span class="wake-txt">Tela ligada</span>
-  </button>
+  <button class="wake-fab" id="wakeFab" onclick="toggleWakeLockInstant()" aria-label="Manter tela ligada"><span>💡</span><span class="wake-txt">Tela ligada</span></button>
 
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="treinar" onclick="switchTab('treinar')">
-        <span class="nav-icon">◧</span><span class="nav-lbl">Treinar</span>
-      </button>
-      <button class="nav-item" data-tab="treinos" onclick="switchTab('treinos')">
-        <span class="nav-icon">≡</span><span class="nav-lbl">Treinos</span>
-      </button>
-      <button class="nav-item" data-tab="calendario" onclick="switchTab('calendario')">
-        <span class="nav-icon">▦</span><span class="nav-lbl">Calendário</span>
-      </button>
-      <button class="nav-item" data-tab="evolucao" onclick="switchTab('evolucao')">
-        <span class="nav-icon">↗</span><span class="nav-lbl">Evolução</span>
-      </button>
+      <button class="nav-item active" data-tab="treinar" onclick="switchTab('treinar')"><span class="nav-icon">◧</span><span class="nav-lbl">Treinar</span></button>
+      <button class="nav-item" data-tab="treinos" onclick="switchTab('treinos')"><span class="nav-icon">≡</span><span class="nav-lbl">Treinos</span></button>
+      <button class="nav-item" data-tab="calendario" onclick="switchTab('calendario')"><span class="nav-icon">▦</span><span class="nav-lbl">Calendário</span></button>
+      <button class="nav-item" data-tab="evolucao" onclick="switchTab('evolucao')"><span class="nav-icon">↗</span><span class="nav-lbl">Evolução</span></button>
     </nav>
   </div>
 
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-card" id="modalCard"></div>
-  </div>
-
-  <div class="toast" id="toast">
-    <span id="toastMsg"></span>
-    <button id="toastAction" style="display:none;"></button>
-  </div>
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)"><div class="modal-card" id="modalCard"></div></div>
+  <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastAction" style="display:none;"></button></div>
 
   <script>
+    const APP_VERSION = '4.1.0';
     const STORAGE_KEY = 'gymhub_v4_state';
     const RING_CIRC = 2 * Math.PI * 26;
 
-    const DEFAULT_COLORS = {
-      A: '#f2a29d',
-      B: '#f5b963',
-      C: '#7db4e8',
-      avulso: '#c4a1e8',
-      yoga: '#2dd4bf'
-    };
-
+    const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio + Colchonete', yoga: 'Yoga' };
     const SPLIT_SUBTITLES = { A: 'Pernas e glúteos', B: 'Costas e abdômen', C: 'Pernas leve e infra', avulso: 'Abdômen e bike', yoga: 'Alongamento' };
 
-    // Clean inline vector diagrams for beginner reference (offline-ready!)
+    const MUSCLE_GROUPS = {
+      'agachamento': 'Pernas & Glúteos',
+      'elevacao': 'Pernas & Glúteos',
+      'abdutora': 'Pernas & Glúteos',
+      'adutora': 'Pernas & Glúteos',
+      'leg press': 'Pernas & Glúteos',
+      'puxada': 'Costas (Base Barra Fixa)',
+      'remada': 'Costas (Base Barra Fixa)',
+      'crucifixo': 'Costas (Base Barra Fixa)',
+      'rosca': 'Costas (Base Barra Fixa)',
+      'abdominal': 'Core / Abdômen',
+      'prancha': 'Core / Abdômen'
+    };
+
     function getExerciseSVG(name) {
-      const k = normName(name);
-      const stroke = 'currentColor';
-      if (k.includes('agachamento')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="20" y1="98" x2="200" y2="98" opacity="0.25"/>
-          <circle cx="95" cy="24" r="10"/>
-          <path d="M95 34 L108 62 L132 62 L132 95"/>
-          <path d="M95 42 L120 42"/>
-          <path d="M132 95 L142 95"/>
-          <path d="M62 66 Q58 80 62 92" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-width="2.5"/>
-          <text x="16" y="78" fill="currentColor" stroke="none" font-size="11" font-weight="700" opacity="0.7">90°</text>
-        </svg>`;
-      }
-      if (k.includes('elevacao')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="20" y1="92" x2="200" y2="92" opacity="0.25"/>
-          <circle cx="50" cy="80" r="9"/>
-          <path d="M59 84 L112 52 L146 56 L160 89"/>
-          <path d="M112 42 L112 24" stroke="#2dd4bf" stroke-width="3"/>
-          <path d="M106 30 L112 23 L118 30" stroke="#2dd4bf" stroke-width="3"/>
-        </svg>`;
-      }
-      if (k.includes('abdutora')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="110" cy="22" r="9"/>
-          <path d="M110 31 L110 56"/>
-          <path d="M110 56 L78 68 L62 92"/>
-          <path d="M110 56 L142 68 L158 92"/>
-          <path d="M58 64 L36 64 M42 58 L35 64 L42 70" stroke="#2dd4bf" stroke-width="3"/>
-          <path d="M162 64 L184 64 M178 58 L185 64 L178 70" stroke="#2dd4bf" stroke-width="3"/>
-        </svg>`;
-      }
-      if (k.includes('adutora')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="110" cy="22" r="9"/>
-          <path d="M110 31 L110 56"/>
-          <path d="M110 56 L82 68 L68 92"/>
-          <path d="M110 56 L138 68 L152 92"/>
-          <path d="M44 64 L66 64 M60 58 L67 64 L60 70" stroke="#2dd4bf" stroke-width="3"/>
-          <path d="M176 64 L154 64 M160 58 L153 64 L160 70" stroke="#2dd4bf" stroke-width="3"/>
-        </svg>`;
-      }
-      if (k.includes('puxada')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="110" y1="10" x2="110" y2="28" stroke="#2dd4bf" stroke-width="3"/>
-          <line x1="65" y1="28" x2="155" y2="28" stroke-width="5"/>
-          <path d="M74 28 L88 52 L110 48 L132 52 L146 28"/>
-          <circle cx="110" cy="40" r="8"/>
-          <path d="M110 48 L110 82 L134 82 L134 98"/>
-        </svg>`;
-      }
-      if (k.includes('remada')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="25" y1="95" x2="195" y2="95" opacity="0.25"/>
-          <line x1="185" y1="54" x2="128" y2="54" stroke="#2dd4bf" stroke-width="3"/>
-          <circle cx="96" cy="28" r="9"/>
-          <path d="M96 37 L96 72 L136 72 L156 88"/>
-          <path d="M96 46 L78 58 L124 54"/>
-        </svg>`;
-      }
-      if (k.includes('leg press')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M40 42 L78 78 L116 78" opacity="0.35"/>
-          <line x1="145" y1="18" x2="178" y2="52" stroke-width="6"/>
-          <circle cx="62" cy="38" r="9"/>
-          <path d="M68 46 L94 74 L128 50 L158 34"/>
-        </svg>`;
-      }
-      if (k.includes('prancha')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="20" y1="88" x2="200" y2="88" opacity="0.25"/>
-          <circle cx="52" cy="54" r="8"/>
-          <path d="M60 58 L168 70 L176 85"/>
-          <path d="M72 60 L66 85 L52 85"/>
-          <line x1="88" y1="50" x2="145" y2="56" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="4 4"/>
-        </svg>`;
-      }
-      if (k.includes('abdominal')) {
-        return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="20" y1="90" x2="200" y2="90" opacity="0.25"/>
-          <circle cx="66" cy="54" r="9"/>
-          <path d="M74 62 L96 82 L134 82"/>
-          <path d="M134 82 L152 54 L172 86"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 220 110" fill="none" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="65" y="49" width="90" height="12" rx="6"/>
-        <rect x="48" y="34" width="14" height="42" rx="4" fill="#2dd4bf" stroke="none"/>
-        <rect x="158" y="34" width="14" height="42" rx="4" fill="#2dd4bf" stroke="none"/>
-      </svg>`;
+      const k = normName(name), s = 'currentColor';
+      if (k.includes('agachamento')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="98" x2="200" y2="98" opacity="0.25"/><circle cx="95" cy="24" r="10"/><path d="M95 34 L108 62 L132 62 L132 95"/><path d="M95 42 L120 42"/><path d="M132 95 L142 95"/></svg>`;
+      if (k.includes('elevacao')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="92" x2="200" y2="92" opacity="0.25"/><circle cx="50" cy="80" r="9"/><path d="M59 84 L112 52 L146 56 L160 89"/><path d="M112 42 L112 24 M106 30 L112 23 L118 30" stroke="#2dd4bf" stroke-width="3"/></svg>`;
+      if (k.includes('abdutora')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><circle cx="110" cy="22" r="9"/><path d="M110 31 L110 56 L78 68 L62 92 M110 56 L142 68 L158 92"/><path d="M58 64 L36 64 M162 64 L184 64" stroke="#2dd4bf" stroke-width="3"/></svg>`;
+      if (k.includes('adutora')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><circle cx="110" cy="22" r="9"/><path d="M110 31 L110 56 L82 68 L68 92 M110 56 L138 68 L152 92"/><path d="M44 64 L66 64 M176 64 L154 64" stroke="#2dd4bf" stroke-width="3"/></svg>`;
+      if (k.includes('puxada')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><line x1="110" y1="10" x2="110" y2="28" stroke="#2dd4bf" stroke-width="3"/><line x1="65" y1="28" x2="155" y2="28" stroke-width="5"/><path d="M74 28 L88 52 L110 48 L132 52 L146 28"/><circle cx="110" cy="40" r="8"/><path d="M110 48 L110 82 L134 82 L134 98"/></svg>`;
+      if (k.includes('remada')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><line x1="25" y1="95" x2="195" y2="95" opacity="0.25"/><line x1="185" y1="54" x2="128" y2="54" stroke="#2dd4bf" stroke-width="3"/><circle cx="96" cy="28" r="9"/><path d="M96 37 L96 72 L136 72 L156 88"/></svg>`;
+      if (k.includes('leg press')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><line x1="145" y1="18" x2="178" y2="52" stroke-width="6"/><circle cx="62" cy="38" r="9"/><path d="M68 46 L94 74 L128 50 L158 34"/></svg>`;
+      if (k.includes('prancha')) return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><line x1="20" y1="88" x2="200" y2="88" opacity="0.25"/><circle cx="52" cy="54" r="8"/><path d="M60 58 L168 70 L176 85"/></svg>`;
+      return `<svg viewBox="0 0 220 110" fill="none" stroke="${s}" stroke-width="4" stroke-linecap="round"><line x1="20" y1="90" x2="200" y2="90" opacity="0.25"/><circle cx="66" cy="54" r="9"/><path d="M74 62 L96 82 L134 82 L152 54 L172 86"/></svg>`;
     }
 
     function seedData() {
       return {
-        theme: 'light',
-        weeklyGoal: 3,
-        colors: { ...DEFAULT_COLORS },
-        photos: {},
-        activeSplit: 'A',
+        theme: 'light', weeklyGoal: 3, colors: { ...DEFAULT_COLORS }, photos: {}, activeSplit: 'A',
         templates: {
           A: [
             { id: 'ex_agach', name: 'Agachamento Livre', sets: 3, reps: '12', rest: 60, identify: 'Sem máquina — feito livre em pé.', tip: 'Pés na largura dos ombros, desça como se fosse sentar em uma cadeira mantendo a coluna reta.' },
-            { id: 'ex_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete (sem máquina).', tip: 'Deitada de barriga para cima, joelhos dobrados e pés apoiados no chão. Suba o quadril apertando o glúteo por 1 segundo no alto e desça devagar.' },
+            { id: 'ex_elev', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete (sem máquina).', tip: 'Suba o quadril apertando o glúteo por 1 segundo no alto e desça devagar.' },
             { id: 'ex_abdu', name: 'Cadeira Abdutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por FORA das pernas.', tip: 'ABdutora = ABre as pernas. Trabalha o glúteo lateral.' },
-            { id: 'ex_adut', name: 'Cadeira Adutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por DENTRO das pernas.', tip: 'ADutora = ADiciona/fecha as pernas. Trabalha a parte interna da coxa.' }
+            { id: 'ex_adut', name: 'Cadeira Adutora', sets: 3, reps: '15', rest: 45, identify: 'Almofadas por DENTRO das pernas.', tip: 'ADutora = ADiciona/fecha as pernas. Parte interna da coxa.' }
           ],
           B: [
-            { id: 'ex_pux', name: 'Puxada Alta', sets: 3, reps: '12', rest: 60, identify: 'Torre alta com banco e barra longa acima da cabeça.', tip: 'Prenda as coxas na trava e puxe a barra em direção ao peito. Constrói força base para a barra fixa.' },
-            { id: 'ex_rem', name: 'Remada', sets: 3, reps: '12', rest: 60, identify: 'Máquina ou polia baixa.', tip: 'Puxe os cotovelos para trás fechando as escápulas (meio das costas).' },
-            { id: 'ex_supra', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Solte o ar ao subir e evite puxar o pescoço com as mãos.' },
-            { id: 'ex_prancha', name: 'Prancha Isométrica', sets: 3, reps: '20–30s', rest: 45, identify: 'No colchonete.', tip: 'Apoie os antebraços e pontas dos pés, mantendo o corpo reto e o abdômen contraído.' }
+            { id: 'ex_pux', name: 'Puxada Alta', sets: 3, reps: '12', rest: 60, identify: 'Torre alta com banco e barra longa acima da cabeça.', tip: 'Puxe a barra em direção ao peito. Base para a barra fixa.' },
+            { id: 'ex_rem', name: 'Remada', sets: 3, reps: '12', rest: 60, identify: 'Máquina ou polia baixa.', tip: 'Puxe os cotovelos para trás fechando as escápulas.' },
+            { id: 'ex_supra', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Solte o ar ao subir e evite puxar o pescoço.' },
+            { id: 'ex_prancha', name: 'Prancha Isométrica', sets: 3, reps: '25', rest: 45, identify: 'No colchonete.', tip: 'Apoie antebraços e pontas dos pés, corpo reto e abdômen firme.' }
           ],
           C: [
-            { id: 'ex_leg', name: 'Leg Press', sets: 3, reps: '12', rest: 60, identify: 'Banco inclinado onde você empurra a plataforma com os pés.', tip: 'Não estique totalmente os joelhos no final do movimento.' },
-            { id: 'ex_elev_c', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete (ou coice em 4 apoios).', tip: 'No coice em 4 apoios, apoie joelhos e antebraços/mãos e empurre um pé de cada vez em direção ao teto, sem dobrar a lombar.' },
-            { id: 'ex_infra', name: 'Abdominal Infra', sets: 3, reps: '12', rest: 45, identify: 'No colchonete.', tip: 'Deitada de barriga para cima, eleve as pernas mantendo a lombar apoiada no colchonete (pode dobrar um pouco os joelhos).' }
+            { id: 'ex_leg', name: 'Leg Press', sets: 3, reps: '12', rest: 60, identify: 'Banco inclinado com plataforma.', tip: 'Não estique totalmente os joelhos no final.' },
+            { id: 'ex_elev_c', name: 'Elevação Pélvica', sets: 3, reps: '15', rest: 45, identify: 'No colchonete (ou coice em 4 apoios).', tip: 'No coice, empurre um pé de cada vez em direção ao teto sem dobrar a lombar.' },
+            { id: 'ex_infra', name: 'Abdominal Infra', sets: 3, reps: '12', rest: 45, identify: 'No colchonete.', tip: 'Eleve as pernas mantendo a lombar apoiada no colchonete.' }
           ],
           avulso: [
-            { id: 'ex_av_ab', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Ritmo controlado, soltando o ar na subida.' },
-            { id: 'ex_av_pr', name: 'Prancha Isométrica', sets: 3, reps: '20–30s', rest: 45, identify: 'No colchonete.', tip: 'Respire devagar mantendo o abdômen firme.' }
+            { id: 'ex_av_ab', name: 'Abdominal Supra', sets: 3, reps: '15', rest: 45, identify: 'No colchonete.', tip: 'Ritmo controlado.' },
+            { id: 'ex_av_pr', name: 'Prancha Isométrica', sets: 3, reps: '25', rest: 45, identify: 'No colchonete.', tip: 'Respire devagar.' }
           ]
         },
         history: [
-          { date: '2026-11-30', type: 'avulso', durationMin: 60, bikeMin: 30, bikeKm: null, exercises: [{ name: 'Puxada Alta', load: null }, { name: 'Remada', load: null }, { name: 'Crucifixo Invertido', load: null }, { name: 'Rosca Alternada', load: null }] },
-          { date: '2026-12-02', type: 'avulso', durationMin: 40, bikeMin: 20, bikeKm: null, exercises: [{ name: 'Abdominal Supra', load: null }, { name: 'Prancha Isométrica', load: null }, { name: 'Cadeira Adutora', load: null }] },
-          { date: '2026-12-18', type: 'A', durationMin: 55, bikeMin: 20, bikeKm: null, exercises: [{ name: 'Agachamento Livre', load: null }, { name: 'Elevação Pélvica', load: null }, { name: 'Cadeira Abdutora', load: null }, { name: 'Cadeira Adutora', load: null }] },
-          { date: '2026-12-20', type: 'B', durationMin: 50, bikeMin: 20, bikeKm: null, exercises: [{ name: 'Puxada Alta', load: 15 }, { name: 'Remada', load: 15 }, { name: 'Abdominal Supra', load: null }] },
-          { date: '2026-12-21', type: 'C', durationMin: 60, bikeMin: 30, bikeKm: null, exercises: [{ name: 'Leg Press', load: 40 }, { name: 'Elevação Pélvica', load: null }, { name: 'Abdominal Infra', load: null }] },
-          { date: '2026-12-22', type: 'A', durationMin: 55, bikeMin: 20, bikeKm: null, exercises: [{ name: 'Agachamento Livre', load: null }, { name: 'Elevação Pélvica', load: 5 }, { name: 'Cadeira Abdutora', load: null }, { name: 'Cadeira Adutora', load: null }] }
+          { date: '2026-11-30', type: 'avulso', durationMin: 60, bikeMin: 30, bikeKm: null, rpe: 'good', exercises: [{ name: 'Puxada Alta', load: null }, { name: 'Remada', load: null }] },
+          { date: '2026-12-02', type: 'avulso', durationMin: 40, bikeMin: 20, bikeKm: null, rpe: 'easy', exercises: [{ name: 'Abdominal Supra', load: null }, { name: 'Prancha Isométrica', load: null }] },
+          { date: '2026-12-18', type: 'A', durationMin: 55, bikeMin: 20, bikeKm: null, rpe: 'good', exercises: [{ name: 'Agachamento Livre', load: null }, { name: 'Elevação Pélvica', load: null }] },
+          { date: '2026-12-20', type: 'B', durationMin: 50, bikeMin: 20, bikeKm: null, rpe: 'good', exercises: [{ name: 'Puxada Alta', load: 15 }, { name: 'Remada', load: 15 }] },
+          { date: '2026-12-21', type: 'C', durationMin: 60, bikeMin: 30, bikeKm: null, rpe: 'hard', exercises: [{ name: 'Leg Press', load: 40 }, { name: 'Abdominal Infra', load: null }] },
+          { date: '2026-12-22', type: 'A', durationMin: 55, bikeMin: 20, bikeKm: null, rpe: 'good', exercises: [{ name: 'Elevação Pélvica', load: 5 }] }
         ],
-        draft: { loads: {}, setsDone: {}, bikeDone: false, bikeMin: '', bikeKm: '' },
+        draft: { loads: {}, setsDone: {}, setReps: {}, bikeDone: false, bikeMin: '', bikeKm: '', rpe: 'good' },
         workoutTimer: { running: false, startAt: null, elapsedMs: 0 },
         restTimer: { endAt: null, duration: 60, done: false }
       };
@@ -1107,8 +705,7 @@
 
     let state = loadState();
     let calDate = new Date(); calDate.setDate(1);
-    let wakeLock = null;
-    let toastTimeout = null;
+    let wakeLock = null, toastTimeout = null;
 
     function loadState() {
       try {
@@ -1117,7 +714,8 @@
         const p = JSON.parse(raw);
         if (!p.colors) p.colors = { ...DEFAULT_COLORS };
         if (!p.photos) p.photos = {};
-        if (!p.draft) p.draft = { loads: {}, setsDone: {}, bikeDone: false, bikeMin: '', bikeKm: '' };
+        if (!p.draft) p.draft = { loads: {}, setsDone: {}, setReps: {}, bikeDone: false, bikeMin: '', bikeKm: '', rpe: 'good' };
+        if (!p.draft.setReps) p.draft.setReps = {};
         if (!p.workoutTimer) p.workoutTimer = { running: false, startAt: null, elapsedMs: 0 };
         if (!p.restTimer) p.restTimer = { endAt: null, duration: 60, done: false };
         if (!p.theme) p.theme = 'light';
@@ -1130,6 +728,7 @@
     function toISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
     function todayISO() { return toISO(new Date()); }
     function normName(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split('/')[0].trim(); }
+    function parseTargetReps(reps) { const m = String(reps || '12').match(/\d+/); return m ? Number(m[0]) : 12; }
 
     function applyThemeAndColors() {
       const t = state.theme || 'light';
@@ -1142,11 +741,7 @@
       document.getElementById('dotYoga').style.background = state.colors.yoga;
     }
 
-    function toggleThemeQuick() {
-      state.theme = (state.theme || 'light') === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyThemeAndColors();
-    }
+    function toggleThemeQuick() { state.theme = (state.theme || 'light') === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); }
 
     function showToast(msg, actionLabel, onAction) {
       const t = document.getElementById('toast');
@@ -1154,9 +749,26 @@
       const btn = document.getElementById('toastAction');
       if (actionLabel && onAction) { btn.style.display = 'inline-block'; btn.textContent = actionLabel; btn.onclick = () => { onAction(); t.classList.remove('show'); }; }
       else btn.style.display = 'none';
-      t.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => t.classList.remove('show'), actionLabel ? 4000 : 2500);
+      t.classList.add('show'); clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => t.classList.remove('show'), actionLabel ? 4000 : 2400);
+    }
+
+    // Cache busting & remote update check
+    async function checkRemoteUpdate() {
+      try {
+        const res = await fetch(`./index.html?cb=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const txt = await res.text();
+        const match = txt.match(/const APP_VERSION = '([^']+)'/);
+        if (match && match[1] && match[1] !== APP_VERSION) {
+          document.getElementById('updateBanner').classList.add('show');
+        }
+      } catch (e) {}
+    }
+    function applyAppUpdate() {
+      const url = new URL(location.href);
+      url.searchParams.set('v', Date.now());
+      location.replace(url.toString());
     }
 
     function switchTab(tab) {
@@ -1170,8 +782,7 @@
     }
 
     function getNextExercise() {
-      const items = state.templates[state.activeSplit] || [];
-      for (const ex of items) {
+      for (const ex of (state.templates[state.activeSplit] || [])) {
         if ((state.draft.setsDone[ex.id] || []).length < (ex.sets || 3)) return ex;
       }
       return null;
@@ -1225,21 +836,15 @@
       document.getElementById('kpiWeekSub').textContent = weekCount > goal ? `+${weekCount - goal} extra` : 'toque p/ editar';
       const curMonth = todayISO().slice(0, 7);
       document.getElementById('kpiMonth').textContent = state.history.filter(h => h.type !== 'rest' && h.date.startsWith(curMonth)).length;
-      const next = getNextRotation();
+      const next = getNextRotation(), hrs = hoursSinceSplit(next);
       document.getElementById('kpiNext').textContent = next;
-      const hrs = hoursSinceSplit(next);
       document.getElementById('kpiNextSub').textContent = hrs >= 48 ? 'descansado ✓' : `pausa ~${hrs}h`;
     }
 
     function renderSplits() {
       document.getElementById('splitGrid').innerHTML = ['A', 'B', 'C'].map(s => {
         const hrs = hoursSinceSplit(s), active = state.activeSplit === s;
-        return `
-          <button class="split-btn c-${s} ${active ? 'active' : ''}" onclick="selectSplit('${s}')">
-            <div class="split-name">${SPLIT_LABELS[s]}</div>
-            <div class="split-sub">${SPLIT_SUBTITLES[s]}</div>
-            <div class="split-meta">${hrs >= 48 ? 'Pronto' : `Pausa ~${hrs}h`}</div>
-          </button>`;
+        return `<button class="split-btn c-${s} ${active ? 'active' : ''}" onclick="selectSplit('${s}')"><div class="split-name">${SPLIT_LABELS[s]}</div><div class="split-sub">${SPLIT_SUBTITLES[s]}</div><div class="split-meta">${hrs >= 48 ? 'Pronto' : `Pausa ~${hrs}h`}</div></button>`;
       }).join('');
     }
 
@@ -1250,44 +855,74 @@
       saveState(); renderSplits(); renderExercises(); updateProgress(); tickRest();
     }
 
+    function getSetReps(ex, idx) {
+      const key = `${ex.id}_${idx}`;
+      if (state.draft.setReps[key] !== undefined) return Number(state.draft.setReps[key]);
+      return parseTargetReps(ex.reps);
+    }
+
+    function stepSetReps(exId, idx, delta) {
+      const ex = (state.templates[state.activeSplit] || []).find(e => e.id === exId);
+      if (!ex) return;
+      const cur = getSetReps(ex, idx);
+      const next = Math.max(1, cur + delta);
+      state.draft.setReps[`${exId}_${idx}`] = next;
+      saveState(); renderExercises();
+    }
+
+    function toggleSetDone(exId, idx) {
+      if (!state.draft.setsDone[exId]) state.draft.setsDone[exId] = [];
+      const arr = state.draft.setsDone[exId], pos = arr.indexOf(idx);
+      const ex = (state.templates[state.activeSplit] || []).find(e => e.id === exId);
+      if (pos >= 0) arr.splice(pos, 1);
+      else { arr.push(idx); startRest((ex && ex.rest) ? ex.rest : 60); }
+      saveState(); renderExercises(); updateProgress(); tickRest();
+    }
+
     function renderExercises() {
       const items = state.templates[state.activeSplit] || [], nextEx = getNextExercise();
       document.getElementById('exerciseList').innerHTML = items.map(ex => {
-        const last = getLastLoad(ex.name);
-        const effLoad = getEffectiveLoad(ex);
+        const last = getLastLoad(ex.name), effLoad = getEffectiveLoad(ex);
         const displayLoad = effLoad !== null && effLoad !== undefined ? effLoad : '';
-        const doneArr = state.draft.setsDone[ex.id] || [];
-        const numSets = ex.sets || 3;
-        const allDone = doneArr.length >= numSets;
-        const isNext = nextEx && nextEx.id === ex.id;
-        const isTime = String(ex.reps || '').toLowerCase().includes('s');
+        const doneArr = state.draft.setsDone[ex.id] || [], numSets = ex.sets || 3;
+        const allDone = doneArr.length >= numSets, isNext = nextEx && nextEx.id === ex.id;
+        const targetNum = parseTargetReps(ex.reps);
+        const unitLabel = String(ex.reps || '').toLowerCase().includes('s') ? 's' : 'reps';
 
-        let setsHtml = '';
-        for (let i = 0; i < numSets; i++) {
+        const setsHtml = Array.from({ length: numSets }, (_, i) => {
           const isDone = doneArr.includes(i);
-          setsHtml += `<button class="set-btn ${isDone ? 'done' : ''}" onclick="toggleSet('${ex.id}', ${i})">${isDone ? '✓ ' : ''}Série ${i + 1}</button>`;
-        }
+          const actual = getSetReps(ex, i);
+          const over = actual > targetNum;
+          return `
+            <div class="set-row-box ${isDone ? 'done' : ''}">
+              <div class="set-meta">
+                <span>S${i + 1}</span>
+                <span class="set-target">alvo ${ex.reps}</span>
+              </div>
+              <div class="rep-stepper">
+                <button class="rep-step-btn" onclick="stepSetReps('${ex.id}', ${i}, -1)">−</button>
+                <span class="rep-val ${over ? 'over' : ''}">${actual}${unitLabel === 's' ? 's' : ''}</span>
+                <button class="rep-step-btn" onclick="stepSetReps('${ex.id}', ${i}, 1)">+</button>
+              </div>
+              <button class="set-done-btn ${isDone ? 'done' : ''}" onclick="toggleSetDone('${ex.id}', ${i})">${isDone ? '✓ Feita' : 'Marcar'}</button>
+            </div>`;
+        }).join('');
 
         return `
           <div class="ex-card ${allDone ? 'all-done' : (isNext ? 'is-next' : '')}">
             <div class="ex-top">
               <div>
-                <div class="ex-name">${ex.name}${isNext ? ' <span class="badge">Agora</span>' : ''}</div>
+                <div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext ? '<span class="badge">Agora</span>' : ''}</div>
                 <div class="ex-meta-row">Descanso: ${ex.rest || 60}s${last !== null ? ` · Anterior: ${last} kg` : ''}</div>
               </div>
               <button class="btn btn-xs" onclick="openTipPopover('${ex.id}')" aria-label="Como fazer">?</button>
             </div>
-            <div class="reps-hero">
-              <span class="big-num">${numSets} × ${ex.reps}</span>
-              <span>${isTime ? 'segundos cada' : 'repetições'}</span>
-            </div>
-            <div class="sets-row ${numSets > 3 ? 'many' : ''}">${setsHtml}</div>
+            <div class="sets-stack">${setsHtml}</div>
             <div class="load-bar">
               <span class="load-label">Carga:</span>
-              <button class="btn btn-xs" onclick="adjustLoad('${ex.id}', '${ex.name}', -2.5)">-2,5</button>
+              <button class="btn btn-xs" onclick="adjustLoad('${ex.id}', '${ex.name}', -10)">-10</button>
               <input class="load-input" id="load-${ex.id}" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${displayLoad}" onchange="setLoad('${ex.id}', '${ex.name}', this.value)" />
-              <button class="btn btn-xs" onclick="adjustLoad('${ex.id}', '${ex.name}', 2.5)">+2,5</button>
-              <button class="btn btn-xs" onclick="adjustLoad('${ex.id}', '${ex.name}', 5)">+5</button>
+              <button class="btn btn-xs" onclick="adjustLoad('${ex.id}', '${ex.name}', 10)">+10</button>
             </div>
           </div>`;
       }).join('');
@@ -1297,85 +932,50 @@
       const bikeBtn = document.getElementById('btnBikeDone');
       bikeBtn.textContent = state.draft.bikeDone ? '✓ Bike feita' : 'Fiz a bike';
       bikeBtn.className = `btn btn-sm ${state.draft.bikeDone ? 'btn-primary' : ''}`;
+      renderRPE();
+    }
+
+    function setSessionRPE(val) { state.draft.rpe = val; saveState(); renderRPE(); }
+    function renderRPE() {
+      document.querySelectorAll('#rpeRow .rpe-btn').forEach(b => b.classList.toggle('active', b.dataset.rpe === (state.draft.rpe || 'good')));
     }
 
     function openTipPopover(exId) {
       const ex = Object.values(state.templates).flat().find(e => e.id === exId);
       if (!ex) return;
-      const photoKey = normName(ex.name);
-      const customPhoto = state.photos && state.photos[photoKey];
-      const visualHtml = customPhoto
-        ? `<img src="${customPhoto}" alt="${ex.name}" />`
-        : getExerciseSVG(ex.name);
-
+      const photoKey = normName(ex.name), customPhoto = state.photos && state.photos[photoKey];
       openModal(`
         <div class="modal-title"><span>${ex.name}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
         <div class="ex-visual-box">
-          ${visualHtml}
+          ${customPhoto ? `<img src="${customPhoto}" alt="${ex.name}" />` : getExerciseSVG(ex.name)}
           <div style="display:flex; gap:8px; margin-top:8px;">
-            <label class="btn btn-xs" style="cursor:pointer;">
-              📷 ${customPhoto ? 'Trocar foto' : 'Adicionar foto'}
-              <input type="file" accept="image/*" style="display:none;" onchange="saveExercisePhoto('${photoKey}', '${ex.id}', event)" />
-            </label>
-            ${customPhoto ? `<button class="btn btn-xs btn-danger" onclick="removeExercisePhoto('${photoKey}', '${ex.id}')">Remover</button>` : ''}
+            <label class="btn btn-xs" style="cursor:pointer;">📷 ${customPhoto ? 'Trocar foto' : 'Adicionar foto'}<input type="file" accept="image/*" style="display:none;" onchange="saveExercisePhoto('${photoKey}','${ex.id}',event)" /></label>
+            ${customPhoto ? `<button class="btn btn-xs btn-danger" onclick="removeExercisePhoto('${photoKey}','${ex.id}')">Remover</button>` : ''}
           </div>
         </div>
         ${ex.identify ? `<div class="tip-section"><strong>Como identificar</strong>${ex.identify}</div>` : ''}
         <div class="tip-section"><strong>Como fazer</strong>${ex.tip || 'Sem observação cadastrada.'}</div>
-        <div style="display:flex; gap:8px; margin-top:6px;">
-          <span class="badge">${ex.sets || 3} × ${ex.reps}</span>
-          <span class="badge">Descanso: ${ex.rest || 60}s</span>
-        </div>
       `, false);
     }
 
     function saveExercisePhoto(photoKey, exId, ev) {
-      const file = ev.target.files[0];
-      if (!file) return;
+      const file = ev.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 600;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          const canvas = document.createElement('canvas'), scale = Math.min(1, 600 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           state.photos[photoKey] = canvas.toDataURL('image/jpeg', 0.72);
-          try {
-            saveState();
-            openTipPopover(exId);
-            showToast('Foto salva no aparelho');
-          } catch (err) {
-            delete state.photos[photoKey];
-            showToast('Espaço local cheio — tente foto menor');
-          }
+          try { saveState(); openTipPopover(exId); showToast('Foto salva no aparelho'); }
+          catch (err) { delete state.photos[photoKey]; showToast('Espaço local cheio'); }
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
-
-    function removeExercisePhoto(photoKey, exId) {
-      delete state.photos[photoKey];
-      saveState();
-      openTipPopover(exId);
-    }
-
-    function toggleSet(exId, idx) {
-      if (!state.draft.setsDone[exId]) state.draft.setsDone[exId] = [];
-      const arr = state.draft.setsDone[exId], pos = arr.indexOf(idx);
-      const ex = (state.templates[state.activeSplit] || []).find(e => e.id === exId);
-      if (pos >= 0) {
-        arr.splice(pos, 1);
-      } else {
-        arr.push(idx);
-        const restSec = (ex && ex.rest) ? ex.rest : 60;
-        startRest(restSec);
-      }
-      saveState(); renderExercises(); updateProgress(); tickRest();
-    }
+    function removeExercisePhoto(photoKey, exId) { delete state.photos[photoKey]; saveState(); openTipPopover(exId); }
 
     function flashLoad(exId, exName, val) {
       const inp = document.getElementById(`load-${exId}`);
@@ -1383,93 +983,50 @@
       if (navigator.vibrate) navigator.vibrate(25);
       showToast(`${exName}: ${val} kg salvo`);
     }
-
     function setLoad(exId, exName, val) {
       if (val === '' || val === null) { delete state.draft.loads[exId]; saveState(); return; }
       const num = parseFloat(String(val).replace(',', '.'));
       if (isNaN(num)) return;
       state.draft.loads[exId] = num; saveState(); flashLoad(exId, exName, num);
     }
-
     function adjustLoad(exId, exName, delta) {
       const ex = (state.templates[state.activeSplit] || []).find(e => e.id === exId);
       const base = ex ? (getEffectiveLoad(ex) || 0) : (parseFloat(state.draft.loads[exId]) || 0);
       setLoad(exId, exName, Math.max(0, Math.round((base + delta) * 10) / 10));
     }
 
-    function toggleBikeDone() {
-      state.draft.bikeDone = !state.draft.bikeDone; saveState(); renderExercises(); updateProgress();
-      if (state.draft.bikeDone) showToast('Bicicleta concluída');
-    }
-
-    function saveDraft() {
-      state.draft.bikeMin = document.getElementById('bikeMin').value;
-      state.draft.bikeKm = document.getElementById('bikeKm').value;
-      saveState();
-    }
-
+    function toggleBikeDone() { state.draft.bikeDone = !state.draft.bikeDone; saveState(); renderExercises(); updateProgress(); if (state.draft.bikeDone) showToast('Bicicleta concluída'); }
+    function saveDraft() { state.draft.bikeMin = document.getElementById('bikeMin').value; state.draft.bikeKm = document.getElementById('bikeKm').value; saveState(); }
     function updateProgress() {
-      const items = state.templates[state.activeSplit] || [];
-      const total = items.reduce((a, e) => a + (e.sets || 3), 0) + 1;
+      const items = state.templates[state.activeSplit] || [], total = items.reduce((a, e) => a + (e.sets || 3), 0) + 1;
       const done = items.reduce((a, e) => a + (state.draft.setsDone[e.id] || []).length, 0) + (state.draft.bikeDone ? 1 : 0);
       document.getElementById('progressText').textContent = `${done}/${total}`;
       document.getElementById('progressFill').style.width = `${total ? Math.min(100, Math.round((done / total) * 100)) : 0}%`;
     }
 
-    function fmtHMS(ms) {
-      const s = Math.max(0, Math.floor(ms / 1000));
-      return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    }
-
+    function fmtHMS(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
     function updateWorkoutTimerUI() {
-      const wt = state.workoutTimer;
-      const ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
+      const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
       document.getElementById('workoutTimer').textContent = fmtHMS(ms);
       document.getElementById('btnWorkoutToggle').textContent = wt.running ? 'Pausar' : (ms > 0 ? 'Retomar' : 'Iniciar');
       document.getElementById('liveDot').classList.toggle('running', wt.running);
     }
-
-    function toggleWorkoutTimer() {
-      const wt = state.workoutTimer;
-      if (wt.running) { wt.elapsedMs += Date.now() - wt.startAt; wt.running = false; wt.startAt = null; }
-      else { wt.running = true; wt.startAt = Date.now(); }
-      saveState(); updateWorkoutTimerUI();
-    }
-
+    function toggleWorkoutTimer() { const wt = state.workoutTimer; if (wt.running) { wt.elapsedMs += Date.now() - wt.startAt; wt.running = false; wt.startAt = null; } else { wt.running = true; wt.startAt = Date.now(); } saveState(); updateWorkoutTimerUI(); }
     function resetWorkoutTimer() { state.workoutTimer = { running: false, startAt: null, elapsedMs: 0 }; saveState(); updateWorkoutTimerUI(); }
 
-    function playCurrentRest() {
-      const next = getNextExercise();
-      startRest((next && next.rest) ? next.rest : (state.restTimer.duration || 60));
-    }
-
+    function playCurrentRest() { const next = getNextExercise(); startRest((next && next.rest) ? next.rest : (state.restTimer.duration || 60)); }
     function startRest(sec) { state.restTimer = { endAt: Date.now() + sec * 1000, duration: sec, done: false }; saveState(); tickRest(); }
-    function addRest(sec) {
-      const rt = state.restTimer, base = rt.endAt && rt.endAt > Date.now() ? rt.endAt : Date.now();
-      rt.endAt = base + sec * 1000; rt.duration = Math.max(rt.duration || sec, Math.ceil((rt.endAt - Date.now()) / 1000)); rt.done = false;
-      saveState(); tickRest();
-    }
+    function addRest(sec) { const rt = state.restTimer, base = rt.endAt && rt.endAt > Date.now() ? rt.endAt : Date.now(); rt.endAt = base + sec * 1000; rt.duration = Math.max(rt.duration || sec, Math.ceil((rt.endAt - Date.now()) / 1000)); rt.done = false; saveState(); tickRest(); }
     function stopRest() { state.restTimer.endAt = null; state.restTimer.done = false; saveState(); tickRest(); }
-
     function playBeep() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.18].forEach((off, i) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.value = i ? 880 : 660;
-          g.gain.setValueAtTime(0.16, ctx.currentTime + off); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.16);
-          o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.17);
-        });
-      } catch (e) {}
+      try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.18].forEach((off, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = i ? 880 : 660; g.gain.setValueAtTime(0.16, ctx.currentTime + off); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.16); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.17); }); } catch (e) {}
       if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
     }
 
     function tickRest() {
-      const rt = state.restTimer, card = document.getElementById('restCard'), circle = document.getElementById('restCircle');
-      const next = getNextExercise();
+      const rt = state.restTimer, card = document.getElementById('restCard'), circle = document.getElementById('restCircle'), next = getNextExercise();
       document.getElementById('restNextEx').textContent = next ? `Próximo: ${next.name} (${next.rest || 60}s)` : 'Próximo: Bicicleta (Cardio)';
       card.classList.remove('active', 'urgent', 'done');
-
       if (!rt.endAt) {
         const def = next ? (next.rest || 60) : (rt.duration || 60), shown = rt.done ? 0 : def;
         document.getElementById('restDisplay').textContent = `${String(Math.floor(shown / 60)).padStart(2, '0')}:${String(shown % 60).padStart(2, '0')}`;
@@ -1477,11 +1034,9 @@
         circle.setAttribute('stroke-dashoffset', rt.done ? String(RING_CIRC) : '0');
         document.getElementById('restContext').textContent = rt.done ? 'Descanso concluído' : 'Descanso';
         if (rt.done) card.classList.add('done');
-        document.getElementById('btnRestPlay').style.display = 'inline-flex';
-        document.getElementById('btnRestSkip').style.display = 'none';
+        document.getElementById('btnRestPlay').style.display = 'inline-flex'; document.getElementById('btnRestSkip').style.display = 'none';
         return;
       }
-
       const rem = Math.ceil((rt.endAt - Date.now()) / 1000);
       if (rem <= 0) { rt.endAt = null; rt.done = true; saveState(); playBeep(); showToast('Descanso finalizado'); tickRest(); return; }
       circle.setAttribute('stroke-dashoffset', String(RING_CIRC * (1 - (rt.duration > 0 ? rem / rt.duration : 0))));
@@ -1489,39 +1044,21 @@
       document.getElementById('restDisplay').textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
       card.classList.add(rem <= 10 ? 'urgent' : 'active');
       document.getElementById('restContext').textContent = rem <= 10 ? 'Prepare-se' : 'Descansando';
-      document.getElementById('btnRestPlay').style.display = 'none';
-      document.getElementById('btnRestSkip').style.display = 'inline-flex';
+      document.getElementById('btnRestPlay').style.display = 'none'; document.getElementById('btnRestSkip').style.display = 'inline-flex';
     }
 
-    // Single-tap Wake Lock toggle (no confirmation modal!)
     async function toggleWakeLockInstant() {
       const fab = document.getElementById('wakeFab');
-      if (wakeLock) {
-        try { await wakeLock.release(); } catch (e) {}
-        wakeLock = null;
-        fab.classList.remove('on');
-        showToast('Tela normal');
-        return;
-      }
-      if (!('wakeLock' in navigator)) {
-        showToast('Tela ligada indisponível neste navegador');
-        return;
-      }
-      try {
-        wakeLock = await navigator.wakeLock.request('screen');
-        fab.classList.add('on');
-        showToast('Tela mantida ligada (neste app)');
-        wakeLock.addEventListener('release', () => { wakeLock = null; fab.classList.remove('on'); });
-      } catch (e) {
-        showToast('Não foi possível manter a tela ligada');
-      }
+      if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; fab.classList.remove('on'); showToast('Tela normal'); return; }
+      if (!('wakeLock' in navigator)) { showToast('Tela ligada indisponível neste navegador'); return; }
+      try { wakeLock = await navigator.wakeLock.request('screen'); fab.classList.add('on'); showToast('Tela mantida ligada'); wakeLock.addEventListener('release', () => { wakeLock = null; fab.classList.remove('on'); }); }
+      catch (e) { showToast('Não foi possível manter a tela ligada'); }
     }
 
-    // Compact Menu (only Backup + quick summary!)
     function openSettings() {
       openModal(`
         <div class="modal-title"><span>Dados e Backup</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div class="secondary" style="margin-bottom:14px;">Seus treinos e fotos ficam salvos apenas neste aparelho. Faça backup antes de trocar o ícone na Tela de Início.</div>
+        <div class="secondary" style="margin-bottom:14px;">Versão ${APP_VERSION} · Seus dados ficam salvos localmente neste aparelho.</div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-primary" style="flex:1;" onclick="exportBackup()">Exportar JSON</button>
           <button class="btn" style="flex:1;" onclick="document.getElementById('importFile').click()">Importar JSON</button>
@@ -1533,59 +1070,29 @@
     function openGoalModal() {
       openModal(`
         <div class="modal-title"><span>Meta semanal</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div class="secondary" style="margin-bottom:12px;">Quantos dias por semana (domingo a sábado) você quer treinar?</div>
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;">
           ${[2,3,4,5].map(n => `<button class="btn ${Number(state.weeklyGoal)===n ? 'btn-primary' : ''}" onclick="setWeeklyGoal(${n})">${n}×/sem</button>`).join('')}
         </div>
-        <div class="tip-section"><strong>Dica para iniciantes</strong>Para quem está começando, 3 dias por semana com pelo menos 1 dia de descanso entre treinos de perna já traz ótimo resultado e evita fadiga.</div>
+        <div class="tip-section"><strong>Dica para iniciantes</strong>3 dias por semana com pausa de ~48h entre treinos do mesmo músculo já constroem base sem fadiga.</div>
       `, false);
     }
-
-    function setWeeklyGoal(n) {
-      state.weeklyGoal = n;
-      saveState();
-      renderKPIs();
-      closeModal();
-      showToast(`Meta semanal: ${n}× por semana`);
-    }
+    function setWeeklyGoal(n) { state.weeklyGoal = n; saveState(); renderKPIs(); closeModal(); showToast(`Meta: ${n}×/semana`); }
 
     function openColorPickerModal(key) {
-      openModal(`
-        <div class="modal-title"><span>Cor: ${SPLIT_LABELS[key]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0;">
-          <span class="secondary">Escolha uma cor</span>
-          <input type="color" value="${state.colors[key]}" style="width:56px; height:40px; border:none; background:transparent;" onchange="updateColor('${key}', this.value)" />
-        </div>
-      `, false);
+      openModal(`<div class="modal-title"><span>Cor: ${SPLIT_LABELS[key]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0;"><span class="secondary">Escolha uma cor</span><input type="color" value="${state.colors[key]}" style="width:56px; height:40px; border:none; background:transparent;" onchange="updateColor('${key}',this.value)" /></div>`, false);
     }
+    function updateColor(k, val) { state.colors[k] = val; saveState(); applyThemeAndColors(); renderSplits(); renderCalendar(); if (document.getElementById('tab-treinos').classList.contains('active')) renderTemplates(); }
 
-    function updateColor(k, val) {
-      state.colors[k] = val;
-      saveState();
-      applyThemeAndColors();
-      renderSplits();
-      renderCalendar();
-      if (document.getElementById('tab-treinos').classList.contains('active')) renderTemplates();
-    }
-
-    function exportBackup() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = `gymhub-backup-${todayISO()}.json`; a.click();
-    }
+    function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `gymhub-backup-${todayISO()}.json`; a.click(); }
     function importBackup(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try { state = JSON.parse(r.result); saveState(); applyThemeAndColors(); renderSplits(); renderExercises(); renderCalendar(); renderKPIs(); closeModal(); showToast('Backup restaurado'); }
-        catch (err) { showToast('Arquivo inválido'); }
-      };
+      const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { try { state = loadStateFromRaw(r.result); saveState(); applyThemeAndColors(); renderSplits(); renderExercises(); renderCalendar(); renderKPIs(); closeModal(); showToast('Backup restaurado'); } catch (err) { showToast('Arquivo inválido'); } };
       r.readAsText(f);
     }
+    function loadStateFromRaw(raw) { const p = JSON.parse(raw); if (!p.colors) p.colors = { ...DEFAULT_COLORS }; if (!p.draft.setReps) p.draft.setReps = {}; return p; }
 
     function openFinishModal() {
-      const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0);
-      const mins = Math.max(1, Math.round(ms / 60000) || 45);
+      const wt = state.workoutTimer, ms = wt.elapsedMs + (wt.running && wt.startAt ? Date.now() - wt.startAt : 0), mins = Math.max(1, Math.round(ms / 60000) || 45);
       openModal(`
         <div class="modal-title"><span>Salvar ${SPLIT_LABELS[state.activeSplit]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
         <div class="field"><label>Data</label><input type="date" id="finDate" value="${todayISO()}" /></div>
@@ -1598,30 +1105,17 @@
     }
 
     function confirmSaveWorkout() {
-      const date = document.getElementById('finDate').value || todayISO();
-      const dur = Number(document.getElementById('finDur').value) || 0;
-      const bike = Number(document.getElementById('finBike').value) || 0;
-      const km = parseFloat(state.draft.bikeKm) || null;
-      const items = state.templates[state.activeSplit] || [];
+      const date = document.getElementById('finDate').value || todayISO(), dur = Number(document.getElementById('finDur').value) || 0, bike = Number(document.getElementById('finBike').value) || 0;
+      const km = parseFloat(state.draft.bikeKm) || null, items = state.templates[state.activeSplit] || [];
       state.history = state.history.filter(h => !(h.date === date && h.type === 'rest'));
-      state.history.push({
-        date, type: state.activeSplit, durationMin: dur, bikeMin: bike, bikeKm: km,
-        exercises: items.map(e => ({ name: e.name, load: getEffectiveLoad(e) }))
-      });
-      state.draft = { loads: {}, setsDone: {}, bikeDone: false, bikeMin: '', bikeKm: '' };
-      state.workoutTimer = { running: false, startAt: null, elapsedMs: 0 };
-      state.restTimer.endAt = null; state.restTimer.done = false;
-      saveState(); closeModal(); renderSplits(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
-      showToast('Treino salvo');
+      state.history.push({ date, type: state.activeSplit, durationMin: dur, bikeMin: bike, bikeKm: km, rpe: state.draft.rpe || 'good', exercises: items.map(e => ({ name: e.name, load: getEffectiveLoad(e) })) });
+      state.draft = { loads: {}, setsDone: {}, setReps: {}, bikeDone: false, bikeMin: '', bikeKm: '', rpe: 'good' };
+      state.workoutTimer = { running: false, startAt: null, elapsedMs: 0 }; state.restTimer.endAt = null; state.restTimer.done = false;
+      saveState(); closeModal(); renderSplits(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs(); showToast('Treino salvo');
     }
 
     function openYogaModal(dateOverride) {
-      openModal(`
-        <div class="modal-title"><span>Registrar Yoga</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        <div class="field"><label>Data</label><input type="date" id="yogaDate" value="${dateOverride || todayISO()}" /></div>
-        <div class="field"><label>Duração (minutos)</label><input type="number" inputmode="numeric" id="yogaMin" value="30" /></div>
-        <button class="btn btn-primary btn-full" onclick="saveYoga()">Salvar Yoga</button>
-      `, false);
+      openModal(`<div class="modal-title"><span>Registrar Yoga</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="field"><label>Data</label><input type="date" id="yogaDate" value="${dateOverride || todayISO()}" /></div><div class="field"><label>Duração (minutos)</label><input type="number" inputmode="numeric" id="yogaMin" value="30" /></div><button class="btn btn-primary btn-full" onclick="saveYoga()">Salvar Yoga</button>`, false);
     }
     function saveYoga() {
       const date = document.getElementById('yogaDate').value || todayISO(), min = Number(document.getElementById('yogaMin').value) || 20;
@@ -1631,110 +1125,66 @@
     }
 
     function renderTemplates() {
-      const key = document.getElementById('templateSelect').value;
-      document.getElementById('tplColorPicker').value = state.colors[key] || DEFAULT_COLORS.A;
-      const isYoga = key === 'yoga';
-      document.getElementById('addExRow').style.display = isYoga ? 'none' : 'grid';
-      if (isYoga) {
-        document.getElementById('templateList').innerHTML = `<div class="secondary" style="padding:12px 0;">Yoga é registrada por tempo (minutos). Escolha acima a cor dela para o calendário e gráfico.</div>`;
-        return;
-      }
-      const list = state.templates[key] || [];
-      document.getElementById('templateList').innerHTML = list.map((ex, i) => `
-        <div class="entry-item">
-          <div><div style="font-weight:700;">${ex.name}</div><div class="muted">${ex.sets} × ${ex.reps} · descanso ${ex.rest || 60}s</div></div>
-          <div style="display:flex; gap:4px;">
-            <button class="btn btn-xs" onclick="moveEx('${key}', ${i}, -1)">↑</button>
-            <button class="btn btn-xs" onclick="moveEx('${key}', ${i}, 1)">↓</button>
-            <button class="btn btn-danger btn-xs" onclick="deleteEx('${key}', ${i})">✕</button>
-          </div>
+      const key = document.getElementById('templateSelect').value; document.getElementById('tplColorPicker').value = state.colors[key] || DEFAULT_COLORS.A;
+      const isYoga = key === 'yoga'; document.getElementById('addExRow').style.display = isYoga ? 'none' : 'grid';
+      if (isYoga) { document.getElementById('templateList').innerHTML = `<div class="secondary" style="padding:12px 0;">Yoga é registrada por tempo (minutos). Escolha acima a cor dela.</div>`; return; }
+      document.getElementById('templateList').innerHTML = (state.templates[key] || []).map((ex, i) => `<div class="entry-item"><div><div style="font-weight:700;">${ex.name}</div><div class="muted">${ex.sets} × ${ex.reps} · descanso ${ex.rest || 60}s</div></div><div style="display:flex; gap:4px;"><button class="btn btn-xs" onclick="moveEx('${key}',${i},-1)">↑</button><button class="btn btn-xs" onclick="moveEx('${key}',${i},1)">↓</button><button class="btn btn-danger btn-xs" onclick="deleteEx('${key}',${i})">✕</button></div></div>`).join('');
+    }
+    function updateCurrentTplColor(val) { updateColor(document.getElementById('templateSelect').value, val); }
+    function addTemplateExercise() { const key = document.getElementById('templateSelect').value, name = document.getElementById('newExName').value.trim(); if (!name || key === 'yoga') return; const [s, r] = (document.getElementById('newExTarget').value.trim() || '3x12').toLowerCase().split('x'); state.templates[key].push({ id: 'ex_' + Date.now(), name, sets: Number(s) || 3, reps: r || '12', rest: Number(document.getElementById('newExRest').value) || 60, tip: '' }); document.getElementById('newExName').value = ''; saveState(); renderTemplates(); if (state.activeSplit === key) renderExercises(); }
+    function moveEx(key, idx, dir) { const arr = state.templates[key], t = idx + dir; if (t < 0 || t >= arr.length) return; [arr[idx], arr[t]] = [arr[t], arr[idx]]; saveState(); renderTemplates(); if (state.activeSplit === key) renderExercises(); }
+    function deleteEx(key, idx) { const rem = state.templates[key].splice(idx, 1)[0]; saveState(); renderTemplates(); if (state.activeSplit === key) renderExercises(); showToast(`${rem.name} removido`, 'Desfazer', () => { state.templates[key].splice(idx, 0, rem); saveState(); renderTemplates(); renderExercises(); }); }
+
+    function renderMuscleVolume() {
+      const curMonth = todayISO().slice(0, 7);
+      const totals = { 'Pernas & Glúteos': 0, 'Costas (Base Barra Fixa)': 0, 'Core / Abdômen': 0 };
+      state.history.filter(h => h.type !== 'rest' && h.date.startsWith(curMonth)).forEach(h => {
+        (h.exercises || []).forEach(e => {
+          const k = normName(e.name);
+          for (const [pat, grp] of Object.entries(MUSCLE_GROUPS)) {
+            if (k.includes(pat)) { totals[grp] += 3; break; }
+          }
+        });
+      });
+      const max = Math.max(...Object.values(totals), 1);
+      document.getElementById('muscleVolumeBox').innerHTML = Object.entries(totals).map(([grp, sets]) => `
+        <div class="vol-row">
+          <div class="vol-head"><span>${grp}</span><span>${sets} séries</span></div>
+          <div class="vol-track"><div class="vol-fill" style="width:${Math.round((sets / max) * 100)}%;"></div></div>
         </div>`).join('');
-    }
-    function updateCurrentTplColor(val) {
-      updateColor(document.getElementById('templateSelect').value, val);
-    }
-    function addTemplateExercise() {
-      const key = document.getElementById('templateSelect').value, name = document.getElementById('newExName').value.trim();
-      if (!name || key === 'yoga') return;
-      const [setsPart, repsPart] = (document.getElementById('newExTarget').value.trim() || '3x12').toLowerCase().split('x');
-      state.templates[key].push({ id: 'ex_' + Date.now(), name, sets: Number(setsPart) || 3, reps: repsPart || '12', rest: Number(document.getElementById('newExRest').value) || 60, tip: '' });
-      document.getElementById('newExName').value = ''; saveState(); renderTemplates();
-      if (state.activeSplit === key) renderExercises();
-    }
-    function moveEx(key, idx, dir) {
-      const arr = state.templates[key], t = idx + dir; if (t < 0 || t >= arr.length) return;
-      [arr[idx], arr[t]] = [arr[t], arr[idx]]; saveState(); renderTemplates();
-      if (state.activeSplit === key) renderExercises();
-    }
-    function deleteEx(key, idx) {
-      const rem = state.templates[key].splice(idx, 1)[0]; saveState(); renderTemplates();
-      if (state.activeSplit === key) renderExercises();
-      showToast(`${rem.name} removido`, 'Desfazer', () => { state.templates[key].splice(idx, 0, rem); saveState(); renderTemplates(); renderExercises(); });
     }
 
     function shiftMonth(d) { calDate.setMonth(calDate.getMonth() + d); renderCalendar(); }
     function renderCalendar() {
-      renderKPIs();
+      renderKPIs(); renderMuscleVolume();
       const y = calDate.getFullYear(), m = calDate.getMonth();
       document.getElementById('calMonthLabel').textContent = calDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
       const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate(), today = todayISO();
       let html = ['D','S','T','Q','Q','S','S'].map(d => `<div class="cal-dow">${d}</div>`).join('');
       for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
-        const iso = toISO(new Date(y, m, d)), entries = state.history.filter(h => h.date === iso);
-        const workout = entries.find(h => h.type !== 'rest'), isManualRest = !workout && entries.some(h => h.type === 'rest');
+        const iso = toISO(new Date(y, m, d)), entries = state.history.filter(h => h.date === iso), workout = entries.find(h => h.type !== 'rest'), isManualRest = !workout && entries.some(h => h.type === 'rest');
         let cls = 'cal-day', style = '';
         if (workout) { cls += ' has-entry'; style = `background:${state.colors[workout.type] || state.colors.avulso};`; }
-        else if (isManualRest) cls += ' manual-rest';
-        else if (iso < today) cls += ' auto-rest';
+        else if (isManualRest) cls += ' manual-rest'; else if (iso < today) cls += ' auto-rest';
         if (iso === today) cls += ' today';
         html += `<button class="${cls}" style="${style}" onclick="openDayModal('${iso}')">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML = html;
-      document.getElementById('calLegend').innerHTML = [['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Avulso'],['yoga','Yoga']]
-        .map(([k, lbl]) => `<span class="leg-item" onclick="openColorPickerModal('${k}')"><span class="leg-dot" style="background:${state.colors[k]}"></span>${lbl}</span>`).join('')
-        + `<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg); border:1px solid var(--border-subtle);"></span>Descanso</span>`;
+      document.getElementById('calLegend').innerHTML = [['A','Treino A'],['B','Treino B'],['C','Treino C'],['avulso','Avulso'],['yoga','Yoga']].map(([k, lbl]) => `<span class="leg-item" onclick="openColorPickerModal('${k}')"><span class="leg-dot" style="background:${state.colors[k]}"></span>${lbl}</span>`).join('') + `<span class="leg-item"><span class="leg-dot" style="background:var(--rest-bg); border:1px solid var(--border-subtle);"></span>Descanso</span>`;
     }
 
     function openDayModal(iso) {
       const entries = state.history.filter(h => h.date === iso), [y, m, d] = iso.split('-'), title = `${d}/${m}/${y}`;
-      if (!entries.length) {
-        openModal(`
-          <div class="modal-title"><span>${title}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-          <div class="secondary" style="margin-bottom:12px;">${iso < todayISO() ? 'Descanso automático. Esqueceu de registrar?' : 'Sem registro.'}</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn" onclick="quickLog('${iso}','A')">Treino A</button>
-            <button class="btn" onclick="quickLog('${iso}','B')">Treino B</button>
-            <button class="btn" onclick="quickLog('${iso}','C')">Treino C</button>
-            <button class="btn" onclick="quickLog('${iso}','avulso')">Avulso</button>
-            <button class="btn" onclick="openYogaModal('${iso}')">Yoga</button>
-            <button class="btn" onclick="quickLog('${iso}','rest')">Descanso</button>
-          </div>`, false);
-        return;
-      }
+      if (!entries.length) { openModal(`<div class="modal-title"><span>${title}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div><div class="secondary" style="margin-bottom:12px;">${iso < todayISO() ? 'Descanso automático. Esqueceu de registrar?' : 'Sem registro.'}</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><button class="btn" onclick="quickLog('${iso}','A')">Treino A</button><button class="btn" onclick="quickLog('${iso}','B')">Treino B</button><button class="btn" onclick="quickLog('${iso}','C')">Treino C</button><button class="btn" onclick="quickLog('${iso}','avulso')">Avulso</button><button class="btn" onclick="openYogaModal('${iso}')">Yoga</button><button class="btn" onclick="quickLog('${iso}','rest')">Descanso</button></div>`, false); return; }
       const h = entries[0], idx = state.history.indexOf(h);
-      const exHtml = (h.exercises || []).map((e, ei) => `
-        <div class="entry-item"><span>${e.name}</span><input type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${e.load ?? ''}" style="width:72px; text-align:center; background:var(--surface-glass-soft); border:1px solid var(--border-subtle); border-radius:999px; padding:4px; font-size:15px;" onchange="updateHistoryLoad(${idx}, ${ei}, this.value)" /></div>`).join('');
-      openModal(`
-        <div class="modal-title"><span>${title} · ${h.type === 'rest' ? 'Descanso' : SPLIT_LABELS[h.type]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>
-        ${h.type !== 'rest' ? `<div class="muted" style="margin-bottom:10px;">${h.durationMin || 0} min${h.bikeMin ? ` · ${h.bikeMin} min bike` : ''}${h.bikeKm ? ` · ${h.bikeKm} km` : ''}</div>` : ''}
-        ${exHtml}
-        <button class="btn btn-danger btn-full" style="margin-top:12px;" onclick="deleteHistory(${idx})">Excluir registro</button>`, true);
+      const exHtml = (h.exercises || []).map((e, ei) => `<div class="entry-item"><span>${e.name}</span><input type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${e.load ?? ''}" style="width:72px; text-align:center; background:var(--surface-glass-soft); border:1px solid var(--border-subtle); border-radius:999px; padding:4px; font-size:15px;" onchange="updateHistoryLoad(${idx},${ei},this.value)" /></div>`).join('');
+      openModal(`<div class="modal-title"><span>${title} · ${h.type === 'rest' ? 'Descanso' : SPLIT_LABELS[h.type]}</span><button class="btn btn-xs" onclick="closeModal()">Fechar</button></div>${h.type !== 'rest' ? `<div class="muted" style="margin-bottom:10px;">${h.durationMin || 0} min${h.bikeMin ? ` · ${h.bikeMin} min bike` : ''}${h.rpe ? ` · ${h.rpe}` : ''}</div>` : ''}${exHtml}<button class="btn btn-danger btn-full" style="margin-top:12px;" onclick="deleteHistory(${idx})">Excluir registro</button>`, true);
     }
 
-    function quickLog(iso, type) {
-      if (type === 'rest') state.history.push({ date: iso, type: 'rest', durationMin: 0, bikeMin: 0, exercises: [] });
-      else state.history.push({ date: iso, type, durationMin: 45, bikeMin: 20, bikeKm: null, exercises: (state.templates[type] || []).map(e => ({ name: e.name, load: getLastLoad(e.name) })) });
-      saveState(); closeModal(); renderCalendar(); showToast('Registro salvo');
-    }
-    function updateHistoryLoad(hi, ei, val) {
-      const n = val === '' ? null : parseFloat(String(val).replace(',', '.'));
-      state.history[hi].exercises[ei].load = isNaN(n) ? null : n; saveState(); showToast('Carga atualizada');
-    }
-    function deleteHistory(idx) {
-      const rem = state.history.splice(idx, 1)[0]; saveState(); closeModal(); renderCalendar();
-      showToast('Excluído', 'Desfazer', () => { state.history.splice(idx, 0, rem); saveState(); renderCalendar(); });
-    }
+    function quickLog(iso, type) { if (type === 'rest') state.history.push({ date: iso, type: 'rest', durationMin: 0, bikeMin: 0, exercises: [] }); else state.history.push({ date: iso, type, durationMin: 45, bikeMin: 20, bikeKm: null, exercises: (state.templates[type] || []).map(e => ({ name: e.name, load: getLastLoad(e.name) })) }); saveState(); closeModal(); renderCalendar(); showToast('Registro salvo'); }
+    function updateHistoryLoad(hi, ei, val) { const n = val === '' ? null : parseFloat(String(val).replace(',', '.')); state.history[hi].exercises[ei].load = isNaN(n) ? null : n; saveState(); showToast('Carga atualizada'); }
+    function deleteHistory(idx) { const rem = state.history.splice(idx, 1)[0]; saveState(); closeModal(); renderCalendar(); showToast('Excluído', 'Desfazer', () => { state.history.splice(idx, 0, rem); saveState(); renderCalendar(); }); }
 
     function renderBarChart(id, pts, color) {
       const el = document.getElementById(id);
@@ -1743,41 +1193,24 @@
       el.innerHTML = pts.slice(-7).map(p => `<div class="chart-col"><div class="chart-val">${p.val}</div><div class="chart-bar" style="height:${Math.max(8, Math.round((p.val / max) * 82))}px; background:${color};"></div><div class="chart-lbl">${p.lbl}</div></div>`).join('');
     }
     function renderEvolution() {
-      const names = new Set();
-      state.history.forEach(h => (h.exercises || []).forEach(e => { if (e.load !== null && e.load !== undefined && e.load !== '') names.add(e.name); }));
+      const names = new Set(); state.history.forEach(h => (h.exercises || []).forEach(e => { if (e.load !== null && e.load !== undefined && e.load !== '') names.add(e.name); }));
       const sel = document.getElementById('evoExSelect'), prev = sel.value, arr = [...names];
       sel.innerHTML = arr.length ? arr.map(n => `<option value="${n}">${n}</option>`).join('') : `<option value="">Sem cargas</option>`;
       if (prev && arr.includes(prev)) sel.value = prev;
       const loadPts = [];
-      if (sel.value) {
-        const t = normName(sel.value);
-        [...state.history].sort((a, b) => a.date.localeCompare(b.date)).forEach(h => (h.exercises || []).forEach(e => {
-          if (normName(e.name) === t && e.load !== null && e.load !== undefined) loadPts.push({ val: Number(e.load), lbl: `${h.date.slice(8)}/${h.date.slice(5, 7)}` });
-        }));
-      }
+      if (sel.value) { const t = normName(sel.value); [...state.history].sort((a, b) => a.date.localeCompare(b.date)).forEach(h => (h.exercises || []).forEach(e => { if (normName(e.name) === t && e.load !== null && e.load !== undefined) loadPts.push({ val: Number(e.load), lbl: `${h.date.slice(8)}/${h.date.slice(5, 7)}` }); })); }
       renderBarChart('evoChart', loadPts, state.colors.A);
       renderBarChart('yogaChart', state.history.filter(h => h.type === 'yoga').sort((a, b) => a.date.localeCompare(b.date)).map(h => ({ val: h.durationMin || 0, lbl: `${h.date.slice(8)}/${h.date.slice(5, 7)}` })), state.colors.yoga);
       renderBarChart('bikeChart', state.history.filter(h => h.bikeMin > 0).sort((a, b) => a.date.localeCompare(b.date)).map(h => ({ val: h.bikeMin, lbl: `${h.date.slice(8)}/${h.date.slice(5, 7)}` })), state.colors.C);
     }
 
-    function openModal(html, sheet) {
-      const bd = document.getElementById('modalBackdrop');
-      bd.classList.toggle('sheet-mode', !!sheet);
-      document.getElementById('modalCard').innerHTML = html;
-      bd.classList.add('open');
-    }
+    function openModal(html, sheet) { const bd = document.getElementById('modalBackdrop'); bd.classList.toggle('sheet-mode', !!sheet); document.getElementById('modalCard').innerHTML = html; bd.classList.add('open'); }
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
     function closeModalOnBackdrop(e) { if (e.target.id === 'modalBackdrop') closeModal(); }
 
-    applyThemeAndColors();
-    renderSplits();
-    renderExercises();
-    updateProgress();
-    updateWorkoutTimerUI();
-    tickRest();
-    renderKPIs();
-    setInterval(updateWorkoutTimerUI, 1000);
-    setInterval(tickRest, 1000);
+    applyThemeAndColors(); renderSplits(); renderExercises(); updateProgress(); updateWorkoutTimerUI(); tickRest(); renderKPIs();
+    setInterval(updateWorkoutTimerUI, 1000); setInterval(tickRest, 1000);
+    setTimeout(checkRemoteUpdate, 1500);
   </script>
 </body>
 </html>
