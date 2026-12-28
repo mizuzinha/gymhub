@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.3" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.3" />
-  <link rel="manifest" href="manifest.json?v=6.3" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.4" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.4" />
+  <link rel="manifest" href="manifest.json?v=6.4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -471,6 +471,14 @@
     .day-log-meta { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
     .day-log-exs { margin-top: 6px; font-size: 12px; color: var(--text); line-height: 1.45; }
 
+
+    .sched-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12.5px; }
+    .sched-table tr + tr td { border-top: 1px solid var(--border-subtle); }
+    .sched-table td { padding: 6px 2px; }
+    .sched-table td:last-child { text-align: right; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .chart-lbl.new-month { color: var(--pine); font-weight: 800; }
+    .chart-lbl.new-month::before { content: '· '; }
+
   </style>
 </head>
 <body>
@@ -634,9 +642,9 @@
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-trend"></use></svg>Evolução de carga (kg)</div><select id="evoExSelect" onchange="renderEvolution()" style="background:var(--surface-glass-strong); border:1px solid var(--border-subtle); border-radius:999px; padding:6px 12px; font-size:13px; max-width:190px;"></select></div><div id="evoChart" class="chart-wrap"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-wave"></use></svg>Yoga (min)</div></div><div id="yogaChart" class="chart-wrap"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-bike"></use></svg>Bicicleta (min)</div></div><div id="bikeChart" class="chart-wrap"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-trend"></use></svg>Duração dos treinos (min)</div><span class="muted">últimos 7</span></div><div id="sessionChart" class="chart-wrap"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-wave"></use></svg>Yoga (min)</div><span class="muted">últimos 7</span></div><div id="yogaChart" class="chart-wrap"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-bike"></use></svg>Bicicleta (min)</div><span class="muted">últimos 7</span></div><div id="bikeChart" class="chart-wrap"></div></div>
     </section>
   </main>
 
@@ -657,7 +665,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.3.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.4.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -1187,8 +1195,34 @@
       renderMuscleVolume();
     }
 
-    function renderBarChart(id, pts, c) { const el=document.getElementById(id); if(!pts.length){el.innerHTML=`<div class="muted" style="width:100%;text-align:center;padding:20px 0;">Sem dados ainda.</div>`;return;} const mx=Math.max(...pts.map(p=>p.val),1); el.innerHTML=pts.slice(-7).map(p=>`<div class="chart-col"><div class="chart-val">${p.val}</div><div class="chart-bar" style="height:${Math.max(8,Math.round(p.val/mx*82))}px;background:${c};"></div><div class="chart-lbl">${p.lbl}</div></div>`).join(''); }
-    function renderEvolution() { const names=new Set(); state.history.forEach(h=>(h.exercises||[]).forEach(e=>{if(e.load!=null)names.add(e.name);})); const sel=document.getElementById('evoExSelect'), prev=sel.value, arr=[...names]; sel.innerHTML=arr.length?arr.map(n=>`<option value="${n}">${n}</option>`).join(''):`<option value="">Sem cargas</option>`; if(prev&&arr.includes(prev))sel.value=prev; const lp=[]; if(sel.value){const t=normName(sel.value);[...state.history].sort((a,b)=>a.date.localeCompare(b.date)).forEach(h=>(h.exercises||[]).forEach(e=>{if(normName(e.name)===t&&e.load!=null)lp.push({val:Number(e.load),lbl:h.date.slice(5)});}));} renderBarChart('evoChart',lp,state.colors.A); renderBarChart('yogaChart',state.history.filter(h=>h.type==='yoga').map(h=>({val:h.durationMin||0,lbl:h.date.slice(5)})),state.colors.yoga); renderBarChart('bikeChart',state.history.filter(h=>h.bikeMin>0).map(h=>({val:h.bikeMin,lbl:h.date.slice(5)})),state.colors.C); }
+    const MONTHS_MIN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    function fmtBrChartDate(iso) {
+      const parts = String(iso || '').split('-');
+      if (parts.length < 3) return iso || '';
+      const mIdx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
+      return `${Number(parts[2])}/${MONTHS_MIN[mIdx]}`;
+    }
+    function renderBarChart(id, pts, c) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!pts.length) { el.innerHTML = `<div class="muted" style="width:100%;text-align:center;padding:20px 0;">Sem dados ainda.</div>`; return; }
+      const slice = pts.slice(-7);
+      const mx = Math.max(...slice.map(p => p.val), 1);
+      el.innerHTML = slice.map((p, idx) => {
+        const prevYm = idx > 0 ? slice[idx - 1].ym : p.ym;
+        const isNewMo = idx > 0 && p.ym && p.ym !== prevYm;
+        return `<div class="chart-col"><div class="chart-val">${p.val}</div><div class="chart-bar" style="height:${Math.max(8, Math.round(p.val / mx * 82))}px;background:${c};"></div><div class="chart-lbl${isNewMo ? ' new-month' : ''}">${p.lbl}</div></div>`;
+      }).join('');
+    }
+    function renderEvolution() {
+      const sorted = [...state.history].sort((a, b) => a.date.localeCompare(b.date));
+      const wkPts = sorted.filter(h => h.type !== 'rest' && h.type !== 'yoga' && (h.durationMin || 0) > 0).map(h => ({ val: h.durationMin, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
+      const ygPts = sorted.filter(h => h.type === 'yoga').map(h => ({ val: h.durationMin || 0, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
+      const bkPts = sorted.filter(h => (h.bikeMin || 0) > 0).map(h => ({ val: h.bikeMin, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
+      renderBarChart('sessionChart', wkPts, state.colors.A);
+      renderBarChart('yogaChart', ygPts, state.colors.yoga);
+      renderBarChart('bikeChart', bkPts, state.colors.C);
+    }
 
     function openModal(html, sheet) { const bd=document.getElementById('modalBackdrop'); bd.classList.toggle('sheet-mode',!!sheet); document.getElementById('modalCard').innerHTML=html; bd.classList.add('open'); }
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
@@ -1258,7 +1292,7 @@
       }
       else if (act === 'trigger-import') document.getElementById('importFile').click();
       else if (act === 'switch-tab') switchTab(el.dataset.tab);
-      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg a Sex - das 5h às 23h <br> Sábado  - das 8h às 17h <br> Dom/feriados das 8h às 14h.</div>`, false); }
+      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong><table class="sched-table"><tr><td>Seg a Sex</td><td>5h às 23h</td></tr><tr><td>Sábado</td><td>8h às 17h</td></tr><tr><td>Dom / feriados</td><td>8h às 14h</td></tr></table></div>`, false); }
       else if (act === 'open-gym-hours') {
         const iso = el.dataset.iso, sch = getScheduleForISO(iso);
         const hasOv = !!(state.gymOverrides && state.gymOverrides[iso]);
@@ -1344,7 +1378,7 @@
         }).join('');
         const ovBanner = hasOv ? `<div class="tip-section" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><strong>Ajuste manual ativo</strong>${sch.mode}${sch.closeHour ? ` · até ${sch.closeHour}h` : ''}</div><button class="btn btn-xs" data-action="clear-gym-ov" data-iso="${iso}" aria-label="Desfazer ajuste" title="Desfazer ajuste"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div>` : '';
         const del = entries.length ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" data-action="del-day" data-iso="${iso}">Excluir registro</button>` : '';
-        const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button class="btn" data-action="log-day" data-iso="${iso}" data-type="A">Treino A</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="B">Treino B</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="C">Treino C</button><button class="btn" data-action="open-yoga" data-iso="${iso}">Yoga</button></div>`;
+        const quick = entries.length ? '' : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px;"><button class="btn" data-action="log-day" data-iso="${iso}" data-type="A">Treino A</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="B">Treino B</button><button class="btn" data-action="log-day" data-iso="${iso}" data-type="C">Treino C</button><button class="btn" data-action="open-cardio-plus" data-iso="${iso}">Cardio+</button><button class="btn" data-action="open-yoga" data-iso="${iso}">Yoga</button><button class="btn" data-action="log-rest" data-iso="${iso}">Descanso</button></div>`;
         openModal(`<div class="modal-title"><span>${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div>${cardsHtml}${ovBanner}${quick}<button class="btn btn-full" data-action="open-gym-hours" data-iso="${iso}">Editar horário da academia</button>${del}`, true);
       }
       else if (act === 'clear-gym-ov') {
@@ -1353,8 +1387,43 @@
       }
       else if (act === 'log-day') { state.history.push({ date: el.dataset.iso, type: el.dataset.type, durationMin: 45, bikeMin: 20, exercises: [] }); saveState(); closeModal(); renderCalendar(); }
       else if (act === 'del-day') { state.history = state.history.filter(x => x.date !== el.dataset.iso); saveState(); closeModal(); renderCalendar(); }
-      else if (act === 'open-yoga') { const iso = el.dataset.iso; openModal(`<div class="modal-title"><span>Registrar Yoga · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="field"><label>Minutos</label><input type="number" id="yogaMin" value="30" /></div><button class="btn btn-primary btn-full" data-action="save-yoga" data-iso="${iso}">Salvar</button>`, false); }
-      else if (act === 'save-yoga') { state.history.push({ date: el.dataset.iso, type: 'yoga', durationMin: Number(document.getElementById('yogaMin').value)||20, bikeMin: 0, exercises: [] }); saveState(); closeModal(); renderCalendar(); showToast('Yoga salvo'); }
+      else if (act === 'open-yoga') {
+        const iso = el.dataset.iso;
+        openModal(`<div class="modal-title"><span>Yoga · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">✕</button></div>
+          <div class="field"><label>Minutos</label><input type="number" id="yogaMin" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=15">15m</button>
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=20">20m</button>
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=45">45m</button>
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=60">60m</button>
+          </div>
+          <button class="btn btn-primary btn-full" data-action="save-yoga" data-iso="${iso}">Salvar</button>`, false);
+      }
+      else if (act === 'save-yoga') {
+        const mins = Math.max(0, Number(document.getElementById('yogaMin').value) || 0);
+        state.history.push({ date: el.dataset.iso, type: 'yoga', durationMin: mins, bikeMin: 0, exercises: [] });
+        saveState(); closeModal(); renderCalendar(); showToast('Yoga salvo');
+      }
+      else if (act === 'open-cardio-plus') {
+        const iso = el.dataset.iso;
+        openModal(`<div class="modal-title"><span>Cardio+ · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">✕</button></div>
+          <div class="field"><label>Bike / Cardio (min)</label><input type="number" id="cpMin" inputmode="numeric" min="0" placeholder="30" /></div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=20">20m</button>
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=30">30m</button>
+            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=45">45m</button>
+          </div>
+          <button class="btn btn-primary btn-full" data-action="save-cardio-plus" data-iso="${iso}">Salvar</button>`, false);
+      }
+      else if (act === 'save-cardio-plus') {
+        const mins = Math.max(0, Number(document.getElementById('cpMin').value) || 0);
+        state.history.push({ date: el.dataset.iso, type: 'avulso', durationMin: mins, bikeMin: mins, exercises: [{ name: 'Bike / Cardio', load: null }] });
+        saveState(); closeModal(); renderCalendar(); showToast('Cardio+ salvo');
+      }
+      else if (act === 'log-rest') {
+        state.history.push({ date: el.dataset.iso, type: 'rest', durationMin: 0, bikeMin: 0, exercises: [] });
+        saveState(); closeModal(); renderCalendar(); showToast('Descanso registrado');
+      }
       else if (act === 'open-color') { const k = el.dataset.key; openModal(`<div class="modal-title"><span>Cor: ${SPLIT_LABELS[k]||'Yoga'}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><input type="color" value="${state.colors[k]}" style="width:100%;height:44px;" onchange="state.colors['${k}']=this.value;saveState();applyThemeAndColors();renderSplits();renderCalendar();" />`, false); }
       else if (act === 'add-template-ex') { const k = document.getElementById('templateSelect').value, n = document.getElementById('newExName').value.trim(); if (!n) return; const [s,r] = (document.getElementById('newExTarget').value.trim()||'3x12').toLowerCase().split('x'); state.templates[k].push({ id:'ex_'+Date.now(), name:n, sets:Number(s)||3, reps:r||'12', rest:Number(document.getElementById('newExRest').value)||60, tip:'' }); document.getElementById('newExName').value=''; document.getElementById('newExTarget').value=''; document.getElementById('newExRest').value=''; saveState(); renderTemplates(); renderExercises(); showToast('Exercício adicionado'); }
       else if (act === 'move-tpl-ex') { const a = state.templates[el.dataset.key], i = Number(el.dataset.idx), t = i + Number(el.dataset.dir); if (t >= 0 && t < a.length) { [a[i], a[t]] = [a[t], a[i]]; saveState(); renderTemplates(); renderExercises(); } }
