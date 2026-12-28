@@ -1258,7 +1258,7 @@
       }
       else if (act === 'trigger-import') document.getElementById('importFile').click();
       else if (act === 'switch-tab') switchTab(el.dataset.tab);
-      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg–Sex 5h–23h · Sáb 8h–17h · Dom e feriados 8h–14h.</div>`, false); }
+      else if (act === 'open-gym-info') { const st = computeGymState(new Date()); openModal(`<div class="modal-title"><span>${fmtTodayLong()}</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="tip-section"><strong>Hoje</strong>${st.detail}</div><div class="tip-section"><strong>Regras padrão</strong>Seg a Sex: das 5h às 23h <br> Sábado das 8h às 17h <br> Dom e feriados das 8h às 14h.</div>`, false); }
       else if (act === 'open-gym-hours') {
         const iso = el.dataset.iso, sch = getScheduleForISO(iso);
         const hasOv = !!(state.gymOverrides && state.gymOverrides[iso]);
