@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.4" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.4" />
-  <link rel="manifest" href="manifest.json?v=6.4" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.5" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.5" />
+  <link rel="manifest" href="manifest.json?v=6.5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -479,6 +479,137 @@
     .chart-lbl.new-month { color: var(--pine); font-weight: 800; }
     .chart-lbl.new-month::before { content: '· '; }
 
+
+    .sched-table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 12px; }
+    .sched-table td { padding: 2px 0; border: 0 !important; }
+    .sched-table td:last-child { text-align: right; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .tip-section table.sched-table tr + tr td { border-top: 0 !important; }
+
+    /* Horizontal Ruler Slider (ruler-picker style) */
+    .ruler-wrap { margin-bottom: 12px; }
+    .ruler-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .ruler-val { font-size: 20px; font-weight: 800; color: var(--pine); font-variant-numeric: tabular-nums; }
+    .ruler-track {
+      position: relative;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+    .ruler-track::-webkit-scrollbar { display: none; }
+    .ruler-ticks {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 50%;
+    }
+    .ruler-tick {
+      flex: 0 0 10px;
+      width: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      padding-bottom: 4px;
+      user-select: none;
+    }
+    .ruler-tick::before {
+      content: '';
+      width: 1.5px;
+      height: 9px;
+      background: var(--text-muted);
+      opacity: 0.45;
+      border-radius: 1px;
+    }
+    .ruler-tick.mid::before { height: 16px; opacity: 0.72; width: 1.5px; }
+    .ruler-tick.major::before { height: 24px; opacity: 0.95; width: 2px; background: var(--text); }
+    .ruler-tick span {
+      position: absolute;
+      top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transform: translateX(-50%);
+      font-variant-numeric: tabular-nums;
+    }
+    .ruler-needle {
+      position: sticky;
+      left: 50%;
+      top: 0;
+      width: 2.5px;
+      height: 46px;
+      margin-left: -1.25px;
+      background: var(--pine);
+      box-shadow: 0 0 10px var(--pine);
+      pointer-events: none;
+      z-index: 3;
+      float: left;
+    }
+
+    /* Evolution chart with timeline axis & vertical month separators */
+    .evo-scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .evo-scroll::-webkit-scrollbar { display: none; }
+    .evo-axis-wrap {
+      display: flex;
+      align-items: stretch;
+      min-height: 132px;
+      padding-top: 18px;
+      position: relative;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+    .evo-col {
+      flex: 0 0 38px;
+      width: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      position: relative;
+      padding: 0 4px 4px;
+    }
+    .evo-col.month-start {
+      border-left: 1.5px dashed var(--pine);
+      margin-left: 4px;
+      padding-left: 6px;
+    }
+    .evo-mo-tag {
+      position: absolute;
+      top: -16px;
+      left: 2px;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--pine);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .evo-bar {
+      width: 100%;
+      border-radius: 7px 7px 2px 2px;
+      min-height: 3px;
+      transition: height 0.25s ease;
+    }
+    .evo-bar.empty {
+      height: 2px !important;
+      background: var(--border-subtle) !important;
+      opacity: 0.45;
+    }
+    .evo-val { font-size: 9.5px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1; }
+    .evo-day { font-size: 9.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.1; }
+
   </style>
 </head>
 <body>
@@ -642,9 +773,9 @@
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-trend"></use></svg>Duração dos treinos (min)</div><span class="muted">últimos 7</span></div><div id="sessionChart" class="chart-wrap"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-wave"></use></svg>Yoga (min)</div><span class="muted">últimos 7</span></div><div id="yogaChart" class="chart-wrap"></div></div>
-      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-bike"></use></svg>Bicicleta (min)</div><span class="muted">últimos 7</span></div><div id="bikeChart" class="chart-wrap"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-trend"></use></svg>Duração dos treinos (min)</div><span class="muted">últimos 7</span></div><div id="sessionChart" class="evo-scroll"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-wave"></use></svg>Yoga (min)</div><span class="muted">últimos 7</span></div><div id="yogaChart" class="evo-scroll"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-bike"></use></svg>Bicicleta (min)</div><span class="muted">últimos 7</span></div><div id="bikeChart" class="evo-scroll"></div></div>
     </section>
   </main>
 
@@ -665,7 +796,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.4.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.5.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -1196,32 +1327,96 @@
     }
 
     const MONTHS_MIN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-    function fmtBrChartDate(iso) {
-      const parts = String(iso || '').split('-');
-      if (parts.length < 3) return iso || '';
-      const mIdx = Math.max(0, Math.min(11, Number(parts[1]) - 1));
-      return `${Number(parts[2])}/${MONTHS_MIN[mIdx]}`;
-    }
-    function renderBarChart(id, pts, c) {
+    function renderTimelineChart(id, byDate, c) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (!pts.length) { el.innerHTML = `<div class="muted" style="width:100%;text-align:center;padding:20px 0;">Sem dados ainda.</div>`; return; }
-      const slice = pts.slice(-7);
-      const mx = Math.max(...slice.map(p => p.val), 1);
-      el.innerHTML = slice.map((p, idx) => {
-        const prevYm = idx > 0 ? slice[idx - 1].ym : p.ym;
-        const isNewMo = idx > 0 && p.ym && p.ym !== prevYm;
-        return `<div class="chart-col"><div class="chart-val">${p.val}</div><div class="chart-bar" style="height:${Math.max(8, Math.round(p.val / mx * 82))}px;background:${c};"></div><div class="chart-lbl${isNewMo ? ' new-month' : ''}">${p.lbl}</div></div>`;
+      const keys = Object.keys(byDate).filter(d => byDate[d] > 0).sort();
+      if (!keys.length) { el.innerHTML = `<div class="muted" style="padding:20px 0;text-align:center;">Sem registros ainda.</div>`; return; }
+      const endISO = todayISO();
+      const startDate = new Date(endISO + 'T12:00:00');
+      startDate.setDate(startDate.getDate() - 29);
+      const endDate = new Date(endISO + 'T12:00:00');
+      const days = [];
+      for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+        const iso = toISO(d);
+        days.push({ iso, day: d.getDate(), month: d.getMonth(), val: byDate[iso] || 0 });
+      }
+      const mx = Math.max(1, ...days.map(x => x.val));
+      const cols = days.map((x, idx) => {
+        const isMonthStart = idx === 0 || x.month !== days[idx - 1].month;
+        const hPx = x.val > 0 ? Math.max(6, Math.round((x.val / mx) * 78)) : 2;
+        const barCls = x.val > 0 ? 'evo-bar' : 'evo-bar empty';
+        const valTxt = x.val > 0 ? x.val : '';
+        return `<div class="evo-col${isMonthStart ? ' month-start' : ''}" title="${x.iso}: ${x.val} min">
+          ${isMonthStart ? `<span class="evo-mo-tag">${MONTHS_MIN[x.month]}</span>` : ''}
+          <span class="evo-val">${valTxt}</span>
+          <div class="${barCls}" style="height:${hPx}px;background:${c};"></div>
+          <span class="evo-day">${x.day}</span>
+        </div>`;
       }).join('');
+      el.innerHTML = `<div class="evo-axis-wrap">${cols}</div>`;
+      requestAnimationFrame(() => { el.scrollLeft = el.scrollWidth; });
     }
     function renderEvolution() {
-      const sorted = [...state.history].sort((a, b) => a.date.localeCompare(b.date));
-      const wkPts = sorted.filter(h => h.type !== 'rest' && h.type !== 'yoga' && (h.durationMin || 0) > 0).map(h => ({ val: h.durationMin, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
-      const ygPts = sorted.filter(h => h.type === 'yoga').map(h => ({ val: h.durationMin || 0, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
-      const bkPts = sorted.filter(h => (h.bikeMin || 0) > 0).map(h => ({ val: h.bikeMin, lbl: fmtBrChartDate(h.date), ym: h.date.slice(0, 7) }));
-      renderBarChart('sessionChart', wkPts, state.colors.A);
-      renderBarChart('yogaChart', ygPts, state.colors.yoga);
-      renderBarChart('bikeChart', bkPts, state.colors.C);
+      const wkMap = {}, ygMap = {}, bkMap = {};
+      state.history.forEach(h => {
+        if (!h.date) return;
+        if (h.type === 'yoga') ygMap[h.date] = (ygMap[h.date] || 0) + (h.durationMin || 0);
+        else if (h.type !== 'rest') wkMap[h.date] = (wkMap[h.date] || 0) + (h.durationMin || 0);
+        if ((h.bikeMin || 0) > 0) bkMap[h.date] = (bkMap[h.date] || 0) + h.bikeMin;
+      });
+      renderTimelineChart('sessionChart', wkMap, state.colors.A);
+      renderTimelineChart('yogaChart', ygMap, state.colors.yoga);
+      renderTimelineChart('bikeChart', bkMap, state.colors.C);
+    }
+
+
+    function rulerHtml(id, label) {
+      const ticks = [];
+      for (let m = 0; m <= 120; m++) {
+        const isMajor = m % 10 === 0;
+        const isMid = !isMajor && m % 5 === 0;
+        const cls = isMajor ? 'major' : (isMid ? 'mid' : '');
+        ticks.push(`<div class="ruler-tick ${cls}">${isMajor ? `<span>${m}</span>` : ''}</div>`);
+      }
+      return `<div class="ruler-wrap">
+        <div class="ruler-top"><label style="margin:0">${label}</label><span class="ruler-val" id="${id}Val">0 min</span></div>
+        <div class="ruler-track" id="${id}Track">
+          <div class="ruler-needle"></div>
+          <div class="ruler-ticks">${ticks.join('')}</div>
+        </div>
+        <input type="hidden" id="${id}" value="0" />
+      </div>`;
+    }
+    function bindRuler(id, initialVal = 0) {
+      const track = document.getElementById(id + 'Track');
+      const hidden = document.getElementById(id);
+      const valEl = document.getElementById(id + 'Val');
+      if (!track || !hidden || !valEl) return;
+      const stepPx = 10;
+      let timer = null;
+      const setVal = (v) => {
+        const clamped = Math.max(0, Math.min(120, Math.round(v)));
+        hidden.value = String(clamped);
+        valEl.textContent = `${clamped} min`;
+      };
+      const syncFromScroll = () => {
+        const v = track.scrollLeft / stepPx;
+        setVal(v);
+      };
+      track.addEventListener('scroll', () => {
+        syncFromScroll();
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const snapped = Math.round(track.scrollLeft / stepPx) * stepPx;
+          track.scrollTo({ left: snapped, behavior: 'smooth' });
+          setVal(snapped / stepPx);
+        }, 90);
+      }, { passive: true });
+      requestAnimationFrame(() => {
+        track.scrollLeft = Math.max(0, Math.min(120, Number(initialVal) || 0)) * stepPx;
+        setVal(initialVal);
+      });
     }
 
     function openModal(html, sheet) { const bd=document.getElementById('modalBackdrop'); bd.classList.toggle('sheet-mode',!!sheet); document.getElementById('modalCard').innerHTML=html; bd.classList.add('open'); }
@@ -1390,14 +1585,15 @@
       else if (act === 'open-yoga') {
         const iso = el.dataset.iso;
         openModal(`<div class="modal-title"><span>Yoga · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">✕</button></div>
-          <div class="field"><label>Minutos</label><input type="number" id="yogaMin" inputmode="numeric" min="0" placeholder="0" /></div>
+          ${rulerHtml('yogaMin', 'Tempo')}
           <div style="display:flex;gap:6px;margin-bottom:10px;">
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=15">15m</button>
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=20">20m</button>
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=45">45m</button>
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('yogaMin').value=60">60m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('yogaMin',15)">15m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('yogaMin',20)">20m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('yogaMin',45)">45m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('yogaMin',60)">60m</button>
           </div>
           <button class="btn btn-primary btn-full" data-action="save-yoga" data-iso="${iso}">Salvar</button>`, false);
+        bindRuler('yogaMin', 0);
       }
       else if (act === 'save-yoga') {
         const mins = Math.max(0, Number(document.getElementById('yogaMin').value) || 0);
@@ -1407,13 +1603,14 @@
       else if (act === 'open-cardio-plus') {
         const iso = el.dataset.iso;
         openModal(`<div class="modal-title"><span>Cardio+ · ${fmtDateShort(iso)}</span><button class="btn btn-xs" data-action="close-modal">✕</button></div>
-          <div class="field"><label>Bike / Cardio (min)</label><input type="number" id="cpMin" inputmode="numeric" min="0" placeholder="30" /></div>
+          ${rulerHtml('cpMin', 'Bike / Cardio')}
           <div style="display:flex;gap:6px;margin-bottom:10px;">
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=20">20m</button>
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=30">30m</button>
-            <button type="button" class="btn btn-xs" onclick="document.getElementById('cpMin').value=45">45m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('cpMin',20)">20m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('cpMin',30)">30m</button>
+            <button type="button" class="btn btn-xs" onclick="bindRuler('cpMin',45)">45m</button>
           </div>
           <button class="btn btn-primary btn-full" data-action="save-cardio-plus" data-iso="${iso}">Salvar</button>`, false);
+        bindRuler('cpMin', 30);
       }
       else if (act === 'save-cardio-plus') {
         const mins = Math.max(0, Number(document.getElementById('cpMin').value) || 0);
