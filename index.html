@@ -486,73 +486,72 @@
     .tip-section table.sched-table tr + tr td { border-top: 0 !important; }
 
     /* Horizontal Ruler Slider (ruler-picker style) */
-    .ruler-wrap { margin-bottom: 12px; }
-    .ruler-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-    .ruler-val { font-size: 20px; font-weight: 800; color: var(--pine); font-variant-numeric: tabular-nums; }
-    .ruler-track {
-      position: relative;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--surface-glass-soft);
-      border: 1px solid var(--border-subtle);
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x;
-    }
-    .ruler-track::-webkit-scrollbar { display: none; }
-    .ruler-ticks {
-      position: relative;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      padding: 0 50%;
-    }
-    .ruler-tick {
-      flex: 0 0 10px;
-      width: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      padding-bottom: 4px;
-      user-select: none;
-    }
-    .ruler-tick::before {
-      content: '';
-      width: 1.5px;
-      height: 9px;
-      background: var(--text-muted);
-      opacity: 0.45;
-      border-radius: 1px;
-    }
-    .ruler-tick.mid::before { height: 16px; opacity: 0.72; width: 1.5px; }
-    .ruler-tick.major::before { height: 24px; opacity: 0.95; width: 2px; background: var(--text); }
-    .ruler-tick span {
-      position: absolute;
-      top: 4px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transform: translateX(-50%);
-      font-variant-numeric: tabular-nums;
-    }
-    .ruler-needle {
-      position: sticky;
-      left: 50%;
-      top: 0;
-      width: 2.5px;
-      height: 46px;
-      margin-left: -1.25px;
-      background: var(--pine);
-      box-shadow: 0 0 10px var(--pine);
-      pointer-events: none;
-      z-index: 3;
-      float: left;
-    }
-
+   .ruler-wrap { margin-bottom: 12px; }
+.ruler-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.ruler-val { font-size: 20px; font-weight: 800; color: var(--pine); font-variant-numeric: tabular-nums; }
+.ruler-track {
+  position: relative;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-glass-soft);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.ruler-track:active { cursor: grabbing; }
+.ruler-ticks {
+  position: absolute;
+  top: 0; left: 50%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  will-change: transform;
+}
+.ruler-tick {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+.ruler-tick::before {
+  content: '';
+  width: 1.5px;
+  height: 9px;
+  background: var(--text-muted);
+  opacity: 0.45;
+  border-radius: 1px;
+}
+.ruler-tick.mid::before { height: 16px; opacity: 0.72; }
+.ruler-tick.major::before { height: 24px; opacity: 0.95; width: 2px; background: var(--text); }
+.ruler-tick span {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ruler-needle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2.5px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: var(--pine);
+  box-shadow: 0 0 10px var(--pine);
+  pointer-events: none;
+  z-index: 3;
+}
     /* Evolution chart with timeline axis & vertical month separators */
     .evo-scroll {
       overflow-x: auto;
@@ -1372,34 +1371,77 @@
 
 
     function rulerHtml(id, label) {
-      const ticks = [];
-      for (let m = 0; m <= 120; m++) {
-        const isMajor = m % 10 === 0;
-        const isMid = !isMajor && m % 5 === 0;
-        const cls = isMajor ? 'major' : (isMid ? 'mid' : '');
-        ticks.push(`<div class="ruler-tick ${cls}">${isMajor ? `<span>${m}</span>` : ''}</div>`);
-      }
-      return `<div class="ruler-wrap">
-        <div class="ruler-top"><label style="margin:0">${label}</label><span class="ruler-val" id="${id}Val">0 min</span></div>
-        <div class="ruler-track" id="${id}Track">
-          <div class="ruler-needle"></div>
-          <div class="ruler-ticks">${ticks.join('')}</div>
-        </div>
-        <input type="hidden" id="${id}" value="0" />
-      </div>`;
-    }
-    function bindRuler(id, initialVal = 0) {
-      const track = document.getElementById(id + 'Track');
-      const hidden = document.getElementById(id);
-      const valEl = document.getElementById(id + 'Val');
-      if (!track || !hidden || !valEl) return;
-      const stepPx = 10;
-      let timer = null;
-      const setVal = (v) => {
-        const clamped = Math.max(0, Math.min(120, Math.round(v)));
-        hidden.value = String(clamped);
-        valEl.textContent = `${clamped} min`;
-      };
+  const ticks = [];
+  for (let m = 0; m <= 120; m++) {
+    const isMajor = m % 10 === 0;
+    const isMid = !isMajor && m % 5 === 0;
+    const cls = isMajor ? 'major' : (isMid ? 'mid' : '');
+    ticks.push(`<div class="ruler-tick ${cls}">${isMajor ? `<span>${m}</span>` : ''}</div>`);
+  }
+  return `<div class="ruler-wrap">
+    <div class="ruler-top"><label style="margin:0">${label}</label><span class="ruler-val" id="${id}Val">0 min</span></div>
+    <div class="ruler-track" id="${id}Track">
+      <div class="ruler-needle"></div>
+      <div class="ruler-ticks" id="${id}Ticks">${ticks.join('')}</div>
+    </div>
+    <input type="hidden" id="${id}" value="0" />
+  </div>`;
+}
+
+function bindRuler(id, initialVal = 0) {
+  const track = document.getElementById(id + 'Track');
+  const ticksEl = document.getElementById(id + 'Ticks');
+  const hidden = document.getElementById(id);
+  const valEl = document.getElementById(id + 'Val');
+  if (!track || !ticksEl || !hidden || !valEl) return;
+
+  const stepPx = 10;
+  const maxVal = 120;
+  let current = Math.max(0, Math.min(maxVal, Math.round(Number(initialVal) || 0)));
+
+  const renderPos = (val, smooth = false) => {
+    current = Math.max(0, Math.min(maxVal, Math.round(val)));
+    hidden.value = String(current);
+    valEl.textContent = `${current} min`;
+    ticksEl.style.transition = smooth ? 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+    ticksEl.style.transform = `translate3d(${(-current * stepPx)}px, 0, 0)`;
+  };
+
+  renderPos(current, false);
+
+  if (track.dataset.rulerBound === '1') return;
+  track.dataset.rulerBound = '1';
+
+  let startX = 0;
+  let startVal = 0;
+  let dragging = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    startX = e.clientX;
+    startVal = Number(hidden.value) || 0;
+    try { track.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const deltaVal = (startX - e.clientX) / stepPx;
+    const liveVal = Math.max(0, Math.min(maxVal, startVal + deltaVal));
+    hidden.value = String(Math.round(liveVal));
+    valEl.textContent = `${Math.round(liveVal)} min`;
+    ticksEl.style.transition = 'none';
+    ticksEl.style.transform = `translate3d(${(-liveVal * stepPx)}px, 0, 0)`;
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    renderPos(Number(hidden.value) || 0, true);
+  };
+
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+}
       const syncFromScroll = () => {
         const v = track.scrollLeft / stepPx;
         setVal(v);
