@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.6" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.6" />
-  <link rel="manifest" href="manifest.json?v=6.6" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.7" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.7" />
+  <link rel="manifest" href="manifest.json?v=6.7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -612,6 +612,58 @@
     .evo-val { font-size: 9.5px; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1; }
     .evo-day { font-size: 9.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; line-height: 1.1; }
 
+
+    .badge-pr {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    [data-theme="light"] .badge-pr {
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .prog-hint {
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .next-step-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--border-glass);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .next-step-box strong { color: var(--pine); }
+    .evo-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .evo-cmp-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .evo-cmp-val { font-size: 18px; font-weight: 800; color: var(--pine); font-variant-numeric: tabular-nums; }
+    .evo-cmp-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+    .evo-cmp-sub { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
   </style>
 </head>
 <body>
@@ -772,6 +824,7 @@
     </section>
 
     <section class="tab-panel" id="tab-evolucao">
+      <div id="evoCompareBox" class="evo-compare-grid"></div>
       <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-trend"></use></svg>Duração dos treinos (min)</div><span class="muted">últimos 7</span></div><div id="sessionChart" class="evo-scroll"></div></div>
       <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-wave"></use></svg>Yoga (min)</div><span class="muted">últimos 7</span></div><div id="yogaChart" class="evo-scroll"></div></div>
       <div class="card"><div class="card-header"><div class="card-title"><svg class="pico"><use href="#p-bike"></use></svg>Bicicleta (min)</div><span class="muted">últimos 7</span></div><div id="bikeChart" class="evo-scroll"></div></div>
@@ -795,7 +848,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.6.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.7.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -1002,6 +1055,27 @@
       saveState(); renderExercises(); tickRest();
     }
 
+
+    function checkIsPR(ex) {
+      const last = getLastLoad(ex.name);
+      const curLoad = (state.draft.loads[ex.id] !== undefined && state.draft.loads[ex.id] !== '') ? Number(state.draft.loads[ex.id]) : null;
+      if (curLoad != null && last != null && curLoad > last) return true;
+      return false;
+    }
+    function shouldShowProgHint(ex) {
+      const t = normName(ex.name);
+      const recent = [...state.history]
+        .filter(h => h.type !== 'rest' && h.type !== 'yoga')
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter(h => (h.exercises || []).some(e => normName(e.name) === t));
+      if (recent.length < 2) return false;
+      const e1 = recent[0].exercises.find(e => normName(e.name) === t);
+      const e2 = recent[1].exercises.find(e => normName(e.name) === t);
+      const sameLoad = (e1?.load ?? null) === (e2?.load ?? null);
+      const easyEnough = (recent[0].rpe === 'easy' || recent[0].rpe === 'good') && (recent[1].rpe === 'easy' || recent[1].rpe === 'good');
+      return sameLoad && easyEnough;
+    }
+
     function getNextExercise() { return getActiveExercises().find(ex => (state.draft.setsDone[ex.id] || []).length < (ex.sets || 3)) || null; }
     function getLastLoad(n) { const t = normName(n); for (const h of [...state.history].sort((a, b) => b.date.localeCompare(a.date))) for (const e of (h.exercises || [])) if (normName(e.name) === t && e.load != null && e.load !== '') return Number(e.load); return null; }
     function getEffectiveLoad(ex) { return (state.draft.loads[ex.id] !== undefined && state.draft.loads[ex.id] !== '') ? Number(state.draft.loads[ex.id]) : getLastLoad(ex.name); }
@@ -1069,8 +1143,9 @@
             <div style="display:flex; align-items:flex-start; gap:2px; min-width:0;">
               <span class="drag-handle" data-drag-handle="${idx}" title="Arrastar para reordenar">⋮⋮</span>
               <div style="min-width:0;">
-                <div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}</div>
+                <div class="ex-name">${ex.name} <span class="badge">${numSets}×${ex.reps}</span>${isNext?'<span class="badge">Agora</span>':''}${checkIsPR(ex)?'<span class="badge-pr">PR ★</span>':''}</div>
                 <div class="ex-meta-row">Descanso: ${ex.rest||60}s${last!=null?` · Anterior: ${last} kg`:''}</div>
+                ${shouldShowProgHint(ex)?'<div class="prog-hint">↑ Pronta p/ testar +carga ou +reps?</div>':''}
               </div>
             </div>
             <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button></div>
@@ -1270,7 +1345,7 @@
         if (arr.length > 0) doneEx++;
       });
       const rpeMap = { easy: 'Leve', good: 'Na medida', hard: 'Pesado' };
-      openModal(`<div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="summary-grid"><div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div><div class="summary-stat"><div class="s-val">${cardioMins}m</div><div class="s-lbl">Cardio (bike)</div></div><div class="summary-stat"><div class="s-val">${doneEx} · ${doneSets}</div><div class="s-lbl">Exerc. · Séries</div></div><div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div></div><button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>`, true);
+      openModal(`<div class="modal-title"><span>Treino pronto!</span><button class="btn btn-xs" data-action="close-modal">Fechar</button></div><div class="summary-grid"><div class="summary-stat"><div class="s-val">${mins}m</div><div class="s-lbl">Duração</div></div><div class="summary-stat"><div class="s-val">${cardioMins}m</div><div class="s-lbl">Cardio (bike)</div></div><div class="summary-stat"><div class="s-val">${doneEx} · ${doneSets}</div><div class="s-lbl">Exerc. · Séries</div></div><div class="summary-stat"><div class="s-val">${rpeMap[state.draft.rpe||'good']}</div><div class="s-lbl">Esforço</div></div></div><div class="next-step-box">Próximo na rotação: <strong>Treino ${getNextRotation()}</strong>${hoursSinceSplit(getNextRotation())>=48?' · descansado ✓':' · dê uma pausa ou Cardio+/Yoga'}</div><div style="height:10px"></div><button class="btn btn-primary btn-full" data-action="confirm-save-workout">Confirmar e salvar</button>`, true);
     }
 
     function renderTemplates() {
@@ -1366,6 +1441,23 @@
       renderTimelineChart('sessionChart', wkMap, state.colors.A);
       renderTimelineChart('yogaChart', ygMap, state.colors.yoga);
       renderTimelineChart('bikeChart', bkMap, state.colors.C);
+      const cmpBox = document.getElementById('evoCompareBox');
+      if (cmpBox) {
+        const now = new Date();
+        const curYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const prevD = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const prevYm = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
+        const curList = state.history.filter(h => h.type !== 'rest' && (h.date || '').startsWith(curYm));
+        const prevList = state.history.filter(h => h.type !== 'rest' && (h.date || '').startsWith(prevYm));
+        const curCardio = curList.reduce((a, h) => a + (h.bikeMin || 0), 0);
+        const curYoga = curList.filter(h => h.type === 'yoga').reduce((a, h) => a + (h.durationMin || 0), 0);
+        const diffSess = curList.length - prevList.length;
+        const diffTxt = diffSess > 0 ? `+${diffSess} vs mês ant.` : (diffSess < 0 ? `${diffSess} vs mês ant.` : `igual ao mês ant.`);
+        cmpBox.innerHTML =
+          `<div class="evo-cmp-card"><div class="evo-cmp-val">${curList.length}</div><div class="evo-cmp-lbl">Sessões</div><div class="evo-cmp-sub">${prevList.length ? diffTxt : 'mês atual'}</div></div>` +
+          `<div class="evo-cmp-card"><div class="evo-cmp-val">${curCardio}m</div><div class="evo-cmp-lbl">Cardio</div><div class="evo-cmp-sub">no mês</div></div>` +
+          `<div class="evo-cmp-card"><div class="evo-cmp-val">${curYoga}m</div><div class="evo-cmp-lbl">Yoga</div><div class="evo-cmp-sub">no mês</div></div>`;
+      }
     }
 
 
