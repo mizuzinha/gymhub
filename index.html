@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=6.7" />
-  <link rel="apple-touch-icon" href="icon.png?v=6.7" />
-  <link rel="manifest" href="manifest.json?v=6.7" />
+  <link rel="icon" type="image/png" href="icon.png?v=6.8" />
+  <link rel="apple-touch-icon" href="icon.png?v=6.8" />
+  <link rel="manifest" href="manifest.json?v=6.8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -664,6 +664,55 @@
     .evo-cmp-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
     .evo-cmp-sub { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
 
+
+    /* Confirmed set & saved load lock feedback */
+    .set-row-box.done {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+    .set-row-box.done .rep-stepper {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .set-row-box.done .rep-step-btn {
+      visibility: hidden;
+    }
+    .set-row-box.done .rep-val {
+      color: var(--success);
+    }
+    .set-done-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--success);
+      font-variant-numeric: tabular-nums;
+    }
+    .load-bar.is-locked .load-input {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+    }
+    .load-saved-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--success);
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+    /* Secondary activity dot on calendar day (e.g. Yoga on same day as Treino C) */
+    .cal-day.has-extra-dot::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--extra-dot, #2dd4bf);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+
   </style>
 </head>
 <body>
@@ -848,7 +897,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '6.7.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
+    const APP_VERSION = '6.8.0', SCHEMA_VERSION = 5, STORAGE_KEY = 'gymhub_v4_state';
     const DEFAULT_COLORS = { A: '#f2a29d', B: '#f5b963', C: '#7db4e8', avulso: '#c4a1e8', yoga: '#2dd4bf' };
     const SPLIT_LABELS = { A: 'Treino A', B: 'Treino B', C: 'Treino C', avulso: 'Cardio+' };
     const SPLIT_SUBTITLES = { A: 'Pernas/Glúteo', B: 'Costas/Abd', C: 'Pernas leve', avulso: 'Montar dia' };
@@ -1127,14 +1176,15 @@
         const isNext = nextEx && nextEx.id === ex.id, allDone = doneArr.length >= numSets, timed = isTimedExercise(ex);
         const setsHtml = Array.from({ length: numSets }, (_, i) => {
           const isDone = doneArr.includes(i), actual = getSetReps(ex, i);
+          const loadSnap = (isDone && eff != null) ? ` · ${eff} kg` : '';
           return `<div class="set-row-box ${isDone?'done':''}">
-            <div class="set-meta"><span>S${i+1}</span><span class="set-target">alvo ${ex.reps}</span></div>
+            <div class="set-meta"><span>S${i+1}</span><span class="set-target">${isDone ? `salva${loadSnap}` : `alvo ${ex.reps}`}</span></div>
             <div class="rep-stepper">
-              <button class="rep-step-btn" data-action="step-rep" data-id="${ex.id}" data-idx="${i}" data-delta="-1">−</button>
+              <button class="rep-step-btn" data-action="step-rep" data-id="${ex.id}" data-idx="${i}" data-delta="-1" ${isDone?'disabled':''}>−</button>
               <span class="rep-val">${actual}${timed?'s':''}</span>
-              <button class="rep-step-btn" data-action="step-rep" data-id="${ex.id}" data-idx="${i}" data-delta="1">+</button>
+              <button class="rep-step-btn" data-action="step-rep" data-id="${ex.id}" data-idx="${i}" data-delta="1" ${isDone?'disabled':''}>+</button>
             </div>
-            <button class="set-done-btn ${isDone?'done':''}" data-action="toggle-set" data-id="${ex.id}" data-idx="${i}">${isDone?'✓ Feita':'Marcar'}</button>
+            <button class="set-done-btn ${isDone?'done':''}" data-action="toggle-set" data-id="${ex.id}" data-idx="${i}" title="${isDone?'Toque para reabrir e editar':'Marcar série como feita'}">${isDone?'✓ Feita':'Marcar'}</button>
           </div>`;
         }).join('');
         const execBtn = timed ? `<button class="btn btn-xs" data-action="start-rest" data-sec="${parseTargetReps(ex.reps)}">Timer ${parseTargetReps(ex.reps)}s</button>` : '';
@@ -1151,7 +1201,13 @@
             <div class="ex-actions">${execBtn}<button class="btn btn-xs" data-action="open-tip" data-id="${ex.id}">?</button></div>
           </div>
           <div class="sets-stack">${setsHtml}</div>
-          <div class="load-bar"><span class="load-label">Carga:</span><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="-10">-10</button><input class="load-input" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}',this.value)" /><button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="10">+10</button></div>
+          <div class="load-bar ${allDone?'is-locked':''}">
+            <span class="load-label">Carga:</span>
+            <button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="-10" ${allDone?'disabled':''}>-10</button>
+            <input class="load-input" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${eff??''}" onchange="setLoad('${ex.id}',this.value)" ${allDone?'disabled':''} />
+            <button class="btn btn-xs" data-action="adj-load" data-id="${ex.id}" data-delta="10" ${allDone?'disabled':''}>+10</button>
+            ${allDone ? `<span class="load-saved-tag">✓ ${eff!=null?`${eff} kg`:'salva'}</span>` : (state.draft.loads[ex.id] !== undefined && state.draft.loads[ex.id] !== '' ? `<span class="load-saved-tag">✓ salvo</span>` : '')}
+          </div>
         </div></div>`;
       }).join('');
       bindDragReorder();
@@ -1374,7 +1430,12 @@
       let h = ['D','S','T','Q','Q','S','S'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
       for(let i=0;i<first;i++) h+=`<div class="cal-day empty"></div>`;
       for(let d=1;d<=days;d++){
-        const iso=toISO(new Date(y,m,d)), entries=state.history.filter(x=>x.date===iso), w=entries.find(x=>x.type!=='rest'), isManualRest=!w && entries.some(x=>x.type==='rest');
+        const iso=toISO(new Date(y,m,d)), entries=state.history.filter(x=>x.date===iso);
+        const typeRank = { A: 1, B: 1, C: 1, avulso: 2, yoga: 3, rest: 9 };
+        const activeEntries = entries.filter(x=>x.type!=='rest').sort((a,b)=>(typeRank[a.type]||5)-(typeRank[b.type]||5));
+        const w = activeEntries[0] || null;
+        const extraDot = activeEntries.length > 1 ? activeEntries[1] : null;
+        const isManualRest = !w && entries.some(x=>x.type==='rest');
         const hasOv = state.gymOverrides && state.gymOverrides[iso];
         const sch = getScheduleForISO(iso);
         let cls='cal-day', st='';
@@ -1382,7 +1443,11 @@
         const prev1 = new Date(dObj); prev1.setDate(dObj.getDate() - 1);
         const prev2 = new Date(dObj); prev2.setDate(dObj.getDate() - 2);
         const hadRecentWorkout = state.history.some(x => x.type !== 'rest' && (x.date === toISO(prev1) || x.date === toISO(prev2)));
-        if(w){cls+=' has-entry';st=`background:${state.colors[w.type]||state.colors.avulso};`;}
+        if(w){
+          cls+=' has-entry';
+          st=`background:${state.colors[w.type]||state.colors.avulso};`;
+          if(extraDot){ cls+=' has-extra-dot'; st+=`--extra-dot:${state.colors[extraDot.type]||'#2dd4bf'};`; }
+        }
         else if(sch.mode==='closed'){
           cls+=' gym-closed';
         }
@@ -1671,7 +1736,7 @@
       else if (act === 'toggle-cp') { const id = el.dataset.id; state.cardioPlusSelected = state.cardioPlusSelected.includes(id) ? state.cardioPlusSelected.filter(x => x !== id) : [...state.cardioPlusSelected, id]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'reset-session-override') { if (state.activeSplit === 'avulso') state.cardioPlusSelected = ['cp_supra', 'cp_prancha']; else delete state.sessionOverrides[state.activeSplit]; saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Treino restaurado'); }
       else if (act === 'step-rep') { const ex = getActiveExercises().find(x => x.id === el.dataset.id); if (!ex) return; const i = Number(el.dataset.idx); state.draft.setReps[`${ex.id}_${i}`] = Math.max(1, getSetReps(ex, i) + Number(el.dataset.delta)); state.draft.rpeManual = false; saveState(); renderExercises(); }
-      else if (act === 'toggle-set') { const id = el.dataset.id, i = Number(el.dataset.idx); if (!state.draft.setsDone[id]) state.draft.setsDone[id] = []; const arr = state.draft.setsDone[id], p = arr.indexOf(i), ex = getActiveExercises().find(x => x.id === id); if (p >= 0) arr.splice(p, 1); else { arr.push(i); startRest((ex && ex.rest) || 60); } state.draft.rpeManual = false; saveState(); renderExercises(); updateProgress(); tickRest(); }
+      else if (act === 'toggle-set') { const id = el.dataset.id, i = Number(el.dataset.idx); if (!state.draft.setsDone[id]) state.draft.setsDone[id] = []; const arr = state.draft.setsDone[id], p = arr.indexOf(i), ex = getActiveExercises().find(x => x.id === id); if (p >= 0) arr.splice(p, 1); else { arr.push(i); startRest((ex && ex.rest) || 60); if (ex) { const ef = getEffectiveLoad(ex); showToast(`S${i+1} salva${ef!=null?` · ${ef} kg`:''} (${getSetReps(ex,i)}${isTimedExercise(ex)?'s':''})`); } } state.draft.rpeManual = false; saveState(); renderExercises(); updateProgress(); tickRest(); }
       else if (act === 'adj-load') { const ex = getActiveExercises().find(x => x.id === el.dataset.id); if (ex) { setLoad(ex.id, Math.max(0, (getEffectiveLoad(ex) || 0) + Number(el.dataset.delta))); renderExercises(); } }
       else if (act === 'remove-session-ex') { const id = el.dataset.id; if (state.activeSplit === 'avulso') state.cardioPlusSelected = state.cardioPlusSelected.filter(x => x !== id); else { const cur = state.sessionOverrides[state.activeSplit] || { order: [], removed: [] }; if (!cur.removed.includes(id)) cur.removed.push(id); cur.order = (cur.order || []).filter(x => x !== id); state.sessionOverrides[state.activeSplit] = cur; } saveState(); renderCardioPlusPicker(); renderExercises(); updateProgress(); tickRest(); showToast('Removido só hoje'); }
       else if (act === 'open-tip') openTipPopover(el.dataset.id);
