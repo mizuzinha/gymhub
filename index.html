@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="gymhub" />
   <meta name="theme-color" content="#071214" id="metaTheme" />
   <title>gymhub</title>
-  <link rel="icon" type="image/png" href="icon.png?v=7.4" />
-  <link rel="apple-touch-icon" href="icon.png?v=7.4" />
-  <link rel="manifest" href="manifest.json?v=7.4" />
+  <link rel="icon" type="image/png" href="icon.png?v=7.5" />
+  <link rel="apple-touch-icon" href="icon.png?v=7.5" />
+  <link rel="manifest" href="manifest.json?v=7.5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -840,11 +840,32 @@
     .cal-legend .leg-item { color: var(--text) !important; }
     [data-theme="light"] .evo-cmp-val { color: #0b6b62; }
     .evo-cmp-lbl, .evo-cmp-sub { font-size: 11px; }
-    .wall-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 14px 0 7px; }
-    .wall-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-    .wall-pick { padding: 0 0 4px; border: none; background: none; color: var(--text); font: 700 12px 'Inter', -apple-system, sans-serif; cursor: pointer; }
-    .wall-thumb { display: block; height: 104px; margin-bottom: 6px; border-radius: 14px; border: 2px solid var(--border-subtle); background-size: cover; background-position: center; }
-    .wall-pick.on .wall-thumb { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine); }
+    .rest-why { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+    .rest-why:empty { display: none; }
+    /* 7.5: no menu, só a aba aberta mostra o nome */
+    .nav-item { flex: 1; }
+    .nav-item.active { flex: 1.9; flex-direction: row; gap: 7px; font-size: 13px; }
+    .nav-item .nav-lbl { display: none; }
+    .nav-item.active .nav-lbl { display: inline; }
+    .nav-item .pico { width: 23px; height: 23px; }
+    /* 7.5: bloco do exercício mais baixo */
+    .ex-card { padding: 10px 12px; }
+    .load-bar { gap: 6px; margin-top: 6px; }
+    .load-step { height: 36px; min-width: 42px; font-size: 13.5px; }
+    .load-input { height: 36px; width: 70px; font-size: 16px; padding: 0 6px; }
+    .sets-stack { gap: 5px; margin: 8px 0 0; }
+    .set-n { font-size: 13px; }
+    .set-line { min-height: 36px; padding: 0 12px; border-radius: 12px; font-size: 13px; }
+    .set-sum small { display: inline; margin-left: 7px; }
+    .set-tag .eff-tag { font-size: 12px; padding: 3px 10px; }
+    .set-open { padding: 7px 8px 8px; border-radius: 14px; border-width: 1px; }
+    .set-open-top { padding: 0 4px; margin-bottom: 7px; }
+    .set-open .rep-step-btn { width: 36px; height: 36px; font-size: 17px; }
+    .set-open .rep-val { min-width: 66px; font-size: 19px; text-align: center; }
+    .set-open .rep-val small { display: inline; font-size: 12px; margin: 0 0 0 4px; }
+    .set-side { font-size: 13px; }
+    .set-open .eff-row { gap: 6px; }
+    .set-open .eff-btn { height: 40px; font-size: 14px; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -933,7 +954,7 @@
 
   <main>
     <section class="tab-panel active" id="tab-treinar">
-      <div class="card"><div class="split-grid" id="splitGrid"></div></div>
+      <div class="card"><div class="split-grid" id="splitGrid"></div><div class="rest-why" id="restWhy"></div></div>
       <div class="session-tools-row">
         <span class="session-tools-label" id="sessionLabel"></span>
         <button class="btn btn-sm" id="btnPick" data-action="toggle-picker">Escolher exercícios</button>
@@ -992,10 +1013,10 @@
 
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav">
-      <button class="nav-item active" data-action="switch-tab" data-tab="treinar"><svg class="pico pico-lg"><use href="#p-dumbbell"></use></svg><span class="nav-lbl">Treinar</span></button>
-      <button class="nav-item" data-action="switch-tab" data-tab="treinos"><svg class="pico pico-lg"><use href="#p-list"></use></svg><span class="nav-lbl">Treinos</span></button>
-      <button class="nav-item" data-action="switch-tab" data-tab="calendario"><svg class="pico pico-lg"><use href="#p-cal"></use></svg><span class="nav-lbl">Calendário</span></button>
-      <button class="nav-item" data-action="switch-tab" data-tab="evolucao"><svg class="pico pico-lg"><use href="#p-trend"></use></svg><span class="nav-lbl">Evolução</span></button>
+      <button class="nav-item active" data-action="switch-tab" data-tab="treinar" aria-label="Treinar"><svg class="pico pico-lg"><use href="#p-dumbbell"></use></svg><span class="nav-lbl">Treinar</span></button>
+      <button class="nav-item" data-action="switch-tab" data-tab="treinos" aria-label="Treinos"><svg class="pico pico-lg"><use href="#p-list"></use></svg><span class="nav-lbl">Treinos</span></button>
+      <button class="nav-item" data-action="switch-tab" data-tab="calendario" aria-label="Calendário"><svg class="pico pico-lg"><use href="#p-cal"></use></svg><span class="nav-lbl">Calendário</span></button>
+      <button class="nav-item" data-action="switch-tab" data-tab="evolucao" aria-label="Evolução"><svg class="pico pico-lg"><use href="#p-trend"></use></svg><span class="nav-lbl">Evolução</span></button>
     </nav>
   </div>
 
@@ -1003,7 +1024,7 @@
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
   <script>
-    const APP_VERSION = '7.4.0', SCHEMA_VERSION = 7;
+    const APP_VERSION = '7.5.0', SCHEMA_VERSION = 7;
     const STORAGE_KEY = 'gymhub_v7_state', PHOTOS_KEY = 'gymhub_v7_photos', UNDO_KEY = 'gymhub_undo_v7';
     // A versão antiga fica guardada, intocada, em gymhub_v4_state.
     const OLD_KEYS = ['gymhub_v4_state', 'gymhub_v3_state'];
@@ -1101,7 +1122,7 @@
       const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
       const common = {
         theme: p.theme || 'dark', ecoMode: !!p.ecoMode, weeklyGoal: Number(p.weeklyGoal) || 3,
-        wall: p.wall && typeof p.wall === 'object' ? p.wall : {}, gymOverrides: p.gymOverrides || {}, photos: p.photos || {}, history: cleanHistory(p.history),
+        gymOverrides: p.gymOverrides || {}, photos: p.photos || {}, history: cleanHistory(p.history),
         workoutTimer: { ...base.workoutTimer, ...(p.workoutTimer || {}) }, restTimer: { ...base.restTimer, ...(p.restTimer || {}) }
       };
       if (Array.isArray(p.workouts) && Array.isArray(p.library)) {
@@ -1256,18 +1277,14 @@
     }
 
     // ---------- Papel de parede ----------
-    // Desenhado em código (sem baixar imagem). Cada tema guarda a sua escolha.
-    const WALLS = { montanhas: 'Montanhas', ondas: 'Ondas', luzes: 'Luzes' };
-    const wallOf = t => { const w = (state.wall || {})[t]; return WALLS[w] ? w : 'montanhas'; };
-    function wallSvg(name, dark) {
+    // Desenhado em código (sem baixar imagem), com uma versão para cada tema.
+    function wallSvg(dark) {
       const W0 = 390, H0 = 844, f = n => n.toFixed(1);
       const grad = (id, stops, extra = 'x1="0" y1="0" x2="0" y2="1"') => `<linearGradient id="${id}" ${extra}>${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
       const orb = (id, x, y, r, c, a) => [`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset=".45" stop-color="${c}" stop-opacity="${a * .55}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`, `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`];
       let defs = '', body = '';
       const add = ([d, b]) => { defs += d; body += b; };
       const ridge = (y, amp, k, peaks) => { let d = `M0 ${H0}`; for (let i = 0; i <= 40; i++) { const x = i / 40, h = Math.abs(Math.sin(x * peaks + k)) * .62 + Math.abs(Math.sin(x * peaks * 2.3 + k * 1.7)) * .26 + Math.abs(Math.sin(x * peaks * 6.1 + k * 3)) * .12; d += `L${f(x * W0)} ${f(y - h * amp)}`; } return d + `L${W0} ${H0}Z`; };
-      const wave = (y, amp, k, len) => { let d = `M0 ${H0}`; for (let i = 0; i <= 48; i++) { const x = i / 48; d += `L${f(x * W0)} ${f(y + Math.sin(x * len + k) * amp + Math.sin(x * len * .5 + k * 2) * amp * .6)}`; } return d + `L${W0} ${H0}Z`; };
-      if (name === 'montanhas') {
         defs += grad('s', dark ? [[0, '#0b1a3c'], [.3, '#1c4a78'], [.52, '#3f8d9b'], [.66, '#7cc0ae']] : [[0, '#7cc4dc'], [.3, '#c4e3e4'], [.48, '#ffe0c2'], [.64, '#ffbfa0']]);
         body += `<rect width="${W0}" height="${H0}" fill="url(#s)"/>`;
         if (dark) {
@@ -1278,25 +1295,12 @@
         } else { add(orb('m', 288, 300, 170, '#fff3d6', .95)); body += `<circle cx="288" cy="300" r="34" fill="#fffaf0"/>`; }
         const c = dark ? ['#4b8f9c', '#2f6f82', '#1d5167', '#12384c', '#0a2333'] : ['#c9b6c0', '#8fb4bd', '#5fa0a8', '#3d8a92', '#2b747d'];
         [[430, 105, .5, 7], [505, 120, 2.1, 6], [590, 115, 3.9, 5.2], [690, 110, 1.2, 4.6], [790, 90, 5, 4]].forEach(([y, a, k, n], i) => { body += `<path d="${ridge(y, a, k, n)}" fill="${c[i]}"/>`; });
-      } else if (name === 'ondas') {
-        defs += grad('s', dark ? [[0, '#141a4a'], [.45, '#1f3f7c'], [1, '#0d2b45']] : [[0, '#ffd9c4'], [.35, '#ffeeda'], [1, '#a9dfe0']]);
-        body += `<rect width="${W0}" height="${H0}" fill="url(#s)"/>`;
-        add(dark ? orb('m', 90, 120, 190, '#c084fc', .55) : orb('m', 290, 120, 180, '#ff9d7a', .75));
-        const c = dark ? ['#4f4fae', '#3570b4', '#2191a8', '#177a8a', '#0f5668', '#0a3547'] : ['#ffc3a6', '#f7a99b', '#a5d8d6', '#6fc1c4', '#48a6ae', '#2f8a97'];
-        [[215, 34, .4], [325, 38, 2.2], [435, 36, 4], [545, 38, 5.6], [655, 34, 1.4], [760, 30, 3]].forEach(([y, a, k], i) => { defs += grad('w' + i, [[0, c[i], .95], [.5, c[i], .72], [1, c[i], .9]]); body += `<path d="${wave(y, a, k, 5.4)}" fill="url(#w${i})"/>`; });
-      } else {
-        body += `<rect width="${W0}" height="${H0}" fill="${dark ? '#0d1838' : '#d5ecee'}"/>`;
-        (dark ? [[40, 90, 270, '#14b8a6', .95], [370, 210, 260, '#7c5ce0', .9], [60, 440, 270, '#2f6fe0', .85], [350, 590, 270, '#d9577f', .75], [90, 780, 270, '#0fa79b', .85]]
-              : [[30, 90, 260, '#4fcfc4', .95], [370, 190, 260, '#b79bf0', .9], [50, 430, 270, '#ffb08a', .95], [360, 590, 270, '#6fb6ee', .95], [80, 780, 260, '#f49ab4', .85]]).forEach((o, i) => add(orb('o' + i, ...o)));
-      }
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W0} ${H0}" width="${W0 * 2}" height="${H0 * 2}" preserveAspectRatio="xMidYMid slice"><defs>${defs}</defs>${body}</svg>`;
     }
-    const wallUrl = (name, dark) => `url("data:image/svg+xml,${encodeURIComponent(wallSvg(name, dark))}")`;
     let wallShown = '';
     function applyWall(t) {
-      const name = wallOf(t), key = name + t; if (key === wallShown) return;
-      wallShown = key; document.querySelector('.bg-scene').style.backgroundImage = wallUrl(name, t === 'dark');
-      document.documentElement.dataset.wall = name;
+      if (t === wallShown) return;
+      wallShown = t; document.querySelector('.bg-scene').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(wallSvg(t === 'dark'))}")`;
     }
     function applyThemeAndColors() {
       const t = state.theme || 'dark';
@@ -1418,12 +1422,27 @@
 
     // ---------- Rotação e semana ----------
     const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
-    // Pronto quando nenhum músculo escolhido foi treinado hoje ou ontem. Abdômen e mobilidade não seguram.
-    function isRested(w) {
-      const today = todayISO(), ms = new Set(w.sel.map(EX).filter(Boolean).map(e => e.muscle).filter(m => !['Abdômen', 'Mobilidade', 'Outros'].includes(m)));
-      return !state.history.some(h => { const d = dayDiff(h.date, today); return d >= 0 && d < 2 && h.exercises.some(e => wasDone(e) && !isBikeEntry(e) && ms.has(muscleOf(e))); });
+    // Um treino descansa se foi feito hoje ou ontem, ou se os músculos dele trabalharam em outro treino nesse prazo.
+    // Abdômen e mobilidade não seguram. Registro sem exercícios (feito pelo calendário) conta pelos músculos do treino.
+    const musclesOfW = w => new Set((w ? w.sel : []).map(EX).filter(Boolean).map(e => e.muscle).filter(m => !['Abdômen', 'Mobilidade', 'Outros'].includes(m)));
+    function restInfo(w) {
+      const today = todayISO(), recent = histDesc().filter(h => { const d = dayDiff(h.date, today); return d >= 0 && d < 2 && h.type !== 'yoga' && h.type !== 'rest'; });
+      const day = h => h.date === today ? 'hoje' : 'ontem', own = recent.find(h => h.type === w.id);
+      if (own) return { own: true, day: day(own) };
+      const ms = musclesOfW(w);
+      for (const h of recent) {
+        const did = h.exercises.filter(e => wasDone(e) && !isBikeEntry(e)).map(muscleOf), src = did.length ? did : h.exercises.length ? [] : [...musclesOfW(W(h.type))];
+        const hit = [...ms].filter(m => src.includes(m));
+        if (hit.length) return { muscles: hit, day: day(h), from: typeName(h) };
+      }
+      return null;
     }
-    function getNextRotation() {
+    const isRested = w => !restInfo(w);
+    function restLine(w) {
+      const r = w.free ? null : restInfo(w); if (!r || r.own) return '';
+      const m = r.muscles, list = m.length > 1 ? `${m.slice(0, -1).join(', ')} e ${m[m.length - 1]}` : m[0];
+      return `Pausa sugerida: você treinou ${list.toLowerCase()} ${r.day} (${r.from}).`;
+    }    function getNextRotation() {
       const r = rotation(); if (!r.length) return null;
       const last = histDesc().find(h => r.some(w => w.id === h.type));
       return last ? r[(r.findIndex(w => w.id === last.type) + 1) % r.length] : r[0];
@@ -1440,13 +1459,15 @@
       document.getElementById('kpiMonth').textContent = state.history.filter(h => h.type !== 'rest' && h.date.startsWith(curMonth)).length;
       const nx = getNextRotation(), el = document.getElementById('kpiNext');
       el.textContent = nx ? nx.name.replace(/^Treino\s+/i, '') : '–'; el.className = 'kpi-value kpi-cut';
-      document.getElementById('kpiNextSub').textContent = nx ? (isRested(nx) ? 'descansado ✓' : 'músculo cansado') : 'crie um treino';
+      document.getElementById('kpiNextSub').textContent = nx ? (r => !r ? 'descansado ✓' : r.own ? `feito ${r.day}` : 'em pausa')(restInfo(nx)) : 'crie um treino';
     }
 
+    const restTag = w => { const r = restInfo(w); return !r ? 'Pronto' : r.own ? (r.day === 'hoje' ? 'Hoje ✓' : 'Ontem ✓') : 'Pausa'; };
     function renderSplits() {
+      document.getElementById('restWhy').textContent = restLine(curW());
       document.getElementById('splitGrid').innerHTML = liveWorkouts().map(w => {
         const n = draftTotal(draftOf(w.id));
-        return `<button class="split-btn ${state.activeSplit===w.id?'active':''}" style="--c:${esc(colorOf(w.id))}" data-action="select-split" data-split="${esc(w.id)}"><div class="split-name">${esc(w.name)}</div><div class="split-sub">${esc(w.sub || '')}</div><div class="split-meta">${n ? `${n} feita${n>1?'s':''}` : w.free ? 'Livre' : (isRested(w) ? 'Pronto' : 'Pausa')}</div></button>`;
+        return `<button class="split-btn ${state.activeSplit===w.id?'active':''}" style="--c:${esc(colorOf(w.id))}" data-action="select-split" data-split="${esc(w.id)}"><div class="split-name">${esc(w.name)}</div><div class="split-sub">${esc(w.sub || '')}</div><div class="split-meta">${n ? `${n} feita${n>1?'s':''}` : w.free ? 'Livre' : restTag(w)}</div></button>`;
       }).join('');
       document.getElementById('sessionLabel').textContent = `${curW().name} · ${getActiveExercises().length} exercícios`;
       document.getElementById('btnPick').textContent = pickOpen ? 'Fechar lista' : 'Escolher exercícios';
@@ -1958,7 +1979,7 @@
       document.getElementById('calMonthLabel').textContent = `${MONTHS_FULL[m]}/${String(y).slice(2)}`;
       const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate(), today=todayISO();
       let h = ['D','S','T','Q','Q','S','S'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
-      let hasRest = false, hasClosed = false;
+      
       for(let i=0;i<first;i++) h+=`<div class="cal-day empty"></div>`;
       for(let d=1;d<=days;d++){
         const iso=toISO(new Date(y,m,d)), entries=state.history.filter(x=>x.date===iso);
@@ -1976,17 +1997,17 @@
           if(extraDot){ cls+=' has-extra-dot'; st+=`--extra-dot:${esc(colorOf(extraDot.type))};`; }
         }
         else if(sch.mode==='closed'){
-          hasClosed = true; cls+=' gym-closed';
+          cls+=' gym-closed';
         }
-        else if(isManualRest) { cls+=' rest-ok'; hasRest = true; }
+        else if(isManualRest) { cls+=' rest-ok'; }
         if(iso===today)cls+=' today';
         h+=`<button class="${cls}" style="${st}" data-action="open-day" data-iso="${iso}">${d}</button>`;
       }
       document.getElementById('calGrid').innerHTML=h;
-      // Treinos guardados entram na legenda só nos meses em que aparecem.
-      const ym = `${y}-${String(m+1).padStart(2,'0')}`, legW = state.workouts.filter(w => !w.archived || state.history.some(h => h.type === w.id && h.date.startsWith(ym)));
+      // Só os treinos em uso; treinos antigos continuam coloridos no calendário e com o nome ao tocar no dia.
+      const legW = liveWorkouts();
       const legItems = [...legW.map(w=>[esc(w.id),esc(w.name.replace(/^Treino\s+/i,''))]),['yoga','Yoga']].map(([k,l])=>`<span class="leg-item" style="color:${esc(colorOf(k))}" data-action="open-color" data-key="${k}"><span class="leg-dot" style="background:${esc(colorOf(k))}"></span>${l}</span>`).join('');
-      document.getElementById('calLegend').innerHTML = legItems + (hasRest ? '<span class="leg-item" style="color:var(--success)"><span class="leg-dot" style="background:var(--success)"></span>Descanso</span>' : '') + (hasClosed ? '<span class="leg-item" style="color:var(--text-muted)"><span class="leg-dot" style="background:transparent;border:1.5px dashed rgba(148,163,184,0.8)"></span>Fechada</span>' : '');
+      document.getElementById('calLegend').innerHTML = legItems;
       renderMuscleVolume();
     }
 
@@ -2118,8 +2139,6 @@
           <button class="btn" style="height:48px;padding:0;gap:3px" data-action="open-undo" aria-label="Desfazer" title="Desfazer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span style="font-size:11px;font-weight:800">${undoStack.length}</span></button>
           <button class="btn btn-primary" style="height:48px;padding:0" data-action="force-update-app" aria-label="Atualizar" title="Atualizar">${icoSync}</button>
         </div>
-        <div class="wall-title">Papel de parede · tema ${isDark ? 'escuro' : 'claro'}</div>
-        <div class="wall-row">${Object.entries(WALLS).map(([k, l]) => `<button class="wall-pick ${wallOf(isDark?'dark':'light')===k?'on':''}" aria-pressed="${wallOf(isDark?'dark':'light')===k}" data-action="set-wall" data-wall="${k}"><span class="wall-thumb" style="background-image:${esc(wallUrl(k, isDark))}"></span>${l}</button>`).join('')}</div>
         <div class="entry-item" style="margin-bottom:10px"><span>Aviso do descanso<span class="muted" style="display:block">Sem som: vibra (se o aparelho deixar) e pisca a tela</span></span><button class="btn btn-sm" data-action="test-alert">Testar</button></div>
         <button class="btn btn-full" style="height:44px;font-size:12px" data-action="open-backup-modal" aria-label="Backup JSON">${icoExport} Backup JSON</button>`, false);
     }
@@ -2246,7 +2265,6 @@
       if (act === 'close-modal') closeModal();
       else if (act === 'open-settings') openSettings();
       else if (act === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndColors(); openSettings(); }
-      else if (act === 'set-wall') { const t = state.theme || 'dark'; state.wall = { ...(state.wall || {}), [t]: el.dataset.wall }; saveState(); applyThemeAndColors(); openSettings(); }
       else if (act === 'toggle-eco') { state.ecoMode = !state.ecoMode; saveState(); applyThemeAndColors(); openSettings(); showToast(state.ecoMode ? 'Economia de bateria ligada' : 'Animações do fundo ligadas'); }
       else if (act === 'export-backup') exportBackup();
       else if (act === 'open-undo') openUndoModal();
